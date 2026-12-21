@@ -858,6 +858,8 @@ h1{font-size:28px;line-height:1.18}
 :root[data-theme="dark"] .stage{box-shadow:0 14px 34px -18px rgba(0,0,0,.7)}
 @keyframes wstage{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .stage canvas{display:block}
+@media (max-width:600px){.stage{overflow-x:auto!important;overflow-y:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}}
+.wadd-swipe{display:flex;align-items:center;gap:7px;margin:8px 0 0;font-size:14px;color:var(--ink2)}
 .wadd-fade{position:absolute!important;inset:0;width:100%!important;height:100%!important;pointer-events:none;transition:opacity .38s ease;z-index:3}
 .ctrl input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:30px;background:transparent;cursor:pointer;--p:50%}
 .ctrl input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--accent) var(--p),var(--line) var(--p))}
@@ -3189,6 +3191,15 @@ window.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#simbox button'); if (b && !b.matches('.wadd-pause') && b.closest('.pillset')) fadeStage(); }, true);
   document.addEventListener('change', e => { if (e.target.matches && e.target.matches('#simbox select')) fadeStage(); }, true);
 
+  /* phones: animations are wider than the screen, so say so and start in the middle */
+  function swipeHint() {
+    document.querySelectorAll('#simbox .stage').forEach(st => {
+      if (st.dataset.sw) return; if (st.scrollWidth <= st.clientWidth + 8) return; st.dataset.sw = 1;
+      st.tabIndex = 0; st.setAttribute('aria-label', 'Animation. Scroll sideways to see all of it.');
+      st.insertAdjacentHTML('afterend', '<p class="wadd-swipe"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8l-4 4 4 4M17 8l4 4-4 4M3 12h18"/></svg>Swipe the animation sideways to see all of it.</p>');
+      st.scrollLeft = (st.scrollWidth - st.clientWidth) / 2;
+    });
+  }
   function pauseBtn() {
     const box = document.getElementById('simbox'); if (!box || box.querySelector('.wadd-pausebar') || active < 1) return;
     box.insertAdjacentHTML('afterbegin', `<div class="wadd-pausebar"><button class="wadd-pause" aria-pressed="${paused}"></button></div>`);
@@ -3209,7 +3220,7 @@ window.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('button:not([aria-label])').forEach(b => { if (!b.textContent.trim()) { const t = b.title || (b.querySelector('svg') ? 'Button' : ''); if (t) b.setAttribute('aria-label', t); } });
     document.querySelectorAll('a[href]').forEach(a => { const h = a.getAttribute('href') || ''; if (h && h[0] !== '#' && !h.startsWith('javascript')) { if (a.target !== '_blank') a.target = '_blank'; a.rel = 'noopener'; if (!a.querySelector('.sr-nt')) a.insertAdjacentHTML('beforeend', '<span class="sr sr-nt"> (opens in a new tab)</span>'); } });
     document.querySelectorAll('.ring:not([role])').forEach(r => r.setAttribute('role', 'img'));
-    pauseBtn();
+    pauseBtn(); try { swipeHint(); } catch (e) { }
   }
 
 
@@ -3829,6 +3840,8 @@ h1{font-size:28px;line-height:1.18}
 :root[data-theme="dark"] .stage{box-shadow:0 14px 34px -18px rgba(0,0,0,.7)}
 @keyframes wstage{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .stage canvas{display:block}
+@media (max-width:600px){.stage{overflow-x:auto!important;overflow-y:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}}
+.wadd-swipe{display:flex;align-items:center;gap:7px;margin:8px 0 0;font-size:14px;color:var(--ink2)}
 .wadd-fade{position:absolute!important;inset:0;width:100%!important;height:100%!important;pointer-events:none;transition:opacity .38s ease;z-index:3}
 .ctrl input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:30px;background:transparent;cursor:pointer;--p:50%}
 .ctrl input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--accent) var(--p),var(--line) var(--p))}
@@ -6514,6 +6527,15 @@ window.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#simbox button'); if (b && !b.matches('.wadd-pause') && b.closest('.pillset')) fadeStage(); }, true);
   document.addEventListener('change', e => { if (e.target.matches && e.target.matches('#simbox select')) fadeStage(); }, true);
 
+  /* phones: animations are wider than the screen, so say so and start in the middle */
+  function swipeHint() {
+    document.querySelectorAll('#simbox .stage').forEach(st => {
+      if (st.dataset.sw) return; if (st.scrollWidth <= st.clientWidth + 8) return; st.dataset.sw = 1;
+      st.tabIndex = 0; st.setAttribute('aria-label', 'Animation. Scroll sideways to see all of it.');
+      st.insertAdjacentHTML('afterend', '<p class="wadd-swipe"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8l-4 4 4 4M17 8l4 4-4 4M3 12h18"/></svg>Swipe the animation sideways to see all of it.</p>');
+      st.scrollLeft = (st.scrollWidth - st.clientWidth) / 2;
+    });
+  }
   function pauseBtn() {
     const box = document.getElementById('simbox'); if (!box || box.querySelector('.wadd-pausebar') || active < 1) return;
     box.insertAdjacentHTML('afterbegin', `<div class="wadd-pausebar"><button class="wadd-pause" aria-pressed="${paused}"></button></div>`);
@@ -6534,7 +6556,7 @@ window.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('button:not([aria-label])').forEach(b => { if (!b.textContent.trim()) { const t = b.title || (b.querySelector('svg') ? 'Button' : ''); if (t) b.setAttribute('aria-label', t); } });
     document.querySelectorAll('a[href]').forEach(a => { const h = a.getAttribute('href') || ''; if (h && h[0] !== '#' && !h.startsWith('javascript')) { if (a.target !== '_blank') a.target = '_blank'; a.rel = 'noopener'; if (!a.querySelector('.sr-nt')) a.insertAdjacentHTML('beforeend', '<span class="sr sr-nt"> (opens in a new tab)</span>'); } });
     document.querySelectorAll('.ring:not([role])').forEach(r => r.setAttribute('role', 'img'));
-    pauseBtn();
+    pauseBtn(); try { swipeHint(); } catch (e) { }
   }
 
 
@@ -7130,6 +7152,8 @@ h1{font-size:28px;line-height:1.18}
 :root[data-theme="dark"] .stage{box-shadow:0 14px 34px -18px rgba(0,0,0,.7)}
 @keyframes wstage{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .stage canvas{display:block}
+@media (max-width:600px){.stage{overflow-x:auto!important;overflow-y:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}}
+.wadd-swipe{display:flex;align-items:center;gap:7px;margin:8px 0 0;font-size:14px;color:var(--ink2)}
 .wadd-fade{position:absolute!important;inset:0;width:100%!important;height:100%!important;pointer-events:none;transition:opacity .38s ease;z-index:3}
 .ctrl input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:30px;background:transparent;cursor:pointer;--p:50%}
 .ctrl input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--accent) var(--p),var(--line) var(--p))}
@@ -9947,6 +9971,15 @@ window.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#simbox button'); if (b && !b.matches('.wadd-pause') && b.closest('.pillset')) fadeStage(); }, true);
   document.addEventListener('change', e => { if (e.target.matches && e.target.matches('#simbox select')) fadeStage(); }, true);
 
+  /* phones: animations are wider than the screen, so say so and start in the middle */
+  function swipeHint() {
+    document.querySelectorAll('#simbox .stage').forEach(st => {
+      if (st.dataset.sw) return; if (st.scrollWidth <= st.clientWidth + 8) return; st.dataset.sw = 1;
+      st.tabIndex = 0; st.setAttribute('aria-label', 'Animation. Scroll sideways to see all of it.');
+      st.insertAdjacentHTML('afterend', '<p class="wadd-swipe"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8l-4 4 4 4M17 8l4 4-4 4M3 12h18"/></svg>Swipe the animation sideways to see all of it.</p>');
+      st.scrollLeft = (st.scrollWidth - st.clientWidth) / 2;
+    });
+  }
   function pauseBtn() {
     const box = document.getElementById('simbox'); if (!box || box.querySelector('.wadd-pausebar') || active < 1) return;
     box.insertAdjacentHTML('afterbegin', `<div class="wadd-pausebar"><button class="wadd-pause" aria-pressed="${paused}"></button></div>`);
@@ -9967,7 +10000,7 @@ window.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('button:not([aria-label])').forEach(b => { if (!b.textContent.trim()) { const t = b.title || (b.querySelector('svg') ? 'Button' : ''); if (t) b.setAttribute('aria-label', t); } });
     document.querySelectorAll('a[href]').forEach(a => { const h = a.getAttribute('href') || ''; if (h && h[0] !== '#' && !h.startsWith('javascript')) { if (a.target !== '_blank') a.target = '_blank'; a.rel = 'noopener'; if (!a.querySelector('.sr-nt')) a.insertAdjacentHTML('beforeend', '<span class="sr sr-nt"> (opens in a new tab)</span>'); } });
     document.querySelectorAll('.ring:not([role])').forEach(r => r.setAttribute('role', 'img'));
-    pauseBtn();
+    pauseBtn(); try { swipeHint(); } catch (e) { }
   }
 
 
@@ -10587,6 +10620,8 @@ h1{font-size:28px;line-height:1.18}
 :root[data-theme="dark"] .stage{box-shadow:0 14px 34px -18px rgba(0,0,0,.7)}
 @keyframes wstage{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .stage canvas{display:block}
+@media (max-width:600px){.stage{overflow-x:auto!important;overflow-y:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}}
+.wadd-swipe{display:flex;align-items:center;gap:7px;margin:8px 0 0;font-size:14px;color:var(--ink2)}
 .wadd-fade{position:absolute!important;inset:0;width:100%!important;height:100%!important;pointer-events:none;transition:opacity .38s ease;z-index:3}
 .ctrl input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:30px;background:transparent;cursor:pointer;--p:50%}
 .ctrl input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--accent) var(--p),var(--line) var(--p))}
@@ -12949,6 +12984,15 @@ window.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#simbox button'); if (b && !b.matches('.wadd-pause') && b.closest('.pillset')) fadeStage(); }, true);
   document.addEventListener('change', e => { if (e.target.matches && e.target.matches('#simbox select')) fadeStage(); }, true);
 
+  /* phones: animations are wider than the screen, so say so and start in the middle */
+  function swipeHint() {
+    document.querySelectorAll('#simbox .stage').forEach(st => {
+      if (st.dataset.sw) return; if (st.scrollWidth <= st.clientWidth + 8) return; st.dataset.sw = 1;
+      st.tabIndex = 0; st.setAttribute('aria-label', 'Animation. Scroll sideways to see all of it.');
+      st.insertAdjacentHTML('afterend', '<p class="wadd-swipe"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8l-4 4 4 4M17 8l4 4-4 4M3 12h18"/></svg>Swipe the animation sideways to see all of it.</p>');
+      st.scrollLeft = (st.scrollWidth - st.clientWidth) / 2;
+    });
+  }
   function pauseBtn() {
     const box = document.getElementById('simbox'); if (!box || box.querySelector('.wadd-pausebar') || active < 1) return;
     box.insertAdjacentHTML('afterbegin', `<div class="wadd-pausebar"><button class="wadd-pause" aria-pressed="${paused}"></button></div>`);
@@ -12969,7 +13013,7 @@ window.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('button:not([aria-label])').forEach(b => { if (!b.textContent.trim()) { const t = b.title || (b.querySelector('svg') ? 'Button' : ''); if (t) b.setAttribute('aria-label', t); } });
     document.querySelectorAll('a[href]').forEach(a => { const h = a.getAttribute('href') || ''; if (h && h[0] !== '#' && !h.startsWith('javascript')) { if (a.target !== '_blank') a.target = '_blank'; a.rel = 'noopener'; if (!a.querySelector('.sr-nt')) a.insertAdjacentHTML('beforeend', '<span class="sr sr-nt"> (opens in a new tab)</span>'); } });
     document.querySelectorAll('.ring:not([role])').forEach(r => r.setAttribute('role', 'img'));
-    pauseBtn();
+    pauseBtn(); try { swipeHint(); } catch (e) { }
   }
 
 
@@ -13589,6 +13633,8 @@ h1{font-size:28px;line-height:1.18}
 :root[data-theme="dark"] .stage{box-shadow:0 14px 34px -18px rgba(0,0,0,.7)}
 @keyframes wstage{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .stage canvas{display:block}
+@media (max-width:600px){.stage{overflow-x:auto!important;overflow-y:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}}
+.wadd-swipe{display:flex;align-items:center;gap:7px;margin:8px 0 0;font-size:14px;color:var(--ink2)}
 .wadd-fade{position:absolute!important;inset:0;width:100%!important;height:100%!important;pointer-events:none;transition:opacity .38s ease;z-index:3}
 .ctrl input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:30px;background:transparent;cursor:pointer;--p:50%}
 .ctrl input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--accent) var(--p),var(--line) var(--p))}
@@ -16217,6 +16263,15 @@ window.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#simbox button'); if (b && !b.matches('.wadd-pause') && b.closest('.pillset')) fadeStage(); }, true);
   document.addEventListener('change', e => { if (e.target.matches && e.target.matches('#simbox select')) fadeStage(); }, true);
 
+  /* phones: animations are wider than the screen, so say so and start in the middle */
+  function swipeHint() {
+    document.querySelectorAll('#simbox .stage').forEach(st => {
+      if (st.dataset.sw) return; if (st.scrollWidth <= st.clientWidth + 8) return; st.dataset.sw = 1;
+      st.tabIndex = 0; st.setAttribute('aria-label', 'Animation. Scroll sideways to see all of it.');
+      st.insertAdjacentHTML('afterend', '<p class="wadd-swipe"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8l-4 4 4 4M17 8l4 4-4 4M3 12h18"/></svg>Swipe the animation sideways to see all of it.</p>');
+      st.scrollLeft = (st.scrollWidth - st.clientWidth) / 2;
+    });
+  }
   function pauseBtn() {
     const box = document.getElementById('simbox'); if (!box || box.querySelector('.wadd-pausebar') || active < 1) return;
     box.insertAdjacentHTML('afterbegin', `<div class="wadd-pausebar"><button class="wadd-pause" aria-pressed="${paused}"></button></div>`);
@@ -16237,7 +16292,7 @@ window.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('button:not([aria-label])').forEach(b => { if (!b.textContent.trim()) { const t = b.title || (b.querySelector('svg') ? 'Button' : ''); if (t) b.setAttribute('aria-label', t); } });
     document.querySelectorAll('a[href]').forEach(a => { const h = a.getAttribute('href') || ''; if (h && h[0] !== '#' && !h.startsWith('javascript')) { if (a.target !== '_blank') a.target = '_blank'; a.rel = 'noopener'; if (!a.querySelector('.sr-nt')) a.insertAdjacentHTML('beforeend', '<span class="sr sr-nt"> (opens in a new tab)</span>'); } });
     document.querySelectorAll('.ring:not([role])').forEach(r => r.setAttribute('role', 'img'));
-    pauseBtn();
+    pauseBtn(); try { swipeHint(); } catch (e) { }
   }
 
 
@@ -16833,6 +16888,8 @@ h1{font-size:28px;line-height:1.18}
 :root[data-theme="dark"] .stage{box-shadow:0 14px 34px -18px rgba(0,0,0,.7)}
 @keyframes wstage{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .stage canvas{display:block}
+@media (max-width:600px){.stage{overflow-x:auto!important;overflow-y:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}}
+.wadd-swipe{display:flex;align-items:center;gap:7px;margin:8px 0 0;font-size:14px;color:var(--ink2)}
 .wadd-fade{position:absolute!important;inset:0;width:100%!important;height:100%!important;pointer-events:none;transition:opacity .38s ease;z-index:3}
 .ctrl input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:30px;background:transparent;cursor:pointer;--p:50%}
 .ctrl input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--accent) var(--p),var(--line) var(--p))}
@@ -19916,6 +19973,15 @@ window.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#simbox button'); if (b && !b.matches('.wadd-pause') && b.closest('.pillset')) fadeStage(); }, true);
   document.addEventListener('change', e => { if (e.target.matches && e.target.matches('#simbox select')) fadeStage(); }, true);
 
+  /* phones: animations are wider than the screen, so say so and start in the middle */
+  function swipeHint() {
+    document.querySelectorAll('#simbox .stage').forEach(st => {
+      if (st.dataset.sw) return; if (st.scrollWidth <= st.clientWidth + 8) return; st.dataset.sw = 1;
+      st.tabIndex = 0; st.setAttribute('aria-label', 'Animation. Scroll sideways to see all of it.');
+      st.insertAdjacentHTML('afterend', '<p class="wadd-swipe"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8l-4 4 4 4M17 8l4 4-4 4M3 12h18"/></svg>Swipe the animation sideways to see all of it.</p>');
+      st.scrollLeft = (st.scrollWidth - st.clientWidth) / 2;
+    });
+  }
   function pauseBtn() {
     const box = document.getElementById('simbox'); if (!box || box.querySelector('.wadd-pausebar') || active < 1) return;
     box.insertAdjacentHTML('afterbegin', `<div class="wadd-pausebar"><button class="wadd-pause" aria-pressed="${paused}"></button></div>`);
@@ -19936,7 +20002,7 @@ window.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('button:not([aria-label])').forEach(b => { if (!b.textContent.trim()) { const t = b.title || (b.querySelector('svg') ? 'Button' : ''); if (t) b.setAttribute('aria-label', t); } });
     document.querySelectorAll('a[href]').forEach(a => { const h = a.getAttribute('href') || ''; if (h && h[0] !== '#' && !h.startsWith('javascript')) { if (a.target !== '_blank') a.target = '_blank'; a.rel = 'noopener'; if (!a.querySelector('.sr-nt')) a.insertAdjacentHTML('beforeend', '<span class="sr sr-nt"> (opens in a new tab)</span>'); } });
     document.querySelectorAll('.ring:not([role])').forEach(r => r.setAttribute('role', 'img'));
-    pauseBtn();
+    pauseBtn(); try { swipeHint(); } catch (e) { }
   }
 
 
