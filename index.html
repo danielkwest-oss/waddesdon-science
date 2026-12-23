@@ -99,7 +99,7 @@ body.focusmode .topbar,body.focusmode header.hd{display:none}
 .rpgo{color:var(--ink2);display:grid}
 
 .medsvg{display:block}
-.flameic.hot{border-radius:50%;background:radial-gradient(circle at 50% 78%,#6B3413 0,#2A2117 48%,#14231B 100%)!important}.flameic{display:grid;place-items:center;width:52px;height:52px;background:var(--gold-soft);color:#B4541A}
+.flameic.hot{border-radius:50%;background:radial-gradient(circle at 50% 78%,var(--fg,#FF9A2E55) 0,rgba(22,33,27,0) 62%) #16211B!important}.flameic{display:grid;place-items:center;width:52px;height:52px;background:var(--gold-soft);color:#B4541A}
 .toast.big{padding:18px 20px;gap:16px;border-left:0;border-top:4px solid var(--brand-gold)}.toast.big b{font-size:19px}.toast.big .medsvg{animation:medin .95s cubic-bezier(.2,1.3,.4,1) both;overflow:visible}.toast.big .mshine{animation:mshine1 1.1s ease-out .75s both}@keyframes mshine1{from{transform:skewX(-18deg) translateX(0)}to{transform:skewX(-18deg) translateX(210px)}}
 .toast.out{opacity:0;transform:translateY(10px);transition:opacity .3s,transform .3s}
 @keyframes medin{from{transform:scale(.2) rotate(-40deg);opacity:0}to{transform:none;opacity:1}}
@@ -210,13 +210,13 @@ h2{font-size:34px;line-height:1.15;margin:0 0 8px}
 .motiv>div:last-child{border-right:0}
 .flame{color:#B4541A;width:58px;height:58px;flex:none;display:grid;place-items:center;font-size:34px;background:var(--gold-soft);border-radius:2px}
 .flame.cold{filter:grayscale(1);opacity:.6;border-radius:50%}
-.flame.hot{width:72px;height:72px;position:relative;border-radius:50%;background:radial-gradient(circle at 50% 78%,#6B3413 0,#2A2117 48%,#14231B 100%)}
+.flame.hot,.flameic.hot{background-color:#16211B}.flame.hot{width:72px;height:72px;position:relative;border-radius:50%;background:radial-gradient(circle at 50% 78%,var(--fg,#FF9A2E55) 0,rgba(22,33,27,0) 62%) #16211B}
 .flame.hot .fring{position:absolute;inset:0;width:72px;height:72px}.flame.hot .flsvg{grid-area:1/1;margin:-8px 0 0;overflow:visible}.flameic.hot .flsvg{margin-top:-5px;overflow:visible}
 .fglow{transform-box:fill-box;transform-origin:center;animation:fglow 1.9s ease-in-out infinite alternate}@keyframes fglow{from{transform:scale(.88);opacity:.7}to{transform:scale(1.08);opacity:1}}
 .fsp{opacity:0;animation:fsp 2s linear infinite}@keyframes fsp{0%{transform:translate(0,8px);opacity:0}15%{opacity:1}70%{opacity:.8}100%{transform:translate(var(--dx),-26px) scale(.3);opacity:0}}
-.flame.burst .flsvg{animation:fpop 1s cubic-bezier(.2,1.5,.4,1) both}@keyframes fpop{0%{transform:scale(.2)}45%{transform:scale(1.35)}100%{transform:none}}
-.flame.burst::after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid #FFB347;animation:fringo 1s ease-out .15s both}@keyframes fringo{from{transform:scale(.7);opacity:1}to{transform:scale(1.7);opacity:0}}
-.flame.burst>i{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#FFC63A;opacity:0;animation:fbit .9s ease-out .2s both}.flame.burst>i:nth-of-type(odd){background:#F4581C}
+.flame.burst .flsvg{animation:fpop 1s cubic-bezier(.2,1.5,.4,1) .3s both}@keyframes fpop{0%{transform:scale(.2);opacity:0}45%{transform:scale(1.35);opacity:1}100%{transform:none;opacity:1}}
+.flame.burst::after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid var(--fc,#FFB347);animation:fringo 1s ease-out .15s both}@keyframes fringo{from{transform:scale(.7);opacity:1}to{transform:scale(1.7);opacity:0}}
+.flame.burst>i{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:var(--fs,#FFC63A);opacity:0;animation:fbit .9s ease-out .2s both}.flame.burst>i:nth-of-type(odd){background:var(--fc,#F4581C)}.fold{grid-area:1/1;display:grid;place-items:center;animation:fold .55s ease-in both}@keyframes fold{0%,35%{opacity:1}100%{opacity:0;transform:scale(1.15)}}.flame.burst .fold .flsvg{animation:none}
 @keyframes fbit{0%{transform:rotate(var(--a)) translateX(16px);opacity:1}100%{transform:rotate(var(--a)) translateX(var(--r)) scale(.2);opacity:0}}
 .num-big.pop{animation:npop .7s cubic-bezier(.2,1.5,.4,1) .25s both;transform-origin:left center}@keyframes npop{0%{transform:scale(.5);opacity:0}60%{transform:scale(1.18);opacity:1}100%{transform:none}}
 .medmini{flex:none;display:grid;filter:drop-shadow(0 3px 6px rgba(0,0,0,.22))}
@@ -239,8 +239,9 @@ h2{font-size:34px;line-height:1.15;margin:0 0 8px}
 .wkring{width:58px;height:58px;flex:none}
 .dots{display:flex;gap:3px;margin-top:6px}
 .dots i{width:21px;height:21px;flex:none;border-radius:50%;background:var(--soft);border:1px solid var(--line);display:block;font-style:normal;font-weight:700;font-size:11px;line-height:19px;text-align:center;color:var(--ink2)}
-.dots i.on{background:#E3BE5C;border-color:#E3BE5C;color:#1a1a1a}
-.dots i.fz{color:#111;background:#9fc6e6;border-color:#9fc6e6}
+.dots i.on{--d:#E3BE5C;background:var(--d);border-color:var(--d);color:#1a1a1a}.dots i.d0{--d:#D22F2F;color:#fff}.dots i.d1{--d:#F58A1F}.dots i.d2{--d:#F7D038}.dots i.d3{--d:#3DB558}.dots i.d4{--d:#2B6FE0;color:#fff}.dots i.d5{--d:#4B3BC4;color:#fff}.dots i.d6{--d:#9A3FD1;color:#fff}
+.dots i.lit{animation:dlit .8s cubic-bezier(.2,1.6,.4,1) .5s both}@keyframes dlit{0%{transform:scale(.3)}55%{transform:scale(1.5)}100%{transform:none}}
+.dots i.fz{border:2px dashed var(--ink2);line-height:17px;color:var(--ink)}
 .dots i.today{outline:2px solid var(--navy);outline-offset:1px}
 @media (max-width:900px){.motiv{grid-template-columns:1fr}.motiv>div{border-right:0;border-bottom:1px solid var(--line)}.motiv>div:last-child{border-bottom:0}}
 
@@ -20738,19 +20739,32 @@ function flamePath(cx, base, w, h, sway, ph, t) {
   const flat = [cx - w * .3, base - .4], flat2 = [cx + w * .3, base - .4];
   return `M${f(bot[0])} ${f(bot[1])}` + seg([bot, flat].concat(L, [tip])) + seg([tip].concat(R, [flat2, bot])) + 'Z';
 }
+/* one colour per streak day, in a seven-day cycle: outer (base, middle, tip), middle (base, tip), core (base, tip), glow, spark */
+const FLC = [
+  ['orange', '#FF8A1F', '#F4581C', '#C92A14', '#FFC63A', '#FF7A1A', '#FFFBE0', '#FFD54A', '#FF9A2E', '#FFD36B'],
+  ['red', '#FF5A4A', '#E8202E', '#A30D22', '#FF9A7A', '#F63A3A', '#FFF0E6', '#FFB39A', '#FF3B3B', '#FF9C8A'],
+  ['pink', '#FF7AC0', '#F0369A', '#B3126E', '#FFB0DA', '#FF5CB0', '#FFF2FA', '#FFC2E3', '#FF4FAE', '#FFB0DA'],
+  ['purple', '#B07CFF', '#8A3FF0', '#5A1BB8', '#D3B4FF', '#A565FF', '#F8F0FF', '#DCC4FF', '#9B5CFF', '#D3B4FF'],
+  ['blue', '#5AA2FF', '#2472F2', '#143FB5', '#A3D0FF', '#4C96FF', '#F0F8FF', '#BBDDFF', '#3F8CFF', '#A9D3FF'],
+  ['turquoise', '#3FE3DC', '#12B5BD', '#087A8C', '#9CF6EC', '#35D6D2', '#EFFFFD', '#B8FAF2', '#22D3D3', '#A6F7EE'],
+  ['green', '#6BE86A', '#26B845', '#0C7A33', '#BDF79A', '#55DB5A', '#F6FFE8', '#D3FBAE', '#3FDB5B', '#BDF79A']
+];
+const flameCol = n => (Math.max(1, n) - 1) % 7;
 let flN = 0;
 function flameArt(n, size, soft) {
+  const ci = flameCol(n), c = FLC[ci], all = n >= 30 && !calm();
+  const st = (off, i, x) => `<stop offset="${off}" stop-color="${c[i]}"${x || ''}>${all ? `<animate attributeName="stop-color" dur="14s" repeatCount="indefinite" values="${Array.from({ length: 8 }, (_, j) => FLC[(ci + j) % 7][i]).join(';')}"/>` : ''}</stop>`;
   const lv = flameLv(n), k = 'fl' + (++flN), still = calm(), F = 14, g = [0, .8, .9, .97, 1.03, 1.08][lv] * (soft ? .86 : 1);
   const layer = (cx, w, h, sw, ph, dur, fill, op) => {
     const fr = Array.from({ length: F + 1 }, (_, i) => flamePath(cx, 57, w * g, h * g, sw, ph, i / F));
     return `<path d="${fr[0]}" fill="${fill}"${op ? ` opacity="${op}"` : ''}>${still ? '' : `<animate attributeName="d" dur="${dur}s" repeatCount="indefinite" values="${fr.join(';')}"/>`}</path>`;
   };
-  const sparks = lv >= 2 && !still ? Array.from({ length: [0, 0, 3, 4, 6, 8][lv] }, (_, i) => `<circle class="fsp" cx="${(24 + (i * 7.3) % 17).toFixed(1)}" cy="30" r="${(.8 + (i % 3) * .3).toFixed(1)}" fill="#FFD36B" style="--dx:${((i % 2 ? 1 : -1) * (3 + i * 1.4)).toFixed(1)}px;animation-delay:${(-i * .43).toFixed(2)}s;animation-duration:${(1.7 + (i % 4) * .35).toFixed(2)}s"/>`).join('') : '';
+  const sparks = lv >= 2 && !still ? Array.from({ length: [0, 0, 3, 4, 6, 8][lv] }, (_, i) => `<circle class="fsp" cx="${(24 + (i * 7.3) % 17).toFixed(1)}" cy="30" r="${(.8 + (i % 3) * .3).toFixed(1)}" fill="${c[9]}" style="--dx:${((i % 2 ? 1 : -1) * (3 + i * 1.4)).toFixed(1)}px;animation-delay:${(-i * .43).toFixed(2)}s;animation-duration:${(1.7 + (i % 4) * .35).toFixed(2)}s"/>`).join('') : '';
   return `<svg class="flsvg" width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true"><defs>
-    <linearGradient id="${k}a" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FF8A1F"/><stop offset=".5" stop-color="#F4581C"/><stop offset="1" stop-color="#C92A14"/></linearGradient>
-    <linearGradient id="${k}b" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FFC63A"/><stop offset="1" stop-color="#FF7A1A"/></linearGradient>
-    <linearGradient id="${k}c" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FFFBE0"/><stop offset="1" stop-color="#FFD54A"/></linearGradient>
-    <radialGradient id="${k}g"><stop offset="0" stop-color="#FF9A2E" stop-opacity=".55"/><stop offset="1" stop-color="#FF9A2E" stop-opacity="0"/></radialGradient></defs>
+    <linearGradient id="${k}a" x1="0" y1="1" x2="0" y2="0">${st(0, 1)}${st('.5', 2)}${st(1, 3)}</linearGradient>
+    <linearGradient id="${k}b" x1="0" y1="1" x2="0" y2="0">${st(0, 4)}${st(1, 5)}</linearGradient>
+    <linearGradient id="${k}c" x1="0" y1="1" x2="0" y2="0">${st(0, 6)}${st(1, 7)}</linearGradient>
+    <radialGradient id="${k}g">${st(0, 8, ' stop-opacity=".55"')}${st(1, 8, ' stop-opacity="0"')}</radialGradient></defs>
     <circle class="fglow" cx="32" cy="42" r="${16 + lv * 2.6}" fill="url(#${k}g)"/>
     ${lv >= 2 ? layer(23, 6.5, 27, 3, 1.1, 1.5, `url(#${k}a)`, .85) + layer(41.5, 6.5, 24, 3, 3.6, 1.7, `url(#${k}a)`, .85) : ''}
     ${layer(32, 14, 50, 4.6, 0, 1.9, `url(#${k}a)`)}${layer(32, 9.6, 35, 3.4, .7, 1.6, `url(#${k}b)`)}${layer(32, 5.6, 20, 2, 1.5, 1.3, `url(#${k}c)`)}${sparks}</svg>`;
@@ -20759,7 +20773,7 @@ function flameArt(n, size, soft) {
 function flameBadge(s, burst) {
   if (!s.n) return `<span class="flame cold" aria-hidden="true">${ic('flame', 34)}</span>`;
   const nx = STEPS.find(x => s.n < x), p = nx ? s.n / nx : 1, C = 2 * Math.PI * 34;
-  return `<span class="flame hot${burst ? ' burst' : ''}" aria-hidden="true"><svg class="fring" viewBox="0 0 72 72"><circle cx="36" cy="36" r="34" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="3"/><circle cx="36" cy="36" r="34" fill="none" stroke="#E3C26F" stroke-width="3" stroke-linecap="round" stroke-dasharray="${(C * p).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 36 36)"/></svg>${flameArt(s.n, 74, !s.todayDone)}${burst ? Array.from({ length: 12 }, (_, i) => `<i style="--a:${i * 30}deg;--r:${46 + (i % 3) * 9}px"></i>`).join('') : ''}</span>`;
+  return `<span class="flame hot${burst ? ' burst' : ''}" data-col="${FLC[flameCol(s.n)][0]}" style="--fc:${FLC[flameCol(s.n)][8]};--fg:${FLC[flameCol(s.n)][8]}55;--fs:${FLC[flameCol(s.n)][9]}" aria-hidden="true"><svg class="fring" viewBox="0 0 72 72"><circle cx="36" cy="36" r="34" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="3"/><circle cx="36" cy="36" r="34" fill="none" stroke="#E3C26F" stroke-width="3" stroke-linecap="round" stroke-dasharray="${(C * p).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 36 36)"/></svg>${burst && s.n > 1 ? `<span class="fold">${flameArt(s.n - 1, 74, true)}</span>` : ''}${flameArt(s.n, 74, !s.todayDone)}${burst ? Array.from({ length: 12 }, (_, i) => `<i style="--a:${i * 30}deg;--r:${46 + (i % 3) * 9}px"></i>`).join('') : ''}</span>`;
 }
 let flameBurst = false;
 function award(id) {
@@ -20810,7 +20824,7 @@ function recordActivity(m) {
   if (first) {
     const w = weekInfo();
     flameBurst = true;
-    toast(`<span class="flameic hot">${flameArt(s.n, 54)}</span>`, s.n > 1 ? `${s.n}-day streak!` : 'Streak started!', w.done >= 5 ? `Weekly goal reached: ${w.done} revision days this week.` : `Today counts. ${w.done} of 5 revision days this week.`, false);
+    toast(`<span class="flameic hot" style="--fc:${FLC[flameCol(s.n)][8]};--fg:${FLC[flameCol(s.n)][8]}55">${flameArt(s.n, 54)}</span>`, s.n > 1 ? `${s.n}-day streak!` : 'Streak started!', w.done >= 5 ? `Weekly goal reached: ${w.done} revision days this week.` : `Today counts. ${w.done} of 5 revision days this week.`, false);
   }
   checkBadges({ comeback });
 }
@@ -20958,14 +20972,14 @@ function render() {
 function streakPanel() {
   const s = streakInfo(), w = weekInfo(), nb = Object.keys(H.badges).length;
   const msg = s.todayDone ? 'Done for today. Come back tomorrow to keep it going.' : s.n ? 'Finish one activity today to keep your streak.' : 'Finish a quiz, flashcards or calculation to start one.';
-  const bst = flameBurst && !calm(); flameBurst = false;
+  const bst = flameBurst && !calm(), lit = bst; flameBurst = false;
   const fz = s.frozenDays.length ? ' A streak freeze covered a missed day.' : '';
   const newest = Object.keys(H.badges).filter(x => BADGE[x]).sort((a, b) => H.badges[a] < H.badges[b] ? 1 : -1)[0];
   const r = 24, C = 2 * Math.PI * r, p = Math.min(1, w.done / 5);
   return `<div class="card motiv" aria-label="Your revision streak">
     <div>${flameBadge(s, bst)}<div><span class="lab">Streak</span><div class="num-big${bst ? ' pop' : ''}">${s.n} day${s.n === 1 ? '' : 's'}</div><small>${msg}${fz}</small></div></div>
     <div><svg class="wkring" viewBox="0 0 58 58" role="img" aria-label="${w.done} of 5 revision days this week"><circle cx="29" cy="29" r="${r}" fill="none" stroke="var(--soft)" stroke-width="7"/><circle cx="29" cy="29" r="${r}" fill="none" stroke="var(--brand-gold)" stroke-width="7" stroke-dasharray="${C * p} ${C}" transform="rotate(-90 29 29)"/><text x="29" y="34" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">${w.done}/5</text></svg>
-      <div><span class="lab">This week's goal</span><div class="dots" aria-hidden="true">${w.days.map((d, i) => `<i class="${d.on ? 'on' : s.frozenDays.includes(d.k) ? 'fz' : ''} ${d.today ? 'today' : ''}">${'MTWTFSS'[i]}</i>`).join('')}</div><small>${w.done >= 5 ? 'Goal reached. Brilliant work!' : `Revise on ${5 - w.done} more day${5 - w.done === 1 ? '' : 's'} this week.`}</small></div></div>
+      <div><span class="lab">This week's goal</span><div class="dots" aria-hidden="true">${w.days.map((d, i) => `<i class="${d.on ? 'on d' + i : s.frozenDays.includes(d.k) ? 'fz' : ''} ${d.today ? 'today' : ''} ${d.today && lit ? 'lit' : ''}">${'MTWTFSS'[i]}</i>`).join('')}</div><small>${w.done >= 5 ? 'Goal reached. Brilliant work!' : `Revise on ${5 - w.done} more day${5 - w.done === 1 ? '' : 's'} this week.`}</small></div></div>
     <div><span class="medmini" aria-hidden="true">${medal(newest || 'first', !!newest, 66)}</span><div><span class="lab">Badges</span><div class="num-big">${nb} of ${BADGES.length}</div><small><button class="btn ghost sm" data-hv="badges" style="margin-top:6px">Badge cabinet</button></small></div></div>
   </div>`;
 }
