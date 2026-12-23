@@ -228,6 +228,7 @@ h2{font-size:34px;line-height:1.15;margin:0 0 8px}
 .exnote{grid-column:2;margin:0;padding:0 18px 14px;font-size:13px;color:var(--ink2)}.linkbtn.dk{color:var(--navy);font:inherit;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
 @media (max-width:900px){.exnext{grid-row:auto}.exams{grid-template-columns:1fr}.exlist{grid-template-columns:1fr 1fr;padding:14px 14px 8px}.exnote{grid-column:1;padding:0 14px 14px}.exrow b{font-size:15px}}
 @media (max-width:620px){.bgrid{grid-template-columns:1fr 1fr!important;gap:10px!important}.badge{padding:14px 10px!important}.badge b{font-size:15px!important}.badge>span:not(.medal):not(.bprog){font-size:13px!important}.topbar .wrap{flex-wrap:nowrap!important;gap:6px!important}.topbar .tag{font-size:11px!important;white-space:nowrap}.topbar button{padding:0 8px!important}.topbar button span{display:none}}
+@media (max-width:350px){.topbar .tag{letter-spacing:0;font-size:10px!important}.topbar .wrap{gap:4px!important}.topbar button{padding:0 6px!important}}
 /* settings */
 .setr{display:flex;gap:20px;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--line)}.setr:last-child{border-bottom:0}.setr>div:first-child{max-width:640px}.setr b{display:block;font:600 18px Poppins,"Segoe UI",sans-serif}.setr>div>span{display:block;color:var(--ink2);font-size:15px;line-height:1.5}.setr .sts{color:var(--ink);font-weight:700;margin-top:6px}.setr .btn{margin-top:10px}.setr .seg{flex:none}
 .swt{flex:none;display:inline-flex;align-items:center;gap:10px;background:none;border:0;padding:8px 0;min-height:44px;cursor:pointer;color:var(--ink);font:700 15px "Open Sans",Arial,sans-serif}.swt i{width:52px;height:30px;border-radius:15px;background:#6D746F;position:relative;transition:background-color .2s}.swt i::after{content:"";position:absolute;left:4px;top:4px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.35)}.swt[aria-checked="true"] i{background:#2F7D5C}.swt[aria-checked="true"] i::after{transform:translateX(22px)}.swt span{width:26px;text-align:left}.swt:disabled{opacity:.55;cursor:default}
@@ -921,13 +922,15 @@ h1{font-weight:700}
 @media (max-width:640px){
 .wtop{display:none}
 .top .wrap{display:flex;flex-wrap:wrap;gap:8px!important;padding-top:8px!important;padding-bottom:8px!important;align-items:center}
-.top .brand{flex:1;min-width:0;order:3}.top .brand .logo{display:none!important}.top .brand small{display:none}.top .brand b{font-size:17px;white-space:nowrap}
+.top .brand{flex:1 1 0!important;min-width:0!important;overflow:hidden;text-align:left;order:3}.top .brand>span:last-child{min-width:0}.top .wrap::after{content:"";order:5;flex:0 0 100%;height:0;margin-top:-8px}.top .brand .logo{display:none!important}.top .brand small{display:none}.top .brand b{display:block;font-size:17px;line-height:1.15;white-space:normal}
 #back{order:1;padding:0 10px!important}#back span{display:none}.wadd-hubbtn{order:2;padding:0 10px!important}
-#full{order:4;padding:0 10px!important}#full span{display:none}#full[aria-pressed="true"] span{display:inline}#theme{order:5}
+#full{order:4;padding:0 10px!important}#full span{display:none}#full[aria-pressed="true"] span{display:inline}#theme{order:4}
 .top .fullbtn,.top .iconbtn{height:40px!important;min-width:40px;justify-content:center}
-.top .spacer{display:none}.top .toggles{display:contents}.top .seg{order:6;flex:1 1 auto}.top .seg button{flex:1;padding:7px 4px;font-size:13.5px;white-space:nowrap}
+.top .spacer{display:none}.top .toggles{display:contents}.top .seg{order:6;flex:1 1 auto;min-width:0}.top .seg button{flex:1 1 auto;padding:7px 4px;font-size:13.5px;white-space:nowrap}
 h1{font-size:28px;line-height:1.18}
 }
+@media (max-width:480px){#full[aria-pressed="true"] span{display:none}}
+@media (max-width:389px){.top .seg button{font-size:12px;padding:8px 2px}.top .brand b{font-size:15.5px}}
 /* animation stage and controls */
 .stage{position:relative;overflow:hidden;border:1px solid var(--line);background:linear-gradient(180deg,var(--canvas-bg),color-mix(in srgb,var(--canvas-bg) 90%,var(--accent)));box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 14px 34px -18px rgba(20,50,38,.35);animation:wstage .4s ease-out}
 :root[data-theme="dark"] .stage{box-shadow:0 14px 34px -18px rgba(0,0,0,.7)}
@@ -997,7 +1000,7 @@ footer{border-top:3px solid var(--brand-gold);margin-top:44px!important}
 </head>
 <body>
 <div class="wtop" aria-hidden="true"><div class="wrap">Waddesdon School&nbsp;<span>·</span>&nbsp;Science</div></div><header class="top"><div class="wrap">
-  <button class="brand" data-go='{"name":"home"}' aria-label="Home"><span class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19C5 10 10 5 20 4c0 10-5 15-14 15z"/><path d="M5 19 13 11"/></svg></span><span><b>Biology Paper 1</b><small>Waddesdon School · AQA GCSE</small></span></button>
+  <button class="brand" data-go='{"name":"home"}' aria-label="Home"><span class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19C5 10 10 5 20 4c0 10-5 15-14 15z"/><path d="M5 19 13 11"/></svg></span><span><b>Biology Paper&nbsp;1</b><small>Waddesdon School · AQA GCSE</small></span></button>
   <span class="spacer"></span>
   <div class="toggles">
     <div class="seg" role="group" aria-label="Qualification"><button data-qual="comb">Combined Science</button><button data-qual="bio">Biology</button></div>
@@ -3949,13 +3952,15 @@ h1{font-weight:700}
 @media (max-width:640px){
 .wtop{display:none}
 .top .wrap{display:flex;flex-wrap:wrap;gap:8px!important;padding-top:8px!important;padding-bottom:8px!important;align-items:center}
-.top .brand{flex:1;min-width:0;order:3}.top .brand .logo{display:none!important}.top .brand small{display:none}.top .brand b{font-size:17px;white-space:nowrap}
+.top .brand{flex:1 1 0!important;min-width:0!important;overflow:hidden;text-align:left;order:3}.top .brand>span:last-child{min-width:0}.top .wrap::after{content:"";order:5;flex:0 0 100%;height:0;margin-top:-8px}.top .brand .logo{display:none!important}.top .brand small{display:none}.top .brand b{display:block;font-size:17px;line-height:1.15;white-space:normal}
 #back{order:1;padding:0 10px!important}#back span{display:none}.wadd-hubbtn{order:2;padding:0 10px!important}
-#full{order:4;padding:0 10px!important}#full span{display:none}#full[aria-pressed="true"] span{display:inline}#theme{order:5}
+#full{order:4;padding:0 10px!important}#full span{display:none}#full[aria-pressed="true"] span{display:inline}#theme{order:4}
 .top .fullbtn,.top .iconbtn{height:40px!important;min-width:40px;justify-content:center}
-.top .spacer{display:none}.top .toggles{display:contents}.top .seg{order:6;flex:1 1 auto}.top .seg button{flex:1;padding:7px 4px;font-size:13.5px;white-space:nowrap}
+.top .spacer{display:none}.top .toggles{display:contents}.top .seg{order:6;flex:1 1 auto;min-width:0}.top .seg button{flex:1 1 auto;padding:7px 4px;font-size:13.5px;white-space:nowrap}
 h1{font-size:28px;line-height:1.18}
 }
+@media (max-width:480px){#full[aria-pressed="true"] span{display:none}}
+@media (max-width:389px){.top .seg button{font-size:12px;padding:8px 2px}.top .brand b{font-size:15.5px}}
 /* animation stage and controls */
 .stage{position:relative;overflow:hidden;border:1px solid var(--line);background:linear-gradient(180deg,var(--canvas-bg),color-mix(in srgb,var(--canvas-bg) 90%,var(--accent)));box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 14px 34px -18px rgba(20,50,38,.35);animation:wstage .4s ease-out}
 :root[data-theme="dark"] .stage{box-shadow:0 14px 34px -18px rgba(0,0,0,.7)}
@@ -4025,7 +4030,7 @@ footer{border-top:3px solid var(--brand-gold);margin-top:44px!important}
 </head>
 <body>
 <div class="wtop" aria-hidden="true"><div class="wrap">Waddesdon School&nbsp;<span>·</span>&nbsp;Science</div></div><header class="top"><div class="wrap">
-  <button class="brand" data-go='{"name":"home"}' aria-label="Home"><span class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4 19a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3l-6-10V3"/><path d="M7 15h10"/></svg></span><span><b>Chemistry Paper 1</b><small>Waddesdon School · AQA GCSE</small></span></button>
+  <button class="brand" data-go='{"name":"home"}' aria-label="Home"><span class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4 19a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3l-6-10V3"/><path d="M7 15h10"/></svg></span><span><b>Chemistry Paper&nbsp;1</b><small>Waddesdon School · AQA GCSE</small></span></button>
   <span class="spacer"></span>
   <div class="toggles">
     <div class="seg" role="group" aria-label="Qualification"><button data-qual="comb">Combined Science</button><button data-qual="chem">Chemistry</button></div>
@@ -7307,13 +7312,15 @@ h1{font-weight:700}
 @media (max-width:640px){
 .wtop{display:none}
 .top .wrap{display:flex;flex-wrap:wrap;gap:8px!important;padding-top:8px!important;padding-bottom:8px!important;align-items:center}
-.top .brand{flex:1;min-width:0;order:3}.top .brand .logo{display:none!important}.top .brand small{display:none}.top .brand b{font-size:17px;white-space:nowrap}
+.top .brand{flex:1 1 0!important;min-width:0!important;overflow:hidden;text-align:left;order:3}.top .brand>span:last-child{min-width:0}.top .wrap::after{content:"";order:5;flex:0 0 100%;height:0;margin-top:-8px}.top .brand .logo{display:none!important}.top .brand small{display:none}.top .brand b{display:block;font-size:17px;line-height:1.15;white-space:normal}
 #back{order:1;padding:0 10px!important}#back span{display:none}.wadd-hubbtn{order:2;padding:0 10px!important}
-#full{order:4;padding:0 10px!important}#full span{display:none}#full[aria-pressed="true"] span{display:inline}#theme{order:5}
+#full{order:4;padding:0 10px!important}#full span{display:none}#full[aria-pressed="true"] span{display:inline}#theme{order:4}
 .top .fullbtn,.top .iconbtn{height:40px!important;min-width:40px;justify-content:center}
-.top .spacer{display:none}.top .toggles{display:contents}.top .seg{order:6;flex:1 1 auto}.top .seg button{flex:1;padding:7px 4px;font-size:13.5px;white-space:nowrap}
+.top .spacer{display:none}.top .toggles{display:contents}.top .seg{order:6;flex:1 1 auto;min-width:0}.top .seg button{flex:1 1 auto;padding:7px 4px;font-size:13.5px;white-space:nowrap}
 h1{font-size:28px;line-height:1.18}
 }
+@media (max-width:480px){#full[aria-pressed="true"] span{display:none}}
+@media (max-width:389px){.top .seg button{font-size:12px;padding:8px 2px}.top .brand b{font-size:15.5px}}
 /* animation stage and controls */
 .stage{position:relative;overflow:hidden;border:1px solid var(--line);background:linear-gradient(180deg,var(--canvas-bg),color-mix(in srgb,var(--canvas-bg) 90%,var(--accent)));box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 14px 34px -18px rgba(20,50,38,.35);animation:wstage .4s ease-out}
 :root[data-theme="dark"] .stage{box-shadow:0 14px 34px -18px rgba(0,0,0,.7)}
@@ -7383,7 +7390,7 @@ footer{border-top:3px solid var(--brand-gold);margin-top:44px!important}
 </head>
 <body>
 <div class="wtop" aria-hidden="true"><div class="wrap">Waddesdon School&nbsp;<span>·</span>&nbsp;Science</div></div><header class="top"><div class="wrap">
-  <button class="brand" data-go='{"name":"home"}' aria-label="Home"><span class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><span><b>Physics Paper 1</b><small>Waddesdon School · AQA GCSE</small></span></button>
+  <button class="brand" data-go='{"name":"home"}' aria-label="Home"><span class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><span><b>Physics Paper&nbsp;1</b><small>Waddesdon School · AQA GCSE</small></span></button>
   <span class="spacer"></span>
   <div class="toggles">
     <div class="seg" role="group" aria-label="Qualification"><button data-qual="comb">Combined Science</button><button data-qual="phys">Physics</button></div>
@@ -10821,13 +10828,15 @@ h1{font-weight:700}
 @media (max-width:640px){
 .wtop{display:none}
 .top .wrap{display:flex;flex-wrap:wrap;gap:8px!important;padding-top:8px!important;padding-bottom:8px!important;align-items:center}
-.top .brand{flex:1;min-width:0;order:3}.top .brand .logo{display:none!important}.top .brand small{display:none}.top .brand b{font-size:17px;white-space:nowrap}
+.top .brand{flex:1 1 0!important;min-width:0!important;overflow:hidden;text-align:left;order:3}.top .brand>span:last-child{min-width:0}.top .wrap::after{content:"";order:5;flex:0 0 100%;height:0;margin-top:-8px}.top .brand .logo{display:none!important}.top .brand small{display:none}.top .brand b{display:block;font-size:17px;line-height:1.15;white-space:normal}
 #back{order:1;padding:0 10px!important}#back span{display:none}.wadd-hubbtn{order:2;padding:0 10px!important}
-#full{order:4;padding:0 10px!important}#full span{display:none}#full[aria-pressed="true"] span{display:inline}#theme{order:5}
+#full{order:4;padding:0 10px!important}#full span{display:none}#full[aria-pressed="true"] span{display:inline}#theme{order:4}
 .top .fullbtn,.top .iconbtn{height:40px!important;min-width:40px;justify-content:center}
-.top .spacer{display:none}.top .toggles{display:contents}.top .seg{order:6;flex:1 1 auto}.top .seg button{flex:1;padding:7px 4px;font-size:13.5px;white-space:nowrap}
+.top .spacer{display:none}.top .toggles{display:contents}.top .seg{order:6;flex:1 1 auto;min-width:0}.top .seg button{flex:1 1 auto;padding:7px 4px;font-size:13.5px;white-space:nowrap}
 h1{font-size:28px;line-height:1.18}
 }
+@media (max-width:480px){#full[aria-pressed="true"] span{display:none}}
+@media (max-width:389px){.top .seg button{font-size:12px;padding:8px 2px}.top .brand b{font-size:15.5px}}
 /* animation stage and controls */
 .stage{position:relative;overflow:hidden;border:1px solid var(--line);background:linear-gradient(180deg,var(--canvas-bg),color-mix(in srgb,var(--canvas-bg) 90%,var(--accent)));box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 14px 34px -18px rgba(20,50,38,.35);animation:wstage .4s ease-out}
 :root[data-theme="dark"] .stage{box-shadow:0 14px 34px -18px rgba(0,0,0,.7)}
@@ -10897,7 +10906,7 @@ footer{border-top:3px solid var(--brand-gold);margin-top:44px!important}
 </head>
 <body>
 <div class="wtop" aria-hidden="true"><div class="wrap">Waddesdon School&nbsp;<span>·</span>&nbsp;Science</div></div><header class="top"><div class="wrap">
-  <button class="brand" data-go='{"name":"home"}' aria-label="Home"><span class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19C5 10 10 5 20 4c0 10-5 15-14 15z"/><path d="M5 19 13 11"/></svg></span><span><b>Biology Paper 2</b><small>Waddesdon School · AQA GCSE</small></span></button>
+  <button class="brand" data-go='{"name":"home"}' aria-label="Home"><span class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19C5 10 10 5 20 4c0 10-5 15-14 15z"/><path d="M5 19 13 11"/></svg></span><span><b>Biology Paper&nbsp;2</b><small>Waddesdon School · AQA GCSE</small></span></button>
   <span class="spacer"></span>
   <div class="toggles">
     <div class="seg" role="group" aria-label="Qualification"><button data-qual="comb">Combined Science</button><button data-qual="bio">Biology</button></div>
@@ -13880,13 +13889,15 @@ h1{font-weight:700}
 @media (max-width:640px){
 .wtop{display:none}
 .top .wrap{display:flex;flex-wrap:wrap;gap:8px!important;padding-top:8px!important;padding-bottom:8px!important;align-items:center}
-.top .brand{flex:1;min-width:0;order:3}.top .brand .logo{display:none!important}.top .brand small{display:none}.top .brand b{font-size:17px;white-space:nowrap}
+.top .brand{flex:1 1 0!important;min-width:0!important;overflow:hidden;text-align:left;order:3}.top .brand>span:last-child{min-width:0}.top .wrap::after{content:"";order:5;flex:0 0 100%;height:0;margin-top:-8px}.top .brand .logo{display:none!important}.top .brand small{display:none}.top .brand b{display:block;font-size:17px;line-height:1.15;white-space:normal}
 #back{order:1;padding:0 10px!important}#back span{display:none}.wadd-hubbtn{order:2;padding:0 10px!important}
-#full{order:4;padding:0 10px!important}#full span{display:none}#full[aria-pressed="true"] span{display:inline}#theme{order:5}
+#full{order:4;padding:0 10px!important}#full span{display:none}#full[aria-pressed="true"] span{display:inline}#theme{order:4}
 .top .fullbtn,.top .iconbtn{height:40px!important;min-width:40px;justify-content:center}
-.top .spacer{display:none}.top .toggles{display:contents}.top .seg{order:6;flex:1 1 auto}.top .seg button{flex:1;padding:7px 4px;font-size:13.5px;white-space:nowrap}
+.top .spacer{display:none}.top .toggles{display:contents}.top .seg{order:6;flex:1 1 auto;min-width:0}.top .seg button{flex:1 1 auto;padding:7px 4px;font-size:13.5px;white-space:nowrap}
 h1{font-size:28px;line-height:1.18}
 }
+@media (max-width:480px){#full[aria-pressed="true"] span{display:none}}
+@media (max-width:389px){.top .seg button{font-size:12px;padding:8px 2px}.top .brand b{font-size:15.5px}}
 /* animation stage and controls */
 .stage{position:relative;overflow:hidden;border:1px solid var(--line);background:linear-gradient(180deg,var(--canvas-bg),color-mix(in srgb,var(--canvas-bg) 90%,var(--accent)));box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 14px 34px -18px rgba(20,50,38,.35);animation:wstage .4s ease-out}
 :root[data-theme="dark"] .stage{box-shadow:0 14px 34px -18px rgba(0,0,0,.7)}
@@ -13956,7 +13967,7 @@ footer{border-top:3px solid var(--brand-gold);margin-top:44px!important}
 </head>
 <body>
 <div class="wtop" aria-hidden="true"><div class="wrap">Waddesdon School&nbsp;<span>·</span>&nbsp;Science</div></div><header class="top"><div class="wrap">
-  <button class="brand" data-go='{"name":"home"}' aria-label="Home"><span class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4 19a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3l-6-10V3"/><path d="M7 15h10"/></svg></span><span><b>Chemistry Paper 2</b><small>Waddesdon School · AQA GCSE</small></span></button>
+  <button class="brand" data-go='{"name":"home"}' aria-label="Home"><span class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4 19a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3l-6-10V3"/><path d="M7 15h10"/></svg></span><span><b>Chemistry Paper&nbsp;2</b><small>Waddesdon School · AQA GCSE</small></span></button>
   <span class="spacer"></span>
   <div class="toggles">
     <div class="seg" role="group" aria-label="Qualification"><button data-qual="comb">Combined Science</button><button data-qual="chem">Chemistry</button></div>
@@ -17181,13 +17192,15 @@ h1{font-weight:700}
 @media (max-width:640px){
 .wtop{display:none}
 .top .wrap{display:flex;flex-wrap:wrap;gap:8px!important;padding-top:8px!important;padding-bottom:8px!important;align-items:center}
-.top .brand{flex:1;min-width:0;order:3}.top .brand .logo{display:none!important}.top .brand small{display:none}.top .brand b{font-size:17px;white-space:nowrap}
+.top .brand{flex:1 1 0!important;min-width:0!important;overflow:hidden;text-align:left;order:3}.top .brand>span:last-child{min-width:0}.top .wrap::after{content:"";order:5;flex:0 0 100%;height:0;margin-top:-8px}.top .brand .logo{display:none!important}.top .brand small{display:none}.top .brand b{display:block;font-size:17px;line-height:1.15;white-space:normal}
 #back{order:1;padding:0 10px!important}#back span{display:none}.wadd-hubbtn{order:2;padding:0 10px!important}
-#full{order:4;padding:0 10px!important}#full span{display:none}#full[aria-pressed="true"] span{display:inline}#theme{order:5}
+#full{order:4;padding:0 10px!important}#full span{display:none}#full[aria-pressed="true"] span{display:inline}#theme{order:4}
 .top .fullbtn,.top .iconbtn{height:40px!important;min-width:40px;justify-content:center}
-.top .spacer{display:none}.top .toggles{display:contents}.top .seg{order:6;flex:1 1 auto}.top .seg button{flex:1;padding:7px 4px;font-size:13.5px;white-space:nowrap}
+.top .spacer{display:none}.top .toggles{display:contents}.top .seg{order:6;flex:1 1 auto;min-width:0}.top .seg button{flex:1 1 auto;padding:7px 4px;font-size:13.5px;white-space:nowrap}
 h1{font-size:28px;line-height:1.18}
 }
+@media (max-width:480px){#full[aria-pressed="true"] span{display:none}}
+@media (max-width:389px){.top .seg button{font-size:12px;padding:8px 2px}.top .brand b{font-size:15.5px}}
 /* animation stage and controls */
 .stage{position:relative;overflow:hidden;border:1px solid var(--line);background:linear-gradient(180deg,var(--canvas-bg),color-mix(in srgb,var(--canvas-bg) 90%,var(--accent)));box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 14px 34px -18px rgba(20,50,38,.35);animation:wstage .4s ease-out}
 :root[data-theme="dark"] .stage{box-shadow:0 14px 34px -18px rgba(0,0,0,.7)}
@@ -17257,7 +17270,7 @@ footer{border-top:3px solid var(--brand-gold);margin-top:44px!important}
 </head>
 <body>
 <div class="wtop" aria-hidden="true"><div class="wrap">Waddesdon School&nbsp;<span>·</span>&nbsp;Science</div></div><header class="top"><div class="wrap">
-  <button class="brand" data-go='{"name":"home"}' aria-label="Home"><span class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><span><b>Physics Paper 2</b><small>Waddesdon School · AQA GCSE</small></span></button>
+  <button class="brand" data-go='{"name":"home"}' aria-label="Home"><span class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><span><b>Physics Paper&nbsp;2</b><small>Waddesdon School · AQA GCSE</small></span></button>
   <span class="spacer"></span>
   <div class="toggles">
     <div class="seg" role="group" aria-label="Qualification"><button data-qual="comb">Combined Science</button><button data-qual="phys">Physics</button></div>
