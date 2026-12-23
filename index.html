@@ -99,8 +99,8 @@ body.focusmode .topbar,body.focusmode header.hd{display:none}
 .rpgo{color:var(--ink2);display:grid}
 
 .medsvg{display:block}
-.flameic{display:grid;place-items:center;width:52px;height:52px;background:var(--gold-soft);color:#B4541A}
-.toast.big{padding:18px 20px;gap:16px;border-left:0;border-top:4px solid var(--brand-gold)}.toast.big b{font-size:19px}.toast.big .medsvg{animation:medin .7s cubic-bezier(.2,1.5,.4,1) both}
+.flameic.hot{border-radius:50%;background:radial-gradient(circle at 50% 78%,#6B3413 0,#2A2117 48%,#14231B 100%)!important}.flameic{display:grid;place-items:center;width:52px;height:52px;background:var(--gold-soft);color:#B4541A}
+.toast.big{padding:18px 20px;gap:16px;border-left:0;border-top:4px solid var(--brand-gold)}.toast.big b{font-size:19px}.toast.big .medsvg{animation:medin .95s cubic-bezier(.2,1.3,.4,1) both;overflow:visible}.toast.big .mshine{animation:mshine1 1.1s ease-out .75s both}@keyframes mshine1{from{transform:skewX(-18deg) translateX(0)}to{transform:skewX(-18deg) translateX(210px)}}
 .toast.out{opacity:0;transform:translateY(10px);transition:opacity .3s,transform .3s}
 @keyframes medin{from{transform:scale(.2) rotate(-40deg);opacity:0}to{transform:none;opacity:1}}
 /* gentle page changes */
@@ -209,15 +209,38 @@ h2{font-size:34px;line-height:1.15;margin:0 0 8px}
 .motiv>div{padding:20px 24px;border-right:1px solid var(--line);display:flex;gap:16px;align-items:center}
 .motiv>div:last-child{border-right:0}
 .flame{color:#B4541A;width:58px;height:58px;flex:none;display:grid;place-items:center;font-size:34px;background:var(--gold-soft);border-radius:2px}
-.flame.cold{filter:grayscale(1);opacity:.6}
+.flame.cold{filter:grayscale(1);opacity:.6;border-radius:50%}
+.flame.hot{width:72px;height:72px;position:relative;border-radius:50%;background:radial-gradient(circle at 50% 78%,#6B3413 0,#2A2117 48%,#14231B 100%)}
+.flame.hot .fring{position:absolute;inset:0;width:72px;height:72px}.flame.hot .flsvg{grid-area:1/1;margin:-8px 0 0;overflow:visible}.flameic.hot .flsvg{margin-top:-5px;overflow:visible}
+.fglow{transform-box:fill-box;transform-origin:center;animation:fglow 1.9s ease-in-out infinite alternate}@keyframes fglow{from{transform:scale(.88);opacity:.7}to{transform:scale(1.08);opacity:1}}
+.fsp{opacity:0;animation:fsp 2s linear infinite}@keyframes fsp{0%{transform:translate(0,8px);opacity:0}15%{opacity:1}70%{opacity:.8}100%{transform:translate(var(--dx),-26px) scale(.3);opacity:0}}
+.flame.burst .flsvg{animation:fpop 1s cubic-bezier(.2,1.5,.4,1) both}@keyframes fpop{0%{transform:scale(.2)}45%{transform:scale(1.35)}100%{transform:none}}
+.flame.burst::after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid #FFB347;animation:fringo 1s ease-out .15s both}@keyframes fringo{from{transform:scale(.7);opacity:1}to{transform:scale(1.7);opacity:0}}
+.flame.burst>i{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#FFC63A;opacity:0;animation:fbit .9s ease-out .2s both}.flame.burst>i:nth-of-type(odd){background:#F4581C}
+@keyframes fbit{0%{transform:rotate(var(--a)) translateX(16px);opacity:1}100%{transform:rotate(var(--a)) translateX(var(--r)) scale(.2);opacity:0}}
+.num-big.pop{animation:npop .7s cubic-bezier(.2,1.5,.4,1) .25s both;transform-origin:left center}@keyframes npop{0%{transform:scale(.5);opacity:0}60%{transform:scale(1.18);opacity:1}100%{transform:none}}
+.medmini{flex:none;display:grid;filter:drop-shadow(0 3px 6px rgba(0,0,0,.22))}
+.mshine{animation:mshine 5.5s ease-in-out infinite}@keyframes mshine{0%,62%{transform:skewX(-18deg) translateX(0)}88%,100%{transform:skewX(-18deg) translateX(210px)}}
+/* exam countdown */
+.exams{margin-top:18px;display:grid;grid-template-columns:270px 1fr;gap:0}.exnext{grid-row:1/3;padding:20px 24px;background:#1F4D3A linear-gradient(150deg,#1F4D3A,#123024);color:#fff}.exnext .lab{font-size:12px;text-transform:uppercase;letter-spacing:.12em;font-weight:700;color:#F0D58A}
+.exbig{display:flex;align-items:baseline;gap:8px;font-family:Poppins,"Segoe UI",sans-serif;margin:4px 0 6px}.exbig b{font-size:52px;line-height:1.1;font-weight:700}.exbig span{font-size:20px;font-weight:600;color:#F0D58A}.exnext p{margin:0;line-height:1.45}.exnext small{display:block;margin-top:6px;font-size:14px;color:#D9E6DE}
+.exlist{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:16px 18px 8px}.exrow{font:inherit;color:var(--ink);text-align:left;background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--avc);padding:10px 12px;cursor:pointer;border-radius:2px;display:flex;flex-direction:column;justify-content:flex-start}.exrow em{margin-top:auto!important;padding-top:4px}.exrow:hover{border-color:var(--ink2);border-top-color:var(--avc)}.exrow b,.exrow span,.exrow em{display:block}.exrow span{font-size:13px;color:var(--ink2);line-height:1.4}.exrow em{font-style:normal;font-weight:700;margin-top:4px}.exrow.nx{background:var(--gold-soft)}.exrow.nx span{color:var(--ink)}.exrow.done b{text-decoration:line-through}
+.exnote{grid-column:2;margin:0;padding:0 18px 14px;font-size:13px;color:var(--ink2)}.linkbtn.dk{color:var(--navy);font:inherit;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+@media (max-width:900px){.exnext{grid-row:auto}.exams{grid-template-columns:1fr}.exlist{grid-template-columns:1fr 1fr;padding:14px 14px 8px}.exnote{grid-column:1;padding:0 14px 14px}.exrow b{font-size:15px}}
+@media (max-width:620px){.bgrid{grid-template-columns:1fr 1fr!important;gap:10px!important}.badge{padding:14px 10px!important}.badge b{font-size:15px!important}.badge>span:not(.medal):not(.bprog){font-size:13px!important}.topbar .wrap{flex-wrap:nowrap!important;gap:6px!important}.topbar .tag{font-size:11px!important;white-space:nowrap}.topbar button{padding:0 8px!important}.topbar button span{display:none}}
+/* settings */
+.setr{display:flex;gap:20px;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--line)}.setr:last-child{border-bottom:0}.setr>div:first-child{max-width:640px}.setr b{display:block;font:600 18px Poppins,"Segoe UI",sans-serif}.setr>div>span{display:block;color:var(--ink2);font-size:15px;line-height:1.5}.setr .sts{color:var(--ink);font-weight:700;margin-top:6px}.setr .btn{margin-top:10px}.setr .seg{flex:none}
+.swt{flex:none;display:inline-flex;align-items:center;gap:10px;background:none;border:0;padding:8px 0;min-height:44px;cursor:pointer;color:var(--ink);font:700 15px "Open Sans",Arial,sans-serif}.swt i{width:52px;height:30px;border-radius:15px;background:#6D746F;position:relative;transition:background-color .2s}.swt i::after{content:"";position:absolute;left:4px;top:4px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.35)}.swt[aria-checked="true"] i{background:#2F7D5C}.swt[aria-checked="true"] i::after{transform:translateX(22px)}.swt span{width:26px;text-align:left}.swt:disabled{opacity:.55;cursor:default}
+@media (max-width:620px){.setr{flex-wrap:wrap;padding:18px;gap:12px}}
+.remline{margin-top:18px;padding:14px 18px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-left:5px solid var(--brand-gold)}.remline>span:first-child{flex:1 1 300px}.rlb{display:flex;gap:16px;align-items:center}
 .num-big{font-size:30px;line-height:1}
 .motiv small{display:block;color:var(--ink2);font-size:14px;line-height:1.4;margin-top:4px}
 .motiv .lab{font-size:12px;text-transform:uppercase;letter-spacing:.12em;font-weight:700;color:var(--ink2)}
 .wkring{width:58px;height:58px;flex:none}
-.dots{display:flex;gap:5px;margin-top:6px}
-.dots i{width:16px;height:16px;border-radius:50%;background:var(--soft);border:1px solid var(--line);display:block;font-style:normal;font-size:9px;line-height:14px;text-align:center;color:var(--ink2)}
-.dots i.on{background:var(--brand-gold);border-color:var(--brand-gold)}
-.dots i.fz{background:#9fc6e6;border-color:#9fc6e6}
+.dots{display:flex;gap:3px;margin-top:6px}
+.dots i{width:21px;height:21px;flex:none;border-radius:50%;background:var(--soft);border:1px solid var(--line);display:block;font-style:normal;font-weight:700;font-size:11px;line-height:19px;text-align:center;color:var(--ink2)}
+.dots i.on{background:#E3BE5C;border-color:#E3BE5C;color:#1a1a1a}
+.dots i.fz{color:#111;background:#9fc6e6;border-color:#9fc6e6}
 .dots i.today{outline:2px solid var(--navy);outline-offset:1px}
 @media (max-width:900px){.motiv{grid-template-columns:1fr}.motiv>div{border-right:0;border-bottom:1px solid var(--line)}.motiv>div:last-child{border-bottom:0}}
 
@@ -399,7 +422,10 @@ details.sci .mini{width:200px}
 .bgrid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
 .badge{padding:18px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
 .badge .medal{display:grid;place-items:center;filter:drop-shadow(0 4px 8px rgba(0,0,0,.18))}
-.badge.locked .medal{filter:none;opacity:.42}
+.badge.locked .medal{filter:none;opacity:.5}
+.badge.got{border-top:4px solid var(--brand-gold);animation:bin .5s ease-out both;animation-delay:calc(min(var(--i),12)*45ms)}@keyframes bin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}.badge.got .medal{transition:transform .5s cubic-bezier(.2,1.3,.4,1)}.badge.got:hover .medal{transform:rotateY(18deg) scale(1.06)}.badge.got .mshine{animation-delay:calc(var(--i)*.35s)}
+.cabh{font-size:24px;margin:28px 0 14px}.cabh span{font:400 16px "Open Sans",Arial,sans-serif;color:var(--ink2);margin-left:8px}
+.badge .bprog{width:100%;max-width:150px;height:7px;border-radius:4px;background:var(--soft);border:1px solid var(--line);overflow:hidden;margin-top:auto}.badge .bprog i{display:block;height:100%;background:var(--brand-gold)}
 .badge b{font-family:Poppins,"Segoe UI",sans-serif;font-weight:600;font-size:17px}
 .badge span{font-size:14px;color:var(--ink2);line-height:1.4}
 .badge em{font-style:normal;font-size:13px;font-weight:700;color:var(--good)}
@@ -461,7 +487,7 @@ body.inapp #hub{display:none}
 </g></svg></div><b>GCSE Science Revision</b><span>Waddesdon School</span><i></i></div>
 <a class="skip" href="#main">Skip to main content</a>
 <div id="hub">
-<div class="topbar"><div class="wrap"><span class="tag">Waddesdon School <span>·</span> Science</span><span class="sp"></span><button id="fsbtn" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Full page</span></button><button id="themebtn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><span id="themelbl">Dark mode</span></button></div></div>
+<div class="topbar"><div class="wrap"><span class="tag">Waddesdon School <span>·</span> Science</span><span class="sp"></span><button id="fsbtn" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Full page</span></button><button id="setbtn" data-hv="settings" aria-label="Settings"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/></svg><span>Settings</span></button><button id="themebtn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><span id="themelbl">Dark mode</span></button></div></div>
 <header class="hd"><div class="wrap">
   <button class="wm" data-hv="home" aria-label="Home"><span class="crest"><svg xmlns="http://www.w3.org/2000/svg" width="42" height="42" aria-hidden="true" viewBox="0 0 512 512"><defs><linearGradient id="ci-bg" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#2F7457"/><stop offset="1" stop-color="#123024"/></linearGradient><linearGradient id="ci-au" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBE9B4"/><stop offset=".45" stop-color="#E0BC5E"/><stop offset="1" stop-color="#B08A33"/></linearGradient><linearGradient id="ci-liq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0D07A"/><stop offset="1" stop-color="#C9982F"/></linearGradient><clipPath id="ci-body"><path d="M84 32V78L40 158Q33 174 50 176H150Q167 174 160 158L116 78V32Z"/></clipPath></defs><rect width="512" height="512" fill="url(#ci-bg)"/><g transform="translate(-12.800000000000011 -15.488) scale(2.688)"><path d="M84 32V78L40 158Q33 174 50 176H150Q167 174 160 158L116 78V32Z" fill="#fff" fill-opacity=".13"/><g clip-path="url(#ci-body)"><path d="M20 124Q60 106 100 122T180 118V190H20Z" fill="url(#ci-liq)"/><path d="M20 124Q60 106 100 122T180 118" fill="none" stroke="#FFF3CC" stroke-width="4"/></g><circle cx="84" cy="148" r="9" fill="#fff" fill-opacity=".92"/><circle cx="116" cy="156" r="6" fill="#fff" fill-opacity=".85"/><circle cx="106" cy="136" r="4.500" fill="#fff" fill-opacity=".85"/><circle cx="100" cy="96" r="5" fill="#F0D07A"/><circle cx="95" cy="74" r="3.500" fill="#F0D07A"/><path d="M84 32V78L40 158Q33 174 50 176H150Q167 174 160 158L116 78V32" fill="none" stroke="url(#ci-au)" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/><rect x="67" y="22" width="66" height="15" rx="7.5" fill="url(#ci-au)"/></g></svg></span><span><small>Waddesdon School</small><b>GCSE Science Revision</b></span></button>
   <span class="sp"></span>
@@ -474,7 +500,7 @@ body.inapp #hub{display:none}
 <footer class="ft">
   <div class="wrap">
     <div><p class="strap">Dignity, Kindness &amp; Respect</p><p><b>Waddesdon Church of England School</b><br>Science Department</p><p>GCSE Science revision for AQA Combined Science: Trilogy (8464), Biology (8461), Chemistry (8462) and Physics (8463).</p></div>
-    <div><h4>Your progress</h4><p>Your progress, streak and badges are saved only in this browser on this device. Nothing is sent anywhere. Using a different computer or browser starts a fresh record.</p></div>
+    <div><h4>Your progress</h4><p>Your progress, streak and badges are saved only in this browser on this device. Nothing is sent anywhere, and reminders are worked out on your own device. Using a different computer or browser starts a fresh record.</p></div>
     <div><h4>About this app</h4><p>Content follows the AQA specifications. This resource is not produced or endorsed by AQA. Links open third-party websites (YouTube, Cognito, Physics &amp; Maths Tutor, AQA).</p></div>
   </div>
   <div class="bar"><div class="wrap2">© Waddesdon School Science Department · For Waddesdon students · Version 23 December 2026 · <button class="linkbtn" id="wopen">Show the welcome guide</button><span class="updwrap"> · <button class="linkbtn" id="updchk" type="button">Check for updates</button> <span id="updmsg" role="status"></span></span></div></div>
@@ -20628,6 +20654,7 @@ const numOf = (a, t) => t.num ? (isSep() ? t.num.p : (t.num.c || t.num.p)) : '';
 
 /* ---------- drawn icons (24 x 24 line set) ---------- */
 const ICO = {
+  gear: '<circle cx="12" cy="12" r="3.2"/><path d="M12 2.800v3M12 18.200v3M2.800 12h3M18.200 12h3M5.500 5.500l2.100 2.100M16.400 16.400l2.100 2.100M5.500 18.500l2.100-2.100M16.400 7.600l2.100-2.100"/><circle cx="12" cy="12" r="6.600"/>',
   chev: '<path d="M9 5l7 7-7 7"/>',
   gauge: '<path d="M4 18a8.5 8.5 0 1 1 16 0"/><path d="M12 14.5l4.2-5"/><circle cx="12" cy="15" r="1.6" fill="currentColor"/><path d="M6.4 11.4l1.2.7M12 6.6V8M17.6 11.4l-.4.2"/>',
   medal: '<path d="M7.5 3l3 6M16.5 3l-3 6"/><circle cx="12" cy="15" r="6"/><path d="M12 12.2l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2L9.1 14.3l2-.3z" fill="currentColor" stroke-width=".8"/>',
@@ -20648,16 +20675,23 @@ const ICO = {
 const ic = (n, s = 24, w = 1.8) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[n]}</svg>`;
 /* a struck medal: gold rim, green face, line icon, optional number */
 let medN = 0;
+const MEDC = { streak: ['#D8622A', '#5A1C0B'], write: ['#4470A6', '#142A47'], mile: ['#85539A', '#331A40'], prac: ['#3E8C6C', '#143527'] };
+const MEDF = id => /^s\d+$/.test(id) ? 'streak' : ['exam', 'written25', 'mini1', 'mini6', 'sixm5'].includes(id) ? 'write' : ['first', 'trio', 'papers', 'comeback', 'gold5', 'green'].includes(id) ? 'mile' : 'prac';
 function medal(id, got = true, size = 84) {
   const b = BADGE[id], k = 'm' + (++medN), num = { s3: '3', s7: '7', s14: '14', s30: '30', calc50: '50', quiz10: '10', calc10: '10', cards10: '10', perfect: '100', daily7: '7', daily30: '30', fix10: '10', fix50: '50', written25: '25' }[id];
-  const pts = Array.from({ length: 48 }, (_, i) => { const r = i % 2 ? 45 : 47.500, a = i / 48 * Math.PI * 2; return (50 + r * Math.cos(a)).toFixed(1) + ',' + (50 + r * Math.sin(a)).toFixed(1); }).join(' ');
-  return `<svg class="medsvg" width="${size}" height="${size}" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="${k}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${got ? '#F4DE9A' : '#D9DBD8'}"/><stop offset=".5" stop-color="${got ? '#C9A54A' : '#B9BDB9'}"/><stop offset="1" stop-color="${got ? '#9A7726' : '#9DA29E'}"/></linearGradient><radialGradient id="${k}f" cx=".38" cy=".3" r=".9"><stop offset="0" stop-color="${got ? '#3A7D61' : '#8F9691'}"/><stop offset="1" stop-color="${got ? '#173B2C' : '#777E79'}"/></radialGradient></defs>
-    <polygon points="${pts}" fill="url(#${k}g)"/><circle cx="50" cy="50" r="38" fill="url(#${k}f)" stroke="${got ? '#F4DE9A' : '#D9DBD8'}" stroke-width="1.500"/>
-    <g transform="translate(${num ? 32 : 26} ${num ? 19 : 26}) scale(${num ? 1.5 : 2})" color="#fff" fill="none" stroke="#fff" stroke-width="${num ? 1.700 : 1.500}" stroke-linecap="round" stroke-linejoin="round">${ICO[b[1]]}</g>
-    ${num ? `<text x="50" y="74" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-weight="700" font-size="${num.length > 2 ? 15 : 18}" fill="${got ? '#F4DE9A' : '#fff'}">${num}${id === 'perfect' ? '%' : ''}</text>` : ''}
-    <path d="M20 38a34 34 0 0 1 24-21" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/></svg>`;
+  const pts = Array.from({ length: 72 }, (_, i) => { const r = i % 2 ? 46 : 48.5, a = i / 72 * Math.PI * 2; return (50 + r * Math.cos(a)).toFixed(1) + ',' + (50 + r * Math.sin(a)).toFixed(1); }).join(' ');
+  const c = got ? MEDC[MEDF(id)] : ['#8F9691', '#6D746F'], g = got ? ['#FFF3C4', '#E3BE5C', '#A67C22', '#F3D98B', '#8A6516'] : ['#E4E6E3', '#C3C7C3', '#9DA29E', '#D0D3D0', '#8F9490'];
+  return `<svg class="medsvg" width="${size}" height="${size}" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="${k}g" x1=".1" y1="0" x2=".9" y2="1">${g.map((x, i) => `<stop offset="${i * .25}" stop-color="${x}"/>`).join('')}</linearGradient><linearGradient id="${k}h" x1=".9" y1="1" x2=".1" y2="0">${g.map((x, i) => `<stop offset="${i * .25}" stop-color="${x}"/>`).join('')}</linearGradient><radialGradient id="${k}f" cx=".36" cy=".26" r=".95"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></radialGradient><linearGradient id="${k}s"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="${k}c"><circle cx="50" cy="50" r="47"/></clipPath></defs>
+    <polygon points="${pts}" fill="url(#${k}g)"/><circle cx="50" cy="50" r="42" fill="url(#${k}h)"/><circle cx="50" cy="50" r="38" fill="url(#${k}f)"/><circle cx="50" cy="50" r="35" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width=".8" stroke-dasharray="1.2 2.6"/>
+    <g transform="translate(${num ? 32 : 26} ${num ? 18 : 26}) scale(${num ? 1.5 : 2})" color="#fff" fill="none" stroke="#fff" stroke-width="${num ? 1.7 : 1.5}" stroke-linecap="round" stroke-linejoin="round">${ICO[b[1]]}</g>
+    ${num ? `<text x="50" y="74" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-weight="700" font-size="${num.length > 2 ? 15 : 19}" fill="${got ? '#FBE3A2' : '#fff'}">${num}${id === 'perfect' ? '%' : ''}</text>` : ''}
+    <path d="M19 40a33 33 0 0 1 25-22.500" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="3" stroke-linecap="round"/>${got ? `<g clip-path="url(#${k}c)"><rect class="mshine" x="-40" y="-20" width="30" height="140" fill="url(#${k}s)" transform="skewX(-18)"/></g>` : ''}</svg>`;
 }
-
+/* how far along each badge is: [so far, needed], or null where a count would not help */
+function badgeProg(id) {
+  const c = H.counts, st = streakInfo().n, m = { s3: [st, 3], s7: [st, 7], s14: [st, 14], s30: [st, 30], quiz10: [c.quiz, 10], calc10: [c.calcRight, 10], calc50: [c.calcRight, 50], cards10: [c.cards, 10], sixm5: [c.sixm, 5], trio: [SCI_ORDER.filter(x => H.sci[x]).length, 3], papers: [[1, 2].filter(x => H.papers[x]).length, 2], daily7: [L.daily.n, 7], daily30: [L.daily.n, 30], fix10: [L.fixed, 10], fix50: [L.fixed, 50], written25: [L.wn, 25], mini6: [new Set(L.mini.map(x => x.a)).size, 6], gold5: [levCount().c[3], 5] }[id];
+  return m ? [Math.min(m[0] || 0, m[1]), m[1]] : null;
+}
 /* ---------- badges ---------- */
 const BADGES = [
   ['first', 'sprout', 'First step', 'Finish your first activity: a quiz, match-up, flashcards, calculation or practical.'],
@@ -20687,6 +20721,47 @@ const BADGES = [
   ['gold5', 'medal', 'Going for gold', 'Reach gold in 5 subtopics.'],
 ];
 const BADGE = Object.fromEntries(BADGES.map(b => [b[0], b]));
+
+/* ---------- the streak flame: three layers whose outlines really move; it grows with the streak ---------- */
+const calm = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
+const STEPS = [3, 7, 14, 30];
+const flameLv = n => n <= 0 ? 0 : 1 + STEPS.filter(x => n >= x).length;
+function flamePath(cx, base, w, h, sway, ph, t) {
+  const T = Math.PI * 2, N = 9, L = [], R = [], hh = h * (1 + .06 * Math.sin(T * t + ph) + .035 * Math.sin(T * 2 * t + ph * 2));
+  for (let i = 0; i < N; i++) {
+    const u = i / N, x = cx + sway * Math.pow(u, 1.5) * Math.sin(T * t - 3.4 * u + ph) + sway * .35 * u * u * Math.sin(T * 2 * t - 5 * u + ph);
+    const ww = w * 1.62 * Math.sqrt(u) * Math.pow(1 - u, .95) * (1 + .05 * Math.sin(T * 2 * t - 6 * u + ph)), y = base - hh * u;
+    if (i) L.push([x - ww, y]); R.unshift([x + ww, y]); if (!i) R.pop();
+  }
+  const tip = [cx + sway * Math.sin(T * t - 3.4 + ph) + sway * .35 * Math.sin(T * 2 * t - 5 + ph), base - hh], bot = [cx, base];
+  const f = n => n.toFixed(1), seg = pts => { let d = ''; for (let i = 0; i < pts.length - 1; i++) { const a = pts[i - 1] || pts[i], b = pts[i], c = pts[i + 1], e = pts[i + 2] || c; d += `C${f(b[0] + (c[0] - a[0]) / 6)} ${f(b[1] + (c[1] - a[1]) / 6)} ${f(c[0] - (e[0] - b[0]) / 6)} ${f(c[1] - (e[1] - b[1]) / 6)} ${f(c[0])} ${f(c[1])}`; } return d; };
+  const flat = [cx - w * .3, base - .4], flat2 = [cx + w * .3, base - .4];
+  return `M${f(bot[0])} ${f(bot[1])}` + seg([bot, flat].concat(L, [tip])) + seg([tip].concat(R, [flat2, bot])) + 'Z';
+}
+let flN = 0;
+function flameArt(n, size, soft) {
+  const lv = flameLv(n), k = 'fl' + (++flN), still = calm(), F = 14, g = [0, .8, .9, .97, 1.03, 1.08][lv] * (soft ? .86 : 1);
+  const layer = (cx, w, h, sw, ph, dur, fill, op) => {
+    const fr = Array.from({ length: F + 1 }, (_, i) => flamePath(cx, 57, w * g, h * g, sw, ph, i / F));
+    return `<path d="${fr[0]}" fill="${fill}"${op ? ` opacity="${op}"` : ''}>${still ? '' : `<animate attributeName="d" dur="${dur}s" repeatCount="indefinite" values="${fr.join(';')}"/>`}</path>`;
+  };
+  const sparks = lv >= 2 && !still ? Array.from({ length: [0, 0, 3, 4, 6, 8][lv] }, (_, i) => `<circle class="fsp" cx="${(24 + (i * 7.3) % 17).toFixed(1)}" cy="30" r="${(.8 + (i % 3) * .3).toFixed(1)}" fill="#FFD36B" style="--dx:${((i % 2 ? 1 : -1) * (3 + i * 1.4)).toFixed(1)}px;animation-delay:${(-i * .43).toFixed(2)}s;animation-duration:${(1.7 + (i % 4) * .35).toFixed(2)}s"/>`).join('') : '';
+  return `<svg class="flsvg" width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true"><defs>
+    <linearGradient id="${k}a" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FF8A1F"/><stop offset=".5" stop-color="#F4581C"/><stop offset="1" stop-color="#C92A14"/></linearGradient>
+    <linearGradient id="${k}b" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FFC63A"/><stop offset="1" stop-color="#FF7A1A"/></linearGradient>
+    <linearGradient id="${k}c" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FFFBE0"/><stop offset="1" stop-color="#FFD54A"/></linearGradient>
+    <radialGradient id="${k}g"><stop offset="0" stop-color="#FF9A2E" stop-opacity=".55"/><stop offset="1" stop-color="#FF9A2E" stop-opacity="0"/></radialGradient></defs>
+    <circle class="fglow" cx="32" cy="42" r="${16 + lv * 2.6}" fill="url(#${k}g)"/>
+    ${lv >= 2 ? layer(23, 6.5, 27, 3, 1.1, 1.5, `url(#${k}a)`, .85) + layer(41.5, 6.5, 24, 3, 3.6, 1.7, `url(#${k}a)`, .85) : ''}
+    ${layer(32, 14, 50, 4.6, 0, 1.9, `url(#${k}a)`)}${layer(32, 9.6, 35, 3.4, .7, 1.6, `url(#${k}b)`)}${layer(32, 5.6, 20, 2, 1.5, 1.3, `url(#${k}c)`)}${sparks}</svg>`;
+}
+/* round flame with a gold ring that fills towards the next streak badge */
+function flameBadge(s, burst) {
+  if (!s.n) return `<span class="flame cold" aria-hidden="true">${ic('flame', 34)}</span>`;
+  const nx = STEPS.find(x => s.n < x), p = nx ? s.n / nx : 1, C = 2 * Math.PI * 34;
+  return `<span class="flame hot${burst ? ' burst' : ''}" aria-hidden="true"><svg class="fring" viewBox="0 0 72 72"><circle cx="36" cy="36" r="34" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="3"/><circle cx="36" cy="36" r="34" fill="none" stroke="#E3C26F" stroke-width="3" stroke-linecap="round" stroke-dasharray="${(C * p).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 36 36)"/></svg>${flameArt(s.n, 74, !s.todayDone)}${burst ? Array.from({ length: 12 }, (_, i) => `<i style="--a:${i * 30}deg;--r:${46 + (i % 3) * 9}px"></i>`).join('') : ''}</span>`;
+}
+let flameBurst = false;
 function award(id) {
   if (H.badges[id]) return;
   H.badges[id] = dkey(today()); saveH();
@@ -20734,18 +20809,22 @@ function recordActivity(m) {
   saveH();
   if (first) {
     const w = weekInfo();
-    toast(`<span class="flameic">${ic('flame', 34)}</span>`, s.n > 1 ? `${s.n}-day streak!` : 'Streak started!', w.done >= 5 ? `Weekly goal reached: ${w.done} revision days this week.` : `Today counts. ${w.done} of 5 revision days this week.`, false);
+    flameBurst = true;
+    toast(`<span class="flameic hot">${flameArt(s.n, 54)}</span>`, s.n > 1 ? `${s.n}-day streak!` : 'Streak started!', w.done >= 5 ? `Weekly goal reached: ${w.done} revision days this week.` : `Today counts. ${w.done} of 5 revision days this week.`, false);
   }
   checkBadges({ comeback });
 }
 
 /* ---------- toasts + confetti ---------- */
+const waitT = [];
 function toast(e, title, msg, big) {
   if (holdT) { heldT.push([e, title, msg, big]); return; }
+  if ($('#toasts').children.length >= 2) { waitT.push([e, title, msg, big]); return; }
   const el = document.createElement('div'); el.className = 'toast' + (big ? ' big' : ''); el.setAttribute('role', 'status');
   el.innerHTML = `<span class="e" aria-hidden="true">${e}</span><div><b>${esc(title)}</b><span>${esc(msg)}</span></div><button aria-label="Dismiss">×</button>`;
-  $('#toasts').appendChild(el); el.querySelector('button').onclick = () => el.remove();
-  setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 320); }, big ? 7000 : 4500);
+  $('#toasts').appendChild(el); const gone = () => { if (!el.isConnected) return; el.remove(); if (waitT.length) toast(...waitT.shift()); };
+  el.querySelector('button').onclick = gone;
+  setTimeout(() => { el.classList.add('out'); setTimeout(gone, 320); }, waitT.length ? 3500 : big ? 6000 : 4500);
   if (big) confetti();
 }
 function confetti() {
@@ -20862,6 +20941,7 @@ function render() {
   if (LX[view.v]) m.innerHTML = LX[view.v][0]();
   else if (view.v === 'conf') m.innerHTML = pageConf();
   else if (view.v === 'badges') m.innerHTML = pageBadges();
+  else if (view.v === 'settings') { m.innerHTML = pageSettings(); syncSegs(); }
   else if (view.v === 'rps') m.innerHTML = pageRPs();
   else if (view.v === 'sparx') { if (view.q != null) spQ = view.q; m.innerHTML = pageSparx(); }
   else { m.innerHTML = pageHome(); renderPapers(); bindSearch(); bindPoster(); }
@@ -20878,13 +20958,15 @@ function render() {
 function streakPanel() {
   const s = streakInfo(), w = weekInfo(), nb = Object.keys(H.badges).length;
   const msg = s.todayDone ? 'Done for today. Come back tomorrow to keep it going.' : s.n ? 'Finish one activity today to keep your streak.' : 'Finish a quiz, flashcards or calculation to start one.';
+  const bst = flameBurst && !calm(); flameBurst = false;
   const fz = s.frozenDays.length ? ' A streak freeze covered a missed day.' : '';
+  const newest = Object.keys(H.badges).filter(x => BADGE[x]).sort((a, b) => H.badges[a] < H.badges[b] ? 1 : -1)[0];
   const r = 24, C = 2 * Math.PI * r, p = Math.min(1, w.done / 5);
   return `<div class="card motiv" aria-label="Your revision streak">
-    <div><span class="flame ${s.n ? '' : 'cold'}" aria-hidden="true">${ic('flame', 34)}</span><div><span class="lab">Streak</span><div class="num-big">${s.n} day${s.n === 1 ? '' : 's'}</div><small>${msg}${fz}</small></div></div>
+    <div>${flameBadge(s, bst)}<div><span class="lab">Streak</span><div class="num-big${bst ? ' pop' : ''}">${s.n} day${s.n === 1 ? '' : 's'}</div><small>${msg}${fz}</small></div></div>
     <div><svg class="wkring" viewBox="0 0 58 58" role="img" aria-label="${w.done} of 5 revision days this week"><circle cx="29" cy="29" r="${r}" fill="none" stroke="var(--soft)" stroke-width="7"/><circle cx="29" cy="29" r="${r}" fill="none" stroke="var(--brand-gold)" stroke-width="7" stroke-dasharray="${C * p} ${C}" transform="rotate(-90 29 29)"/><text x="29" y="34" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">${w.done}/5</text></svg>
       <div><span class="lab">This week's goal</span><div class="dots" aria-hidden="true">${w.days.map((d, i) => `<i class="${d.on ? 'on' : s.frozenDays.includes(d.k) ? 'fz' : ''} ${d.today ? 'today' : ''}">${'MTWTFSS'[i]}</i>`).join('')}</div><small>${w.done >= 5 ? 'Goal reached. Brilliant work!' : `Revise on ${5 - w.done} more day${5 - w.done === 1 ? '' : 's'} this week.`}</small></div></div>
-    <div><span class="flame" aria-hidden="true" style="background:var(--navy-soft);color:var(--navy)">${ic('medal', 34)}</span><div><span class="lab">Badges</span><div class="num-big">${nb} of ${BADGES.length}</div><small><button class="btn ghost sm" data-hv="badges" style="margin-top:6px">Badge cabinet</button></small></div></div>
+    <div><span class="medmini" aria-hidden="true">${medal(newest || 'first', !!newest, 66)}</span><div><span class="lab">Badges</span><div class="num-big">${nb} of ${BADGES.length}</div><small><button class="btn ghost sm" data-hv="badges" style="margin-top:6px">Badge cabinet</button></small></div></div>
   </div>`;
 }
 const AVC = { bio: '#3F7D5C', chem: '#6A5A9C', phys: '#2D6A8F' };
@@ -20904,7 +20986,7 @@ function pageHome() {
       <p>Revise AQA Biology, Chemistry and Physics for Paper 1 and Paper 2, with animations, quizzes, exam questions with mark schemes, FIFA calculation practice and required practicals.</p>
       <div class="row"><button class="btn gold" data-scroll="papers">Start revising</button><button class="btn line" data-hv="conf">My confidence</button><button class="btn line installbtn" id="installbtn" type="button">Install the app</button></div>
     </div></section>
-    <div class="wrap">${streakPanel()}${todayBand()}${resumeCard()}</div>
+    <div class="wrap">${streakPanel()}${remLine()}${examPanel()}${todayBand()}${resumeCard()}</div>
     <section class="band" style="padding-top:40px"><div class="wrap">
       <p class="kicker">Find a topic</p><h2>What do you want to revise?</h2>
       <div class="search"><label for="q" class="sr">Search every topic in Paper 1 and Paper 2</label><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Try “osmosis”, “half-life” or “titration”" autocomplete="off"></div>
@@ -20924,6 +21006,7 @@ function pageHome() {
         <button class="card tool" data-hv="badges"><span class="ic" aria-hidden="true">${ic('medal', 28)}</span><span><b>Badge cabinet</b><span>${Object.keys(H.badges).length} of ${BADGES.length} badges earned. Your best streak: ${H.best || 0} days.</span></span></button>
         <button class="card tool" data-hv="sparx"><span class="ic" aria-hidden="true">${ic('target', 28)}</span><span><b>Sparx Science</b><span>Log-in help and the Sparx code for every topic, for exam practice.</span></span></button>
         <button class="card tool" data-hv="rps"><span class="ic" aria-hidden="true">${ic('flask', 28)}</span><span><b>Required practicals</b><span>Every practical in one place: CIDER walkthroughs, quizzes and one-page sheets.</span></span></button>
+        <button class="card tool" data-hv="settings"><span class="ic" aria-hidden="true">${ic('gear', 28)}</span><span><b>Settings</b><span>Reminders, exam countdown, course, tier and appearance.</span></span></button>
       </div>
     </div></section>
     <section class="band" aria-labelledby="mmh" id="mindmaps"><div class="wrap">
@@ -21277,13 +21360,71 @@ function bindSparx() {
 }
 
 /* ---------- badges page ---------- */
+function cabinet() {
+  const got = BADGES.filter(b => H.badges[b[0]]).sort((a, b) => H.badges[a[0]] < H.badges[b[0]] ? 1 : -1), rest = BADGES.filter(b => !H.badges[b[0]]);
+  const frac = b => { const p = badgeProg(b[0]); return p ? p[0] / p[1] : 0; }; rest.sort((a, b) => frac(b) - frac(a));
+  const card = ([id, e, name, how], i) => {
+    const g = H.badges[id], p = g ? null : badgeProg(id);
+    return `<div class="card badge ${g ? 'got' : 'locked'}" style="--i:${i}"><span class="medal" aria-hidden="true">${medal(id, !!g, 104)}</span><b>${name}</b><span>${how}</span>${g ? '<em>Earned</em>' : p ? `<span class="bprog"><i style="width:${Math.round(p[0] / p[1] * 100)}%"></i></span><em>${p[0]} of ${p[1]}</em>` : '<em>Not earned yet</em>'}</div>`;
+  };
+  return `${got.length ? `<h2 class="cabh">Earned <span>${got.length} of ${BADGES.length}</span></h2><div class="bgrid shelf">${got.map(card).join('')}</div>` : ''}${rest.length ? `<h2 class="cabh">${got.length ? 'Still to earn' : 'Badges to earn'} <span>closest first</span></h2><div class="bgrid">${rest.map(card).join('')}</div>` : ''}`;
+}
+/* ---------- GCSE dates (AQA May/June 2027 timetable, all morning papers) ---------- */
+const EXAMS = [['bio1', '2027-05-11'], ['chem1', '2027-05-17'], ['phys1', '2027-05-25'], ['bio2', '2027-06-10'], ['chem2', '2027-06-15'], ['phys2', '2027-06-18']];
+const daysTo = d => Math.round((new Date(d + 'T12:00:00') - today()) / 864e5);
+const dayTxt = n => n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : `${n} days`;
+function examPanel() {
+  if (H.cd === false) return '';
+  const nx = EXAMS.find(x => daysTo(x[1]) >= 0); if (!nx) return '';
+  const name = id => { const a = appById(id); return `${SCI[a.sci]} Paper\u00a0${a.paper}`; }, fmt = (d, o) => new Date(d + 'T12:00:00').toLocaleDateString('en-GB', o).replace(',', '');
+  const n = daysTo(nx[1]), w = Math.floor(n / 7), wk = n >= 14 ? `That is ${w} weeks${n % 7 ? ` and ${n % 7} day${n % 7 === 1 ? '' : 's'}` : ''}.` : n === 0 ? 'Good luck! You’ve got this.' : n === 1 ? 'Pack your calculator, then get a good night’s sleep.' : '';
+  return `<section class="card exams" aria-labelledby="exh"><div class="exnext"><span class="lab">Next GCSE science exam</span><div class="exbig"><b>${n > 1 ? n : dayTxt(n)}</b>${n > 1 ? '<span>days</span>' : ''}</div><p><b id="exh">${name(nx[0])}</b><br>${fmt(nx[1], { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}, morning</p>${wk ? `<small>${wk}</small>` : ''}</div>
+    <div class="exlist">${EXAMS.map(([id, d]) => { const k = daysTo(d); return `<button class="exrow ${k < 0 ? 'done' : ''} ${id === nx[0] ? 'nx' : ''}" data-open="${id}" style="--avc:${AVC[appById(id).sci]}"><b>${name(id)}</b><span>${fmt(d, { weekday: 'short', day: 'numeric', month: 'long' })}, morning · ${isSep() ? '1h 45m' : '1h 15m'}</span><em>${k < 0 ? 'Done' : dayTxt(k)}</em></button>`; }).join('')}</div>
+    <p class="exnote">Year 11, summer 2027, ${isSep() ? 'separate sciences' : 'Combined Science: Trilogy'}. Tap a paper to revise it. Check your own exam timetable from school for start times and rooms. Not in Year 11? <button class="linkbtn dk" data-hv="settings">Hide this in Settings</button>.</p></section>`;
+}
+/* ---------- settings ---------- */
+let RCAP = 'file'; /* file | browser | ios | none | ok */
+const remOn = () => H.remind !== false;
+function remStatus() {
+  const perm = window.Notification ? Notification.permission : 'denied';
+  if (RCAP !== 'ok') return { can: 0, t: { file: 'Reminders only work in the installed app, not in this downloaded file.', browser: 'Reminders only work once the app is installed. Use Chrome on an Android phone or a computer.', ios: 'iPhones and iPads don’t let this app send reminders by itself. Set a repeating alarm or a Reminders entry instead.', none: 'This device or browser doesn’t support reminders from this app.' }[RCAP] };
+  if (!remOn()) return { can: 1, t: 'Reminders are off.' };
+  if (perm === 'granted') return { can: 1, t: 'Reminders are on.' };
+  if (perm === 'denied') return { can: 1, t: 'Reminders are on here, but this device is blocking notifications for the app. To allow them, open the device’s settings, find this app and turn notifications on.' };
+  return { can: 1, ask: 1, t: 'Reminders are on, but this device needs your permission first.' };
+}
+const sw = (id, on, lab, dis) => `<button class="swt" role="switch" id="${id}" aria-checked="${on}" aria-label="${lab}" ${dis ? 'disabled' : ''}><i></i><span>${on ? 'On' : 'Off'}</span></button>`;
+function pageSettings() {
+  const r = remStatus(), seg = (k, a) => `<div class="seg" role="group">${a.map(([v, t]) => `<button data-set="${k}" data-v="${v}">${t}</button>`).join('')}</div>`;
+  return `<div class="wrap page"><nav class="crumbs" aria-label="Breadcrumb"><button data-hv="home">Home</button><span aria-hidden="true">›</span><span>Settings</span></nav>
+    <h1>Settings</h1><p class="lead">These choices are saved only on this device.</p>
+    <div class="card setl">
+      <div class="setr"><div><b>Revision reminder</b><span>If you haven’t opened the app for more than 3 days, it sends one friendly reminder, between 8 am and 8 pm. It won’t send another until you’ve been back.</span><span class="sts" role="status" id="remst">${r.t}</span>${r.ask ? '<button class="btn sm" id="remask" type="button">Allow reminders</button>' : ''}</div>${sw('remsw', remOn() && !!r.can, 'Revision reminder', !r.can)}</div>
+      <div class="setr"><div><b>GCSE exam countdown</b><span>Shows the summer 2027 exam dates on the home page. Turn it off if you’re not in Year 11.</span></div>${sw('cdsw', H.cd !== false, 'GCSE exam countdown')}</div>
+      <div class="setr"><div><b>Course</b><span>Combined Science: Trilogy, or separate Biology, Chemistry and Physics.</span></div>${seg('qual', [['comb', 'Combined'], ['sep', 'Separate']])}</div>
+      <div class="setr"><div><b>Tier</b><span>Not sure? Ask your science teacher.</span></div>${seg('tier', [['F', 'Foundation'], ['H', 'Higher']])}</div>
+      <div class="setr"><div><b>Appearance</b><span>Light or dark background.</span></div>${seg('theme', [['light', 'Light'], ['dark', 'Dark']])}</div>
+    </div><div style="height:30px"></div></div>`;
+}
+const remLine = () => { const r = remStatus(); return r.ask ? `<div class="card remline"><span>If you haven’t opened the app for more than 3 days, it can send you one reminder. Your device will ask if that’s OK.</span><span class="rlb"><button class="btn sm" id="remask" type="button">Allow reminders</button><button class="linkbtn dk" id="remno" type="button">No thanks</button></span></div>` : ''; };
+let remSync = () => { };
+async function remAsk() { H.remAsk = 1; saveH(); try { await Notification.requestPermission(); } catch (e) { } await remSync(); if (view.v === 'home' || view.v === 'settings') render(); }
+document.addEventListener('click', e => {
+  const t = e.target, keep = id => { const b = document.getElementById(id); if (b) b.focus(); };
+  if (t.closest('#remask')) { remAsk(); return; }
+  if (t.closest('#remno')) { H.remind = false; saveH(); remSync(); render(); return; }
+  if (t.closest('#cdsw')) { H.cd = H.cd === false; saveH(); render(); keep('cdsw'); return; }
+  if (t.closest('#remsw')) { H.remind = !remOn(); saveH(); if (remStatus().ask) remAsk(); else remSync(); render(); keep('remsw'); return; }
+  /* on by default: the device's own permission question appears once, on the first tap on the home page */
+  if (view.v === 'home' && !H.remAsk && !document.querySelector('dialog[open]') && !t.closest('[data-hv="settings"]') && remStatus().ask) remAsk();
+});
 function pageBadges() {
   const s = streakInfo(); const w = weekInfo();
   return `<div class="wrap page"><nav class="crumbs" aria-label="Breadcrumb"><button data-hv="home">Home</button><span aria-hidden="true">›</span><span>Badge cabinet</span></nav>
     <h1>Badge cabinet</h1><p class="lead">Revise a little every day to build your streak. One missed day each week is forgiven by a <b>streak freeze</b>, so a day off won't wipe out your progress.</p>
     <div class="stats"><div class="card"><b>${s.n}</b><span>day streak now</span></div><div class="card"><b>${H.best || 0}</b><span>best streak</span></div><div class="card"><b>${totalDays()}</b><span>revision days in total</span></div><div class="card"><b>${w.done}/5</b><span>days this week</span></div></div>
     ${Object.keys(H.badges || {}).length ? '' : `<div class="card empty" style="padding:18px 20px;margin-bottom:14px"><p style="margin:0"><b>No badges yet.</b> Do any revision today, such as a quiz, flashcards or an animation, to start your streak and earn your first badge.</p></div>`}
-    <div class="bgrid">${BADGES.map(([id, e, name, how]) => { const got = H.badges[id]; return `<div class="card badge ${got ? '' : 'locked'}"><span class="medal" aria-hidden="true">${medal(id, !!got, 92)}</span><b>${name}</b><span>${how}</span><em>${got ? 'Earned ' + new Date(got + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : 'Not earned yet'}</em></div>`; }).join('')}</div>
+    ${cabinet()}
     <p class="lead" style="margin-top:26px;font-size:15px">Your streak and badges are saved only in this browser on this device.</p><div style="height:30px"></div></div>`;
 }
 
@@ -21727,6 +21868,26 @@ checkLevels(); levReady = true;
     else if (ios) { const d = $('#iosinstall'); try { d.showModal(); } catch (x) { d.setAttribute('open', ''); } }
   });
   document.addEventListener('click', e => { if (e.target.closest('#iosclose')) { const d = $('#iosinstall'); try { d.close(); } catch (x) { d.removeAttribute('open'); } } });
+  /* three-day reminder: this device keeps its own note of when the app was last open; the service worker checks it */
+  RCAP = standalone() ? (ios ? 'ios' : 'none') : 'browser';
+  const note = async sent => { try { const c = await caches.open('wadd-remind'); await c.put('./remind-state', new Response(JSON.stringify({ on: remOn(), last: Date.now(), sent: !!sent }))); } catch (e) { } };
+  remSync = async () => {
+    await note(false);
+    try {
+      const reg = await navigator.serviceWorker.ready; if (!standalone() || !window.Notification || !reg.periodicSync) return;
+      if (remOn() && Notification.permission === 'granted') await reg.periodicSync.register('wadd-remind', { minInterval: 12 * 36e5 });
+      else await reg.periodicSync.unregister('wadd-remind');
+    } catch (e) { }
+  };
+  navigator.serviceWorker.ready.then(async reg => {
+    if (standalone() && !ios && window.Notification && reg.periodicSync) {
+      let ok = true; try { ok = (await navigator.permissions.query({ name: 'periodic-background-sync' })).state !== 'denied'; } catch (e) { }
+      if (ok) { RCAP = 'ok'; if (view.v === 'settings' || (view.v === 'home' && remStatus().ask && !document.querySelector('#q:focus'))) render(); }
+    }
+    remSync();
+    try { (await reg.getNotifications({ tag: 'wadd-remind' })).forEach(n => n.close()); } catch (e) { }
+  });
+  document.addEventListener('visibilitychange', () => { note(false); });
   /* offline saving + update notice */
   let reloading = false, REG = null;
   document.body.classList.add('can-update');
