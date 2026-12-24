@@ -60,6 +60,7 @@
 
 #installbtn{display:none!important}body.can-install #installbtn{display:inline-flex!important}
 #updbar{position:fixed;left:12px;right:12px;bottom:18px;margin:0 auto;width:fit-content;z-index:200;display:flex;gap:14px;align-items:center;background:var(--brand);color:#fff;padding:12px 16px 12px 20px;box-shadow:0 10px 30px rgba(0,0,0,.3);border-top:4px solid var(--brand-gold);max-width:calc(100% - 24px)}
+#updbar b{font-weight:700}#updbar #updwhat{font-size:15px;margin-top:4px}#updnews{margin:2px 0 0;padding-left:20px}#updnews li{margin:2px 0;line-height:1.35}
 #updbar[hidden],#offlinetoast[hidden]{display:none}
 #updbar .btn{background:var(--brand-gold);color:#111;border-color:var(--brand-gold)}
 #offlinetoast{position:fixed;left:12px;right:12px;bottom:18px;margin:0 auto;width:fit-content;z-index:199;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-left:5px solid var(--brand);padding:12px 18px;box-shadow:0 10px 30px rgba(0,0,0,.2);max-width:calc(100% - 24px)}
@@ -505,7 +506,7 @@ body.inapp #hub{display:none}
     <div><h4>Your progress</h4><p>Your progress, streak and badges are saved only in this browser on this device. Nothing is sent anywhere, and reminders are worked out on your own device. Using a different computer or browser starts a fresh record.</p></div>
     <div><h4>About this app</h4><p>Content follows the AQA specifications. This resource is not produced or endorsed by AQA. Links open third-party websites (YouTube, Cognito, Physics &amp; Maths Tutor, AQA).</p></div>
   </div>
-  <div class="bar"><div class="wrap2">© Waddesdon School Science Department · For Waddesdon students · Version 23 December 2026 · <button class="linkbtn" id="wopen">Show the welcome guide</button><span class="updwrap"> · <button class="linkbtn" id="updchk" type="button">Check for updates</button> <span id="updmsg" role="status"></span></span></div></div>
+  <div class="bar"><div class="wrap2">© Waddesdon School Science Department · For Waddesdon students · Version 24 December 2026 · <button class="linkbtn" id="wopen">Show the welcome guide</button><span class="updwrap"> · <button class="linkbtn" id="updchk" type="button">Check for updates</button> <span id="updmsg" role="status"></span></span></div></div>
 </footer>
 </div>
 <dialog id="welcome" aria-labelledby="wh">
@@ -521,7 +522,7 @@ body.inapp #hub{display:none}
     <li><b>Do the daily five</b> to build your streak and earn badges. Not sure what to revise? Use “What should I do now?” on the home page. Your progress is saved only on this device.</li></ul></div></div>
   <div class="wl-foot"><button class="btn" id="wgo">Start revising</button><button class="btn ghost" id="wskip">Skip</button></div>
 </dialog>
-<button id="fsexit" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>Exit full page</button><div id="updbar" role="status" hidden><span>A new version of the revision app is ready.</span><button class="btn sm" id="updgo" type="button">Reload</button></div>
+<button id="fsexit" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>Exit full page</button><div id="updbar" role="status" hidden><div><b id="updttl">A new version of the revision app is ready.</b><div id="updwhat" hidden><span>What’s new:</span><ul id="updnews"></ul></div></div><button class="btn sm" id="updgo" type="button">Reload</button></div>
 <div id="offlinetoast" role="status" hidden>Saved for offline use. The app now works without the internet on this device.</div>
 <dialog id="iosinstall" aria-labelledby="iosh"><div class="in"><h2 id="iosh">Install on iPhone or iPad</h2><ol><li>Open this page in <b>Safari</b>.</li><li>Tap <b>•••</b> next to the address bar, then <b>Share</b>. (On older iPhones, tap the Share button: the square with an arrow.)</li><li>Tap <b>Add to Home Screen</b>. Leave <b>Open as Web App</b> switched on, then tap <b>Add</b>.</li></ol><p style="margin:0 0 16px">The Waddesdon Science icon appears on your home screen and works without the internet.</p><button class="btn" id="iosclose" type="button">Got it</button></div></dialog>
 <div id="appwrap" aria-live="polite"></div>
@@ -931,6 +932,24 @@ h1{font-size:28px;line-height:1.18}
 }
 @media (max-width:480px){#full[aria-pressed="true"] span{display:none}}
 @media (max-width:389px){.top .seg button{font-size:12px;padding:8px 2px}.top .brand b{font-size:15.5px}}
+/* animation player */
+.wp-lw{font-style:normal}.wp .wp-lw{display:none}
+.sim.wp{grid-template-columns:minmax(0,1fr);gap:12px}.wp-head h3{margin:0 0 4px}.wp-head .simnote{margin:0}.wp-more{border:0;background:none;padding:4px 0;font:inherit;font-weight:700;color:var(--accent);text-decoration:underline;cursor:pointer;white-space:nowrap}
+.wp .stage{overflow:hidden!important}.wp .stage canvas:not(.wadd-fade),.wp .stage svg{margin:0 auto;display:block}
+.wp-side{display:grid;gap:12px;align-content:start;min-width:0}.wp-tools{display:flex;gap:10px}.wp-tools .wadd-pause{flex:1;justify-content:center;height:44px;white-space:nowrap}
+.wp .controls{margin:0}.wp .ctrl input[type=range]{height:34px;margin:0}.wp .ctrl select{min-height:44px;width:100%;max-width:100%}.wp .pillset button{min-height:44px}
+.sim.wp.wp-beside{width:var(--wpw);margin-left:var(--wpm);grid-template-columns:minmax(0,1fr) 330px;column-gap:20px;align-items:start}.wp-beside .wp-head{grid-column:1/-1}.wp-beside .wp-more{display:none}.wp-beside .controls,.wp-beside .readout{grid-template-columns:1fr}.wp-beside .readout div{padding:7px 12px}
+.sim.wp:not(.wp-beside):not(.wp-open) .wp-rest{display:none}
+@media (max-width:999px) and (min-height:560px){.wp:not(.wp-full) .wp-stage{position:sticky;top:var(--wph,0px);z-index:6;background:var(--bg);padding:6px 0;margin:-6px 0}.wp:not(.wp-full) .wp-stage .stage{box-shadow:0 8px 18px -12px rgba(20,50,38,.5)}}
+@media (max-width:599px){.wp .readout{grid-template-columns:1fr 1fr}.wp .readout div{padding:8px 10px;font-size:14px}.wp .readout b{font-size:19px}}
+html.wp-fs,html.wp-fs body{overflow:hidden!important}html.wp-fs .top,html.wp-fs .wtop{visibility:hidden}html.wp-fs #app{animation:none!important;transform:none!important}
+.sim.wp.wp-full{position:fixed;left:0;top:0;width:var(--fw);height:var(--fh);margin:0;z-index:1000;background:var(--bg);gap:0;padding:0;align-items:stretch}.wp-full.wp-turn{transform-origin:0 0;transform:translateX(var(--fh)) rotate(90deg)}
+.wp-full .wp-head{display:none}.wp-full .wp-stage{display:grid;min-width:0;min-height:0}.wp-full .stage{border:0;box-shadow:none;display:grid;place-items:center;animation:none}
+.wp-full.wp-rgt{grid-template-columns:minmax(0,1fr) 262px;grid-template-rows:minmax(0,1fr)}.wp-full.wp-bot{grid-template-rows:minmax(0,1fr) auto}
+.wp-full .wp-side{padding:10px;overflow-y:auto;gap:8px;background:var(--panel);border:0 solid var(--line)}.wp-full.wp-rgt .wp-side{border-left-width:1px}.wp-full.wp-bot .wp-side{border-top-width:1px;grid-template-columns:minmax(0,1fr) auto;padding:6px 12px 8px}
+.wp-rgt .controls,.wp-rgt .readout{grid-template-columns:1fr!important;gap:6px}.wp-bot .controls{grid-column:1;grid-row:1;grid-template-columns:repeat(auto-fit,minmax(150px,auto));gap:4px 18px}.wp-bot .wp-tools{grid-column:2;grid-row:1;align-items:center}.wp-bot .readout{grid-column:1/-1;grid-row:2;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:6px}
+.wp .ctrl label b{white-space:nowrap}.wp-turn input[type=range]{touch-action:none}.wp-full .ctrl label{font-size:14px}.wp-bot .ctrl label{white-space:nowrap;letter-spacing:-.1px}.wp-full .readout div{font-size:13.5px!important;padding:4px 10px!important}.wp-full .readout b{font-size:16px!important}.wp-bot .readout>div>b{display:inline;margin-left:8px}
+@media (min-width:1200px) and (min-height:650px){.wp-full.wp-rgt{grid-template-columns:minmax(0,1fr) 340px}.wp-full .ctrl label{font-size:17px}.wp-full .readout div{font-size:16px!important;padding:8px 14px!important}.wp-full .readout b{font-size:22px!important}}
 /* animation stage and controls */
 .stage{position:relative;overflow:hidden;border:1px solid var(--line);background:linear-gradient(180deg,var(--canvas-bg),color-mix(in srgb,var(--canvas-bg) 90%,var(--accent)));box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 14px 34px -18px rgba(20,50,38,.35);animation:wstage .4s ease-out}
 :root[data-theme="dark"] .stage{box-shadow:0 14px 34px -18px rgba(0,0,0,.7)}
@@ -3319,11 +3338,169 @@ window.addEventListener('DOMContentLoaded', () => {
   }
   function pauseBtn() {
     const box = document.getElementById('simbox'); if (!box || box.querySelector('.wadd-pausebar') || active < 1) return;
+    const wt = box.querySelector('.wp-tools'); if (wt) { if (!wt.querySelector('.wp-pz')) { wt.insertAdjacentHTML('afterbegin', '<button type="button" class="wadd-pause wp-pz"></button>'); lab(wt.firstChild); } return; }
     box.insertAdjacentHTML('afterbegin', `<div class="wadd-pausebar"><button class="wadd-pause" aria-pressed="${paused}"></button></div>`);
     lab(box.querySelector('.wadd-pause'));
   }
-  function lab(b) { b.setAttribute('aria-pressed', paused); b.innerHTML = paused ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Play animation</span>' : '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg><span>Pause animation</span>'; }
-  document.addEventListener('click', e => { const b = e.target.closest('.wadd-pause'); if (!b) return; paused = !paused; document.querySelectorAll('.wadd-pause').forEach(lab); });
+  function lab(b) { b.setAttribute('aria-pressed', paused); b.innerHTML = paused ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Play<i class="wp-lw"> animation</i></span>' : '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg><span>Pause<i class="wp-lw"> animation</i></span>'; }
+  document.addEventListener('click', e => { const b = e.target.closest('.wadd-pause:not(.wp-fsb)'); if (!b) return; paused = !paused; document.querySelectorAll('.wadd-pause:not(.wp-fsb)').forEach(lab); });
+
+/* ---------- animation player: the whole picture on any screen, full screen, controls beside or below ---------- */
+  const WP = ['circuit', 'heart', 'electrolysis'], CROP = { electrolysis: [172, 0, 416, 322] };
+  const MINPX = 11; let wp = null, wpLive = null;
+  const FSI = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+  const XI = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  const shell0 = simShell;
+  simShell = function (el, o) {
+    if (!wp || wp.el !== el) return shell0(el, o);
+    const m = /^(.*?[.!?])\s+(\S.*)$/s.exec(o.note || ''), lead = m ? m[1] : o.note || '', rest = m ? m[2] : '';
+    el.classList.add('wp');
+    el.innerHTML = `<div class="wp-head">${o.title ? `<h3>${o.title}</h3>` : ''}${lead ? `<p class="simnote">${lead}${rest ? `<span class="wp-rest"> ${rest}</span> <button type="button" class="wp-more" aria-expanded="false">Read more</button>` : ''}</p>` : ''}</div>
+      <div class="wp-stage"><div class="stage"></div></div>
+      <div class="wp-side"><div class="wp-tools"><button type="button" class="wadd-pause wp-fsb" aria-label="Full screen animation">${FSI}<span>Full screen</span></button></div>${o.controls ? `<div class="controls">${o.controls}</div>` : ''}${o.readout ? `<div class="readout">${o.readout}</div>` : ''}</div>`;
+    return el.querySelector('.stage');
+  };
+  const mk0 = mkCanvas;
+  mkCanvas = function (stage, w, h) {
+    const p = wp; if (!p || !p.el.contains(stage)) return mk0(stage, w, h);
+    const c = document.createElement('canvas'); stage.appendChild(c); const x = c.getContext('2d'); x.W = w; x.H = h; x.tf = 1;
+    p.x = x; p.geo = CROP[p.k] || [0, 0, w, h]; return x;
+  };
+  const txt0 = txt; txt = function (x, s, X, Y, o = {}) { return txt0(x, s, X, Y, x.tf && x.tf !== 1 ? Object.assign({}, o, { s: (o.s || 15) * x.tf }) : o); };
+  if (typeof tbg === 'function') { const tbg0 = tbg; tbg = function (x, s, X, Y, o = {}) { const k = x.tf || 1; x.tf = 1; tbg0(x, s, X, Y, Object.assign({}, o, { s: (o.s || 15) * k })); x.tf = k; }; }
+
+  function wpSize(p, cw) { /* draw at cw CSS pixels wide, always sharp, with labels never smaller than MINPX */
+    const [ox, oy, w, h] = p.geo, s = cw / w;
+    if (p.x) {
+      const c = p.x.canvas, k = Math.min(4, Math.max(1.5, s * (window.devicePixelRatio || 1))), W = Math.round(w * k), Hh = Math.round(h * k);
+      if (c.width !== W || c.height !== Hh) { c.width = W; c.height = Hh; }
+      p.x.setTransform(k, 0, 0, k, -ox * k, -oy * k); p.x.tf = Math.min(1.35, Math.max(1, MINPX / (12 * .88 * s)));
+    }
+    p.stage.querySelectorAll('canvas:not(.wadd-fade),svg').forEach(c => { c.style.setProperty('width', cw + 'px', 'important'); c.style.setProperty('min-width', '0', 'important'); c.style.setProperty('height', cw * h / w + 'px', 'important'); });
+  }
+  function wpPlace() {
+    const p = wpLive; if (!p || !p.el.isConnected) return;
+    const el = p.el, side = el.querySelector('.wp-side'), sw = el.querySelector('.wp-stage'), hd = document.querySelector('header.top');
+    const iw = document.documentElement.clientWidth || innerWidth, ih = innerHeight, set = (k, v) => el.style.setProperty(k, v);
+    const want = !p.fs && iw < 600; if (p.relayout && want !== p.compact) { p.compact = want; p.relayout(want); }
+    const [, , w, h] = p.geo;
+    if (p.fs) {
+      const turn = ih > iw && iw < 700, W = turn ? ih : iw, H = turn ? iw : ih; el.classList.toggle('wp-turn', turn); set('--fw', W + 'px'); set('--fh', H + 'px');
+      const pad = 8, fit = {};
+      for (const m of ['wp-bot', 'wp-rgt']) { el.classList.remove('wp-bot', 'wp-rgt'); el.classList.add(m); fit[m] = m === 'wp-bot' ? Math.min((W - pad * 2) / w, (H - side.offsetHeight - pad * 2) / h) : Math.min((W - side.offsetWidth - pad * 2) / w, (H - pad * 2) / h); }
+      const best = fit['wp-bot'] > fit['wp-rgt'] ? 'wp-bot' : 'wp-rgt'; el.classList.remove('wp-bot', 'wp-rgt'); el.classList.add(best); wpSize(p, Math.max(120, Math.floor(w * fit[best]))); return;
+    }
+    el.classList.remove('wp-turn', 'wp-bot', 'wp-rgt');
+    const hh = hd && getComputedStyle(hd).display !== 'none' ? Math.round(hd.getBoundingClientRect().height) : 0; set('--wph', hh + 'px');
+    const beside = iw >= 1000; el.classList.toggle('wp-beside', beside);
+    if (beside) { const pw = el.parentNode.clientWidth, tot = Math.min(iw - 60, 1560); set('--wpw', tot + 'px'); set('--wpm', Math.round((pw - tot) / 2) + 'px'); }
+    const room = beside ? ih - hh - 118 : iw < 600 ? Math.max(240, ih - hh - 190) : ih - hh - 220, aw = sw.clientWidth - 2;
+    wpSize(p, Math.floor(Math.min(aw, Math.max(200, room) * w / h)));
+  }
+  function wpFull(on, quietly) {
+    const p = wpLive; if (!p || !!p.fs === on) return; p.fs = on; p.real = false;
+    document.documentElement.classList.toggle('wp-fs', on); p.el.classList.toggle('wp-full', on);
+    const b = p.el.querySelector('.wp-fsb'); b.innerHTML = on ? XI + '<span>Exit</span>' : FSI + '<span>Full screen</span>'; b.setAttribute('aria-label', on ? 'Exit full screen animation' : 'Full screen animation');
+    if (on) { p.y = window.scrollY; p.inert = []; for (let n = p.el; n && n !== document.body; n = n.parentNode) for (const s of n.parentNode.children) if (s !== n && !s.inert && !/^(SCRIPT|STYLE)$/.test(s.tagName)) { s.inert = true; p.inert.push(s); } }
+    else (p.inert || []).forEach(s => { s.inert = false; });
+    if (!quietly) post({ t: 'simfs', on });
+    wpPlace(); if (!on) { document.documentElement.style.scrollBehavior = 'auto'; window.scrollTo(0, p.y || 0); document.documentElement.style.scrollBehavior = ''; }
+    if (p.el.isConnected) b.focus({ preventScroll: true });
+  }
+  /* sideways on an upright phone: phones read a slider drag as a scroll, so follow the finger ourselves */
+  let drag = null;
+  const slideTo = e => { const r = drag.getBoundingClientRect(), pad = 12, q = Math.min(1, Math.max(0, (e.clientY - r.top - pad) / (r.height - pad * 2))), mn = +drag.min, mx = +drag.max, st = +drag.step || 1, v = Math.min(mx, mn + Math.round(q * (mx - mn) / st) * st); if (Math.abs(v - drag.value) > st / 2) { drag.value = v; drag.dispatchEvent(new Event('input', { bubbles: true })); } };
+  document.addEventListener('pointerdown', e => { if (e.target.matches && e.target.matches('.wp-turn input[type=range]')) { drag = e.target; e.preventDefault(); try { drag.setPointerCapture(e.pointerId); } catch (x) { } slideTo(e); } }, { passive: false });
+  document.addEventListener('pointermove', e => { if (drag) slideTo(e); });
+  ['pointerup', 'pointercancel'].forEach(n => document.addEventListener(n, () => { drag = null; }));
+  document.addEventListener('touchstart', e => { if (e.target.matches && e.target.matches('.wp-turn input[type=range]')) e.preventDefault(); }, { passive: false });
+  window.addEventListener('resize', wpPlace);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && wpLive && wpLive.fs) { e.preventDefault(); wpFull(false); } });
+  document.addEventListener('click', e => {
+    if (!e.target.closest) return;
+    if (e.target.closest('.wp-fsb')) { wpFull(!(wpLive && wpLive.fs)); return; }
+    const m = e.target.closest('.wp-more'); if (m) { const on = m.getAttribute('aria-expanded') !== 'true'; m.setAttribute('aria-expanded', on); m.textContent = on ? 'Read less' : 'Read more'; m.closest('.wp').classList.toggle('wp-open', on); wpPlace(); }
+  });
+  window.addEventListener('message', e => { const m = e.data, p = wpLive; if (!m || !p || !p.fs) return; if (m.t === 'fsstate') { if (m.on) p.real = true; else if (p.real) wpFull(false, true); } });
+
+  /* circuit: a wide drawing, and an upright one for phones */
+  if (SIMS.circuit) SIMS.circuit = (el) => {
+    const p = wp, st = simShell(el, {
+      title: 'Charge, current and resistance',
+      note: 'The blue dots show charge flowing. Increase the potential difference, or decrease the resistance, and the current increases. Both ammeters read the same: in a single loop the current is the same at every point.',
+      controls: slider('pd', 'Potential difference of supply', 1, 12, 0.5, 6, ' V') + slider('r', 'Resistance', 2, 48, 1, 12, ' Ω') + slider('tt', 'Time switched on', 10, 120, 10, 60, ' s'),
+      readout: `<div>Current, I = V ÷ R<b id="ri">–</b></div><div>Charge flow, Q = I t<b id="rq">–</b></div><div>Energy transferred, E = Q V<b id="re">–</b></div>`
+    });
+    let V = 6, R = 12, T = 60, svg, G, stopDots;
+    const WIDE = { b: [30, 14, 680, 266], l: 120, t: 80, r: 640, d: 260, cy: 180, a1: 250, rs: 390, br: 60, vy: 170, a2: 170, sup: [70, 186, 'middle'], res: [390, 55], n: 22 };
+    const TALL = { b: [0, 0, 400, 372], l: 46, t: 88, r: 352, d: 346, cy: 214, a1: 116, rs: 252, br: 54, vy: 176, a2: 288, sup: [78, 220, 'start'], res: [252, 62], n: 18 };
+    function build(c) {
+      G = c ? TALL : WIDE; p.geo = G.b; if (stopDots) stopDots();
+      st.innerHTML = `<svg viewBox="${G.b.join(' ')}" role="img" aria-label="Series circuit with a supply, a resistor, two ammeters in series and a voltmeter across the resistor">
+      <mask id="gpC" maskUnits="userSpaceOnUse" x="0" y="0" width="760" height="380"><rect width="760" height="380" fill="#fff"/><rect x="${G.l - 24}" y="${G.cy - 5}" width="48" height="11" fill="#000"/></mask>
+      <path mask="url(#gpC)" id="loop1" d="M${G.l} ${G.d} L${G.l} ${G.t} L${G.r} ${G.t} L${G.r} ${G.d} Z" fill="none" stroke="var(--ink)" stroke-width="3"/><g mask="url(#gpC)"><g id="dots_loop1"></g></g>
+      <path d="M${G.rs - G.br} ${G.t} L${G.rs - G.br} ${G.vy} L${G.rs + G.br} ${G.vy} L${G.rs + G.br} ${G.t}" fill="none" stroke="var(--ink)" stroke-width="2.5"/><g id="m"></g>
+      <text x="${G.sup[0]}" y="${G.sup[1]}" font-size="16" fill="var(--ink2)" text-anchor="${G.sup[2]}">supply</text><text x="${G.res[0]}" y="${G.res[1]}" font-size="16" fill="var(--ink2)" text-anchor="middle">resistor</text></svg>`;
+      svg = st.querySelector('svg'); draw(); stopDots = chargeDots(svg, 'loop1', G.n, () => 25 + 120 * (V / R));
+    }
+    function draw() {
+      if (!svg) return; const I = V / R, l = G.l, y = G.cy, L = (a, b, c, d, w) => `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke-width="${w}"/>`;
+      svg.querySelector('#m').innerHTML = `<g stroke="var(--ink)">${L(l - 24, y - 6, l + 24, y - 6, 3)}${L(l - 14, y + 6, l + 14, y + 6, 6)}${L(l, y - 30, l, y - 6, 3)}${L(l, y + 6, l, y + 30, 3)}</g>${SYM.res(G.rs, G.t)}${SYM.meter(G.a1, G.t, 'A', I.toFixed(2) + ' A')}${SYM.meter(G.r, G.a2, 'A', I.toFixed(2) + ' A', 'left')}${SYM.meter(G.rs, G.vy, 'V', V.toFixed(1) + ' V', 'below')}`;
+      $('#ri', el).textContent = (Math.round(I * 100) / 100) + ' A'; $('#rq', el).textContent = fmtPlain(I * T) + ' C'; $('#re', el).textContent = fmtPlain(I * T * V) + ' J';
+    }
+    p.relayout = build; p.compact = false; build(false);
+    bindSlider(el, 'pd', ' V', v => { V = v; draw(); }); bindSlider(el, 'r', ' Ω', v => { R = v; draw(); }); bindSlider(el, 'tt', ' s', v => { T = v; draw(); });
+    return () => { if (stopDots) stopDots(); };
+  };
+
+  /* heart: same loop, two shapes. Steps 0-8 carry deoxygenated blood, the rest oxygenated; it changes halfway through the lungs and the body */
+  if (SIMS.heart) SIMS.heart = (el) => {
+    const p = wp, st = simShell(el, { title: 'The double circulatory system', note: 'Blood passes through the heart twice on each full circuit. The right side of the heart is on the left of the diagram (as if you are facing the person).',
+      controls: slider('hr', 'Heart rate', 50, 180, 5, 70, ' beats/min') + pills('hl', [['on', 'Show labels'], ['off', 'Test yourself (hide labels)']], 'on'),
+      readout: `<div>Heart rate<b id="hrbpm"></b></div><div style="flex:2">Remember<b style="font-weight:400;font-size:16px">Arteries carry blood <u>away</u> from the heart, veins carry blood <u>into</u> it.</b></div>` });
+    const x = mkCanvas(st, 760, 400); let bpm = 70, lab_ = true, ph = 0, G, P, seg, tot, sLung, sBody, D = [];
+    const WIDE = { b: [62, 0, 616, 400], P: [[380, 362], [150, 362], [150, 175], [315, 175], [315, 250], [380, 250], [380, 110], [260, 110], [260, 70], [500, 70], [500, 110], [445, 110], [445, 175], [445, 250], [610, 250], [610, 362], [380, 362]],
+      lung: [320, 440, 66, 85, 30], lt: [380, 28], body: [260, 340, 240, 46], bt: [380, 394], c: [380, 225], ch: [[280, 150, 70, 50], [280, 205, 70, 85], [410, 150, 70, 50], [410, 205, 70, 95]], v: [[315, 203], [445, 203]],
+      t: [['right atrium', 272, 160, 'right', 0], ['right ventricle', 272, 270, 'right', 0], ['left atrium', 490, 165, 'left', 0], ['left ventricle', 490, 277, 'left', 0], ['(thick', 490, 296, 'left', 0], ['muscular wall)', 490, 315, 'left', 0], ['vena cava', 138, 270, 'right', 'b'], ['pulmonary artery', 252, 128, 'right', 'b'], ['pulmonary vein', 510, 98, 'left', 'r'], ['aorta', 622, 312, 'left', 'r'], ['valves stop blood flowing backwards', 346, 330, 'center', 0]],
+      k: [[74, 26, 'left'], [74, 48, 'left']] };
+    const TALL = { b: [0, 0, 400, 456], P: [[200, 410], [38, 410], [38, 208], [145, 208], [145, 300], [200, 300], [200, 130], [106, 130], [106, 78], [294, 78], [294, 130], [255, 130], [255, 208], [255, 300], [362, 300], [362, 410], [200, 410]],
+      lung: [150, 250, 78, 66, 27], lt: [200, 50], body: [96, 388, 208, 44], bt: [200, 450], c: [200, 258], ch: [[115, 178, 60, 54], [115, 238, 60, 92], [225, 178, 60, 54], [225, 238, 60, 102]], v: [[145, 235], [255, 235]],
+      t: [['right', 106, 178, 'right', 0], ['atrium', 106, 194, 'right', 0], ['right', 106, 268, 'right', 0], ['ventricle', 106, 284, 'right', 0], ['left', 294, 200, 'left', 0], ['atrium', 294, 216, 'left', 0], ['left', 294, 268, 'left', 0], ['ventricle', 294, 284, 'left', 0], ['(thick', 294, 322, 'left', 0], ['muscular', 294, 338, 'left', 0], ['wall)', 294, 354, 'left', 0], ['vena cava', 50, 340, 'left', 'b'], ['pulmonary', 96, 122, 'right', 'b'], ['artery', 96, 138, 'right', 'b'], ['pulmonary', 304, 122, 'left', 'r'], ['vein', 304, 138, 'left', 'r'], ['aorta', 350, 382, 'right', 'r'], ['valves stop blood flowing backwards', 196, 380, 'center', 0]],
+      k: [[10, 20, 'left'], [390, 20, 'right']] };
+    const at = s => { s = ((s % tot) + tot) % tot; for (let i = 0; i < seg.length; i++) if (s <= seg[i][0] + seg[i][1]) { const f = (s - seg[i][0]) / seg[i][1]; return [P[i][0] + f * (P[i + 1][0] - P[i][0]), P[i][1] + f * (P[i + 1][1] - P[i][1])]; } return P[0]; };
+    function build(c) {
+      const o = tot; G = c ? TALL : WIDE; P = G.P; p.geo = G.b; x.W = G.b[0] + G.b[2]; x.H = G.b[3]; seg = []; tot = 0;
+      for (let i = 0; i < P.length - 1; i++) { const d = Math.hypot(P[i + 1][0] - P[i][0], P[i + 1][1] - P[i][1]); seg.push([tot, d]); tot += d; }
+      sLung = seg[8][0] + seg[8][1] / 2; sBody = tot; D = Array.from({ length: 50 }, (_, i) => o ? D[i] / o * tot : i / 50 * tot);
+    }
+    p.relayout = build; p.compact = false; build(false);
+    bindSlider(el, 'hr', ' beats/min', v => { bpm = v; $('#hrbpm', el).textContent = v + ' bpm'; }); bindPills(el, 'hl', v => lab_ = v === 'on');
+    const red = '#d6453d', blue = '#3d6bd6';
+    return loop(dt => {
+      x.clearRect(0, 0, x.W, x.H); const ink = cssv('--ink2'); ph += dt * bpm / 60; const beat = Math.max(0, Math.sin(ph * Math.PI * 2)) * .05, L = G.lung;
+      x.save(); x.fillStyle = 'rgba(240,150,170,.35)'; [L[0], L[1]].forEach(X => { x.beginPath(); x.ellipse(X, L[2], L[3], L[4], 0, 0, 7); x.fill(); }); x.restore(); txt(x, 'LUNGS', G.lt[0], G.lt[1] - (p.compact ? 6 : 0), { a: 'center', b: 1, c: ink, s: 14 });
+      x.save(); x.fillStyle = 'rgba(200,170,120,.25)'; rrect(x, ...G.body, 12); x.fill(); x.restore(); txt(x, 'BODY CELLS', G.bt[0], G.bt[1], { a: 'center', b: 1, c: ink, s: 14 });
+      x.save(); x.lineWidth = 12; x.lineJoin = 'round'; x.globalAlpha = .25;
+      const half = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], ml = half(P[8], P[9]);
+      [[blue, P.slice(0, 9).concat([ml])], [red, [ml].concat(P.slice(9))]].forEach(([c, q]) => { x.strokeStyle = c; x.beginPath(); q.forEach((v, i) => i ? x.lineTo(...v) : x.moveTo(...v)); x.stroke(); }); x.restore();
+      x.save(); x.translate(...G.c); x.scale(1 + beat, 1 + beat); x.translate(-G.c[0], -G.c[1]);
+      G.ch.forEach(([X, Y, w, h], i) => { const c = i < 2 ? blue : red; x.fillStyle = c + '44'; x.strokeStyle = c; x.lineWidth = i === 3 ? 6 : 2.5; rrect(x, X, Y, w, h, 14); x.fill(); x.stroke(); });
+      G.v.forEach(([X, Y]) => { line(x, X - 14, Y - 4, X, Y + 6, ink, 2); line(x, X + 14, Y - 4, X, Y + 6, ink, 2); }); x.restore();
+      const sp = 0.6 * bpm; D.forEach((s, i) => { D[i] = (s + sp * dt) % tot; const [X, Y] = at(D[i]); circ(x, X, Y, 5, D[i] > sLung && D[i] < sBody ? red : blue); });
+      const dk = document.documentElement.dataset.theme === 'dark', bT = dk ? '#9db9ff' : '#2f5cc8', rT = dk ? '#ff9a92' : '#c2352d';
+      if (lab_) G.t.forEach(([s, X, Y, a, c]) => txt(x, s, X, Y, { a, s: 13.5, c: c === 'b' ? bT : c === 'r' ? rT : ink }));
+      txt(x, '● oxygenated', ...G.k[0].slice(0, 2), { a: G.k[0][2], c: rT, s: 13.5 }); txt(x, '● deoxygenated', ...G.k[1].slice(0, 2), { a: G.k[1][2], c: bT, s: 13.5 });
+    });
+  };
+  WP.forEach(k => {
+    const f = SIMS[k]; if (!f) return;
+    SIMS[k] = (el, o) => {
+      const p = wp = { k, el }; let c; try { c = f(el, o); } finally { wp = null; }
+      p.stage = el.querySelector('.stage'); wpLive = p; wpPlace(); requestAnimationFrame(wpPlace);
+      const ro = window.ResizeObserver ? new ResizeObserver(() => { const w = el.parentNode ? el.parentNode.clientWidth : 0; if (w !== p.pw) { p.pw = w; wpPlace(); } }) : null; if (ro) ro.observe(el.parentNode);
+      return () => { if (p.fs) wpFull(false); if (ro) ro.disconnect(); if (wpLive === p) wpLive = null; if (c) c(); };
+    };
+  });
 
   /* --- keyboard support for div "buttons" and flashcards; labels for icon-only buttons --- */
   document.addEventListener('keydown', e => {
@@ -3961,6 +4138,24 @@ h1{font-size:28px;line-height:1.18}
 }
 @media (max-width:480px){#full[aria-pressed="true"] span{display:none}}
 @media (max-width:389px){.top .seg button{font-size:12px;padding:8px 2px}.top .brand b{font-size:15.5px}}
+/* animation player */
+.wp-lw{font-style:normal}.wp .wp-lw{display:none}
+.sim.wp{grid-template-columns:minmax(0,1fr);gap:12px}.wp-head h3{margin:0 0 4px}.wp-head .simnote{margin:0}.wp-more{border:0;background:none;padding:4px 0;font:inherit;font-weight:700;color:var(--accent);text-decoration:underline;cursor:pointer;white-space:nowrap}
+.wp .stage{overflow:hidden!important}.wp .stage canvas:not(.wadd-fade),.wp .stage svg{margin:0 auto;display:block}
+.wp-side{display:grid;gap:12px;align-content:start;min-width:0}.wp-tools{display:flex;gap:10px}.wp-tools .wadd-pause{flex:1;justify-content:center;height:44px;white-space:nowrap}
+.wp .controls{margin:0}.wp .ctrl input[type=range]{height:34px;margin:0}.wp .ctrl select{min-height:44px;width:100%;max-width:100%}.wp .pillset button{min-height:44px}
+.sim.wp.wp-beside{width:var(--wpw);margin-left:var(--wpm);grid-template-columns:minmax(0,1fr) 330px;column-gap:20px;align-items:start}.wp-beside .wp-head{grid-column:1/-1}.wp-beside .wp-more{display:none}.wp-beside .controls,.wp-beside .readout{grid-template-columns:1fr}.wp-beside .readout div{padding:7px 12px}
+.sim.wp:not(.wp-beside):not(.wp-open) .wp-rest{display:none}
+@media (max-width:999px) and (min-height:560px){.wp:not(.wp-full) .wp-stage{position:sticky;top:var(--wph,0px);z-index:6;background:var(--bg);padding:6px 0;margin:-6px 0}.wp:not(.wp-full) .wp-stage .stage{box-shadow:0 8px 18px -12px rgba(20,50,38,.5)}}
+@media (max-width:599px){.wp .readout{grid-template-columns:1fr 1fr}.wp .readout div{padding:8px 10px;font-size:14px}.wp .readout b{font-size:19px}}
+html.wp-fs,html.wp-fs body{overflow:hidden!important}html.wp-fs .top,html.wp-fs .wtop{visibility:hidden}html.wp-fs #app{animation:none!important;transform:none!important}
+.sim.wp.wp-full{position:fixed;left:0;top:0;width:var(--fw);height:var(--fh);margin:0;z-index:1000;background:var(--bg);gap:0;padding:0;align-items:stretch}.wp-full.wp-turn{transform-origin:0 0;transform:translateX(var(--fh)) rotate(90deg)}
+.wp-full .wp-head{display:none}.wp-full .wp-stage{display:grid;min-width:0;min-height:0}.wp-full .stage{border:0;box-shadow:none;display:grid;place-items:center;animation:none}
+.wp-full.wp-rgt{grid-template-columns:minmax(0,1fr) 262px;grid-template-rows:minmax(0,1fr)}.wp-full.wp-bot{grid-template-rows:minmax(0,1fr) auto}
+.wp-full .wp-side{padding:10px;overflow-y:auto;gap:8px;background:var(--panel);border:0 solid var(--line)}.wp-full.wp-rgt .wp-side{border-left-width:1px}.wp-full.wp-bot .wp-side{border-top-width:1px;grid-template-columns:minmax(0,1fr) auto;padding:6px 12px 8px}
+.wp-rgt .controls,.wp-rgt .readout{grid-template-columns:1fr!important;gap:6px}.wp-bot .controls{grid-column:1;grid-row:1;grid-template-columns:repeat(auto-fit,minmax(150px,auto));gap:4px 18px}.wp-bot .wp-tools{grid-column:2;grid-row:1;align-items:center}.wp-bot .readout{grid-column:1/-1;grid-row:2;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:6px}
+.wp .ctrl label b{white-space:nowrap}.wp-turn input[type=range]{touch-action:none}.wp-full .ctrl label{font-size:14px}.wp-bot .ctrl label{white-space:nowrap;letter-spacing:-.1px}.wp-full .readout div{font-size:13.5px!important;padding:4px 10px!important}.wp-full .readout b{font-size:16px!important}.wp-bot .readout>div>b{display:inline;margin-left:8px}
+@media (min-width:1200px) and (min-height:650px){.wp-full.wp-rgt{grid-template-columns:minmax(0,1fr) 340px}.wp-full .ctrl label{font-size:17px}.wp-full .readout div{font-size:16px!important;padding:8px 14px!important}.wp-full .readout b{font-size:22px!important}}
 /* animation stage and controls */
 .stage{position:relative;overflow:hidden;border:1px solid var(--line);background:linear-gradient(180deg,var(--canvas-bg),color-mix(in srgb,var(--canvas-bg) 90%,var(--accent)));box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 14px 34px -18px rgba(20,50,38,.35);animation:wstage .4s ease-out}
 :root[data-theme="dark"] .stage{box-shadow:0 14px 34px -18px rgba(0,0,0,.7)}
@@ -6703,11 +6898,169 @@ window.addEventListener('DOMContentLoaded', () => {
   }
   function pauseBtn() {
     const box = document.getElementById('simbox'); if (!box || box.querySelector('.wadd-pausebar') || active < 1) return;
+    const wt = box.querySelector('.wp-tools'); if (wt) { if (!wt.querySelector('.wp-pz')) { wt.insertAdjacentHTML('afterbegin', '<button type="button" class="wadd-pause wp-pz"></button>'); lab(wt.firstChild); } return; }
     box.insertAdjacentHTML('afterbegin', `<div class="wadd-pausebar"><button class="wadd-pause" aria-pressed="${paused}"></button></div>`);
     lab(box.querySelector('.wadd-pause'));
   }
-  function lab(b) { b.setAttribute('aria-pressed', paused); b.innerHTML = paused ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Play animation</span>' : '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg><span>Pause animation</span>'; }
-  document.addEventListener('click', e => { const b = e.target.closest('.wadd-pause'); if (!b) return; paused = !paused; document.querySelectorAll('.wadd-pause').forEach(lab); });
+  function lab(b) { b.setAttribute('aria-pressed', paused); b.innerHTML = paused ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Play<i class="wp-lw"> animation</i></span>' : '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg><span>Pause<i class="wp-lw"> animation</i></span>'; }
+  document.addEventListener('click', e => { const b = e.target.closest('.wadd-pause:not(.wp-fsb)'); if (!b) return; paused = !paused; document.querySelectorAll('.wadd-pause:not(.wp-fsb)').forEach(lab); });
+
+/* ---------- animation player: the whole picture on any screen, full screen, controls beside or below ---------- */
+  const WP = ['circuit', 'heart', 'electrolysis'], CROP = { electrolysis: [172, 0, 416, 322] };
+  const MINPX = 11; let wp = null, wpLive = null;
+  const FSI = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+  const XI = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  const shell0 = simShell;
+  simShell = function (el, o) {
+    if (!wp || wp.el !== el) return shell0(el, o);
+    const m = /^(.*?[.!?])\s+(\S.*)$/s.exec(o.note || ''), lead = m ? m[1] : o.note || '', rest = m ? m[2] : '';
+    el.classList.add('wp');
+    el.innerHTML = `<div class="wp-head">${o.title ? `<h3>${o.title}</h3>` : ''}${lead ? `<p class="simnote">${lead}${rest ? `<span class="wp-rest"> ${rest}</span> <button type="button" class="wp-more" aria-expanded="false">Read more</button>` : ''}</p>` : ''}</div>
+      <div class="wp-stage"><div class="stage"></div></div>
+      <div class="wp-side"><div class="wp-tools"><button type="button" class="wadd-pause wp-fsb" aria-label="Full screen animation">${FSI}<span>Full screen</span></button></div>${o.controls ? `<div class="controls">${o.controls}</div>` : ''}${o.readout ? `<div class="readout">${o.readout}</div>` : ''}</div>`;
+    return el.querySelector('.stage');
+  };
+  const mk0 = mkCanvas;
+  mkCanvas = function (stage, w, h) {
+    const p = wp; if (!p || !p.el.contains(stage)) return mk0(stage, w, h);
+    const c = document.createElement('canvas'); stage.appendChild(c); const x = c.getContext('2d'); x.W = w; x.H = h; x.tf = 1;
+    p.x = x; p.geo = CROP[p.k] || [0, 0, w, h]; return x;
+  };
+  const txt0 = txt; txt = function (x, s, X, Y, o = {}) { return txt0(x, s, X, Y, x.tf && x.tf !== 1 ? Object.assign({}, o, { s: (o.s || 15) * x.tf }) : o); };
+  if (typeof tbg === 'function') { const tbg0 = tbg; tbg = function (x, s, X, Y, o = {}) { const k = x.tf || 1; x.tf = 1; tbg0(x, s, X, Y, Object.assign({}, o, { s: (o.s || 15) * k })); x.tf = k; }; }
+
+  function wpSize(p, cw) { /* draw at cw CSS pixels wide, always sharp, with labels never smaller than MINPX */
+    const [ox, oy, w, h] = p.geo, s = cw / w;
+    if (p.x) {
+      const c = p.x.canvas, k = Math.min(4, Math.max(1.5, s * (window.devicePixelRatio || 1))), W = Math.round(w * k), Hh = Math.round(h * k);
+      if (c.width !== W || c.height !== Hh) { c.width = W; c.height = Hh; }
+      p.x.setTransform(k, 0, 0, k, -ox * k, -oy * k); p.x.tf = Math.min(1.35, Math.max(1, MINPX / (12 * .88 * s)));
+    }
+    p.stage.querySelectorAll('canvas:not(.wadd-fade),svg').forEach(c => { c.style.setProperty('width', cw + 'px', 'important'); c.style.setProperty('min-width', '0', 'important'); c.style.setProperty('height', cw * h / w + 'px', 'important'); });
+  }
+  function wpPlace() {
+    const p = wpLive; if (!p || !p.el.isConnected) return;
+    const el = p.el, side = el.querySelector('.wp-side'), sw = el.querySelector('.wp-stage'), hd = document.querySelector('header.top');
+    const iw = document.documentElement.clientWidth || innerWidth, ih = innerHeight, set = (k, v) => el.style.setProperty(k, v);
+    const want = !p.fs && iw < 600; if (p.relayout && want !== p.compact) { p.compact = want; p.relayout(want); }
+    const [, , w, h] = p.geo;
+    if (p.fs) {
+      const turn = ih > iw && iw < 700, W = turn ? ih : iw, H = turn ? iw : ih; el.classList.toggle('wp-turn', turn); set('--fw', W + 'px'); set('--fh', H + 'px');
+      const pad = 8, fit = {};
+      for (const m of ['wp-bot', 'wp-rgt']) { el.classList.remove('wp-bot', 'wp-rgt'); el.classList.add(m); fit[m] = m === 'wp-bot' ? Math.min((W - pad * 2) / w, (H - side.offsetHeight - pad * 2) / h) : Math.min((W - side.offsetWidth - pad * 2) / w, (H - pad * 2) / h); }
+      const best = fit['wp-bot'] > fit['wp-rgt'] ? 'wp-bot' : 'wp-rgt'; el.classList.remove('wp-bot', 'wp-rgt'); el.classList.add(best); wpSize(p, Math.max(120, Math.floor(w * fit[best]))); return;
+    }
+    el.classList.remove('wp-turn', 'wp-bot', 'wp-rgt');
+    const hh = hd && getComputedStyle(hd).display !== 'none' ? Math.round(hd.getBoundingClientRect().height) : 0; set('--wph', hh + 'px');
+    const beside = iw >= 1000; el.classList.toggle('wp-beside', beside);
+    if (beside) { const pw = el.parentNode.clientWidth, tot = Math.min(iw - 60, 1560); set('--wpw', tot + 'px'); set('--wpm', Math.round((pw - tot) / 2) + 'px'); }
+    const room = beside ? ih - hh - 118 : iw < 600 ? Math.max(240, ih - hh - 190) : ih - hh - 220, aw = sw.clientWidth - 2;
+    wpSize(p, Math.floor(Math.min(aw, Math.max(200, room) * w / h)));
+  }
+  function wpFull(on, quietly) {
+    const p = wpLive; if (!p || !!p.fs === on) return; p.fs = on; p.real = false;
+    document.documentElement.classList.toggle('wp-fs', on); p.el.classList.toggle('wp-full', on);
+    const b = p.el.querySelector('.wp-fsb'); b.innerHTML = on ? XI + '<span>Exit</span>' : FSI + '<span>Full screen</span>'; b.setAttribute('aria-label', on ? 'Exit full screen animation' : 'Full screen animation');
+    if (on) { p.y = window.scrollY; p.inert = []; for (let n = p.el; n && n !== document.body; n = n.parentNode) for (const s of n.parentNode.children) if (s !== n && !s.inert && !/^(SCRIPT|STYLE)$/.test(s.tagName)) { s.inert = true; p.inert.push(s); } }
+    else (p.inert || []).forEach(s => { s.inert = false; });
+    if (!quietly) post({ t: 'simfs', on });
+    wpPlace(); if (!on) { document.documentElement.style.scrollBehavior = 'auto'; window.scrollTo(0, p.y || 0); document.documentElement.style.scrollBehavior = ''; }
+    if (p.el.isConnected) b.focus({ preventScroll: true });
+  }
+  /* sideways on an upright phone: phones read a slider drag as a scroll, so follow the finger ourselves */
+  let drag = null;
+  const slideTo = e => { const r = drag.getBoundingClientRect(), pad = 12, q = Math.min(1, Math.max(0, (e.clientY - r.top - pad) / (r.height - pad * 2))), mn = +drag.min, mx = +drag.max, st = +drag.step || 1, v = Math.min(mx, mn + Math.round(q * (mx - mn) / st) * st); if (Math.abs(v - drag.value) > st / 2) { drag.value = v; drag.dispatchEvent(new Event('input', { bubbles: true })); } };
+  document.addEventListener('pointerdown', e => { if (e.target.matches && e.target.matches('.wp-turn input[type=range]')) { drag = e.target; e.preventDefault(); try { drag.setPointerCapture(e.pointerId); } catch (x) { } slideTo(e); } }, { passive: false });
+  document.addEventListener('pointermove', e => { if (drag) slideTo(e); });
+  ['pointerup', 'pointercancel'].forEach(n => document.addEventListener(n, () => { drag = null; }));
+  document.addEventListener('touchstart', e => { if (e.target.matches && e.target.matches('.wp-turn input[type=range]')) e.preventDefault(); }, { passive: false });
+  window.addEventListener('resize', wpPlace);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && wpLive && wpLive.fs) { e.preventDefault(); wpFull(false); } });
+  document.addEventListener('click', e => {
+    if (!e.target.closest) return;
+    if (e.target.closest('.wp-fsb')) { wpFull(!(wpLive && wpLive.fs)); return; }
+    const m = e.target.closest('.wp-more'); if (m) { const on = m.getAttribute('aria-expanded') !== 'true'; m.setAttribute('aria-expanded', on); m.textContent = on ? 'Read less' : 'Read more'; m.closest('.wp').classList.toggle('wp-open', on); wpPlace(); }
+  });
+  window.addEventListener('message', e => { const m = e.data, p = wpLive; if (!m || !p || !p.fs) return; if (m.t === 'fsstate') { if (m.on) p.real = true; else if (p.real) wpFull(false, true); } });
+
+  /* circuit: a wide drawing, and an upright one for phones */
+  if (SIMS.circuit) SIMS.circuit = (el) => {
+    const p = wp, st = simShell(el, {
+      title: 'Charge, current and resistance',
+      note: 'The blue dots show charge flowing. Increase the potential difference, or decrease the resistance, and the current increases. Both ammeters read the same: in a single loop the current is the same at every point.',
+      controls: slider('pd', 'Potential difference of supply', 1, 12, 0.5, 6, ' V') + slider('r', 'Resistance', 2, 48, 1, 12, ' Ω') + slider('tt', 'Time switched on', 10, 120, 10, 60, ' s'),
+      readout: `<div>Current, I = V ÷ R<b id="ri">–</b></div><div>Charge flow, Q = I t<b id="rq">–</b></div><div>Energy transferred, E = Q V<b id="re">–</b></div>`
+    });
+    let V = 6, R = 12, T = 60, svg, G, stopDots;
+    const WIDE = { b: [30, 14, 680, 266], l: 120, t: 80, r: 640, d: 260, cy: 180, a1: 250, rs: 390, br: 60, vy: 170, a2: 170, sup: [70, 186, 'middle'], res: [390, 55], n: 22 };
+    const TALL = { b: [0, 0, 400, 372], l: 46, t: 88, r: 352, d: 346, cy: 214, a1: 116, rs: 252, br: 54, vy: 176, a2: 288, sup: [78, 220, 'start'], res: [252, 62], n: 18 };
+    function build(c) {
+      G = c ? TALL : WIDE; p.geo = G.b; if (stopDots) stopDots();
+      st.innerHTML = `<svg viewBox="${G.b.join(' ')}" role="img" aria-label="Series circuit with a supply, a resistor, two ammeters in series and a voltmeter across the resistor">
+      <mask id="gpC" maskUnits="userSpaceOnUse" x="0" y="0" width="760" height="380"><rect width="760" height="380" fill="#fff"/><rect x="${G.l - 24}" y="${G.cy - 5}" width="48" height="11" fill="#000"/></mask>
+      <path mask="url(#gpC)" id="loop1" d="M${G.l} ${G.d} L${G.l} ${G.t} L${G.r} ${G.t} L${G.r} ${G.d} Z" fill="none" stroke="var(--ink)" stroke-width="3"/><g mask="url(#gpC)"><g id="dots_loop1"></g></g>
+      <path d="M${G.rs - G.br} ${G.t} L${G.rs - G.br} ${G.vy} L${G.rs + G.br} ${G.vy} L${G.rs + G.br} ${G.t}" fill="none" stroke="var(--ink)" stroke-width="2.5"/><g id="m"></g>
+      <text x="${G.sup[0]}" y="${G.sup[1]}" font-size="16" fill="var(--ink2)" text-anchor="${G.sup[2]}">supply</text><text x="${G.res[0]}" y="${G.res[1]}" font-size="16" fill="var(--ink2)" text-anchor="middle">resistor</text></svg>`;
+      svg = st.querySelector('svg'); draw(); stopDots = chargeDots(svg, 'loop1', G.n, () => 25 + 120 * (V / R));
+    }
+    function draw() {
+      if (!svg) return; const I = V / R, l = G.l, y = G.cy, L = (a, b, c, d, w) => `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke-width="${w}"/>`;
+      svg.querySelector('#m').innerHTML = `<g stroke="var(--ink)">${L(l - 24, y - 6, l + 24, y - 6, 3)}${L(l - 14, y + 6, l + 14, y + 6, 6)}${L(l, y - 30, l, y - 6, 3)}${L(l, y + 6, l, y + 30, 3)}</g>${SYM.res(G.rs, G.t)}${SYM.meter(G.a1, G.t, 'A', I.toFixed(2) + ' A')}${SYM.meter(G.r, G.a2, 'A', I.toFixed(2) + ' A', 'left')}${SYM.meter(G.rs, G.vy, 'V', V.toFixed(1) + ' V', 'below')}`;
+      $('#ri', el).textContent = (Math.round(I * 100) / 100) + ' A'; $('#rq', el).textContent = fmtPlain(I * T) + ' C'; $('#re', el).textContent = fmtPlain(I * T * V) + ' J';
+    }
+    p.relayout = build; p.compact = false; build(false);
+    bindSlider(el, 'pd', ' V', v => { V = v; draw(); }); bindSlider(el, 'r', ' Ω', v => { R = v; draw(); }); bindSlider(el, 'tt', ' s', v => { T = v; draw(); });
+    return () => { if (stopDots) stopDots(); };
+  };
+
+  /* heart: same loop, two shapes. Steps 0-8 carry deoxygenated blood, the rest oxygenated; it changes halfway through the lungs and the body */
+  if (SIMS.heart) SIMS.heart = (el) => {
+    const p = wp, st = simShell(el, { title: 'The double circulatory system', note: 'Blood passes through the heart twice on each full circuit. The right side of the heart is on the left of the diagram (as if you are facing the person).',
+      controls: slider('hr', 'Heart rate', 50, 180, 5, 70, ' beats/min') + pills('hl', [['on', 'Show labels'], ['off', 'Test yourself (hide labels)']], 'on'),
+      readout: `<div>Heart rate<b id="hrbpm"></b></div><div style="flex:2">Remember<b style="font-weight:400;font-size:16px">Arteries carry blood <u>away</u> from the heart, veins carry blood <u>into</u> it.</b></div>` });
+    const x = mkCanvas(st, 760, 400); let bpm = 70, lab_ = true, ph = 0, G, P, seg, tot, sLung, sBody, D = [];
+    const WIDE = { b: [62, 0, 616, 400], P: [[380, 362], [150, 362], [150, 175], [315, 175], [315, 250], [380, 250], [380, 110], [260, 110], [260, 70], [500, 70], [500, 110], [445, 110], [445, 175], [445, 250], [610, 250], [610, 362], [380, 362]],
+      lung: [320, 440, 66, 85, 30], lt: [380, 28], body: [260, 340, 240, 46], bt: [380, 394], c: [380, 225], ch: [[280, 150, 70, 50], [280, 205, 70, 85], [410, 150, 70, 50], [410, 205, 70, 95]], v: [[315, 203], [445, 203]],
+      t: [['right atrium', 272, 160, 'right', 0], ['right ventricle', 272, 270, 'right', 0], ['left atrium', 490, 165, 'left', 0], ['left ventricle', 490, 277, 'left', 0], ['(thick', 490, 296, 'left', 0], ['muscular wall)', 490, 315, 'left', 0], ['vena cava', 138, 270, 'right', 'b'], ['pulmonary artery', 252, 128, 'right', 'b'], ['pulmonary vein', 510, 98, 'left', 'r'], ['aorta', 622, 312, 'left', 'r'], ['valves stop blood flowing backwards', 346, 330, 'center', 0]],
+      k: [[74, 26, 'left'], [74, 48, 'left']] };
+    const TALL = { b: [0, 0, 400, 456], P: [[200, 410], [38, 410], [38, 208], [145, 208], [145, 300], [200, 300], [200, 130], [106, 130], [106, 78], [294, 78], [294, 130], [255, 130], [255, 208], [255, 300], [362, 300], [362, 410], [200, 410]],
+      lung: [150, 250, 78, 66, 27], lt: [200, 50], body: [96, 388, 208, 44], bt: [200, 450], c: [200, 258], ch: [[115, 178, 60, 54], [115, 238, 60, 92], [225, 178, 60, 54], [225, 238, 60, 102]], v: [[145, 235], [255, 235]],
+      t: [['right', 106, 178, 'right', 0], ['atrium', 106, 194, 'right', 0], ['right', 106, 268, 'right', 0], ['ventricle', 106, 284, 'right', 0], ['left', 294, 200, 'left', 0], ['atrium', 294, 216, 'left', 0], ['left', 294, 268, 'left', 0], ['ventricle', 294, 284, 'left', 0], ['(thick', 294, 322, 'left', 0], ['muscular', 294, 338, 'left', 0], ['wall)', 294, 354, 'left', 0], ['vena cava', 50, 340, 'left', 'b'], ['pulmonary', 96, 122, 'right', 'b'], ['artery', 96, 138, 'right', 'b'], ['pulmonary', 304, 122, 'left', 'r'], ['vein', 304, 138, 'left', 'r'], ['aorta', 350, 382, 'right', 'r'], ['valves stop blood flowing backwards', 196, 380, 'center', 0]],
+      k: [[10, 20, 'left'], [390, 20, 'right']] };
+    const at = s => { s = ((s % tot) + tot) % tot; for (let i = 0; i < seg.length; i++) if (s <= seg[i][0] + seg[i][1]) { const f = (s - seg[i][0]) / seg[i][1]; return [P[i][0] + f * (P[i + 1][0] - P[i][0]), P[i][1] + f * (P[i + 1][1] - P[i][1])]; } return P[0]; };
+    function build(c) {
+      const o = tot; G = c ? TALL : WIDE; P = G.P; p.geo = G.b; x.W = G.b[0] + G.b[2]; x.H = G.b[3]; seg = []; tot = 0;
+      for (let i = 0; i < P.length - 1; i++) { const d = Math.hypot(P[i + 1][0] - P[i][0], P[i + 1][1] - P[i][1]); seg.push([tot, d]); tot += d; }
+      sLung = seg[8][0] + seg[8][1] / 2; sBody = tot; D = Array.from({ length: 50 }, (_, i) => o ? D[i] / o * tot : i / 50 * tot);
+    }
+    p.relayout = build; p.compact = false; build(false);
+    bindSlider(el, 'hr', ' beats/min', v => { bpm = v; $('#hrbpm', el).textContent = v + ' bpm'; }); bindPills(el, 'hl', v => lab_ = v === 'on');
+    const red = '#d6453d', blue = '#3d6bd6';
+    return loop(dt => {
+      x.clearRect(0, 0, x.W, x.H); const ink = cssv('--ink2'); ph += dt * bpm / 60; const beat = Math.max(0, Math.sin(ph * Math.PI * 2)) * .05, L = G.lung;
+      x.save(); x.fillStyle = 'rgba(240,150,170,.35)'; [L[0], L[1]].forEach(X => { x.beginPath(); x.ellipse(X, L[2], L[3], L[4], 0, 0, 7); x.fill(); }); x.restore(); txt(x, 'LUNGS', G.lt[0], G.lt[1] - (p.compact ? 6 : 0), { a: 'center', b: 1, c: ink, s: 14 });
+      x.save(); x.fillStyle = 'rgba(200,170,120,.25)'; rrect(x, ...G.body, 12); x.fill(); x.restore(); txt(x, 'BODY CELLS', G.bt[0], G.bt[1], { a: 'center', b: 1, c: ink, s: 14 });
+      x.save(); x.lineWidth = 12; x.lineJoin = 'round'; x.globalAlpha = .25;
+      const half = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], ml = half(P[8], P[9]);
+      [[blue, P.slice(0, 9).concat([ml])], [red, [ml].concat(P.slice(9))]].forEach(([c, q]) => { x.strokeStyle = c; x.beginPath(); q.forEach((v, i) => i ? x.lineTo(...v) : x.moveTo(...v)); x.stroke(); }); x.restore();
+      x.save(); x.translate(...G.c); x.scale(1 + beat, 1 + beat); x.translate(-G.c[0], -G.c[1]);
+      G.ch.forEach(([X, Y, w, h], i) => { const c = i < 2 ? blue : red; x.fillStyle = c + '44'; x.strokeStyle = c; x.lineWidth = i === 3 ? 6 : 2.5; rrect(x, X, Y, w, h, 14); x.fill(); x.stroke(); });
+      G.v.forEach(([X, Y]) => { line(x, X - 14, Y - 4, X, Y + 6, ink, 2); line(x, X + 14, Y - 4, X, Y + 6, ink, 2); }); x.restore();
+      const sp = 0.6 * bpm; D.forEach((s, i) => { D[i] = (s + sp * dt) % tot; const [X, Y] = at(D[i]); circ(x, X, Y, 5, D[i] > sLung && D[i] < sBody ? red : blue); });
+      const dk = document.documentElement.dataset.theme === 'dark', bT = dk ? '#9db9ff' : '#2f5cc8', rT = dk ? '#ff9a92' : '#c2352d';
+      if (lab_) G.t.forEach(([s, X, Y, a, c]) => txt(x, s, X, Y, { a, s: 13.5, c: c === 'b' ? bT : c === 'r' ? rT : ink }));
+      txt(x, '● oxygenated', ...G.k[0].slice(0, 2), { a: G.k[0][2], c: rT, s: 13.5 }); txt(x, '● deoxygenated', ...G.k[1].slice(0, 2), { a: G.k[1][2], c: bT, s: 13.5 });
+    });
+  };
+  WP.forEach(k => {
+    const f = SIMS[k]; if (!f) return;
+    SIMS[k] = (el, o) => {
+      const p = wp = { k, el }; let c; try { c = f(el, o); } finally { wp = null; }
+      p.stage = el.querySelector('.stage'); wpLive = p; wpPlace(); requestAnimationFrame(wpPlace);
+      const ro = window.ResizeObserver ? new ResizeObserver(() => { const w = el.parentNode ? el.parentNode.clientWidth : 0; if (w !== p.pw) { p.pw = w; wpPlace(); } }) : null; if (ro) ro.observe(el.parentNode);
+      return () => { if (p.fs) wpFull(false); if (ro) ro.disconnect(); if (wpLive === p) wpLive = null; if (c) c(); };
+    };
+  });
 
   /* --- keyboard support for div "buttons" and flashcards; labels for icon-only buttons --- */
   document.addEventListener('keydown', e => {
@@ -7321,6 +7674,24 @@ h1{font-size:28px;line-height:1.18}
 }
 @media (max-width:480px){#full[aria-pressed="true"] span{display:none}}
 @media (max-width:389px){.top .seg button{font-size:12px;padding:8px 2px}.top .brand b{font-size:15.5px}}
+/* animation player */
+.wp-lw{font-style:normal}.wp .wp-lw{display:none}
+.sim.wp{grid-template-columns:minmax(0,1fr);gap:12px}.wp-head h3{margin:0 0 4px}.wp-head .simnote{margin:0}.wp-more{border:0;background:none;padding:4px 0;font:inherit;font-weight:700;color:var(--accent);text-decoration:underline;cursor:pointer;white-space:nowrap}
+.wp .stage{overflow:hidden!important}.wp .stage canvas:not(.wadd-fade),.wp .stage svg{margin:0 auto;display:block}
+.wp-side{display:grid;gap:12px;align-content:start;min-width:0}.wp-tools{display:flex;gap:10px}.wp-tools .wadd-pause{flex:1;justify-content:center;height:44px;white-space:nowrap}
+.wp .controls{margin:0}.wp .ctrl input[type=range]{height:34px;margin:0}.wp .ctrl select{min-height:44px;width:100%;max-width:100%}.wp .pillset button{min-height:44px}
+.sim.wp.wp-beside{width:var(--wpw);margin-left:var(--wpm);grid-template-columns:minmax(0,1fr) 330px;column-gap:20px;align-items:start}.wp-beside .wp-head{grid-column:1/-1}.wp-beside .wp-more{display:none}.wp-beside .controls,.wp-beside .readout{grid-template-columns:1fr}.wp-beside .readout div{padding:7px 12px}
+.sim.wp:not(.wp-beside):not(.wp-open) .wp-rest{display:none}
+@media (max-width:999px) and (min-height:560px){.wp:not(.wp-full) .wp-stage{position:sticky;top:var(--wph,0px);z-index:6;background:var(--bg);padding:6px 0;margin:-6px 0}.wp:not(.wp-full) .wp-stage .stage{box-shadow:0 8px 18px -12px rgba(20,50,38,.5)}}
+@media (max-width:599px){.wp .readout{grid-template-columns:1fr 1fr}.wp .readout div{padding:8px 10px;font-size:14px}.wp .readout b{font-size:19px}}
+html.wp-fs,html.wp-fs body{overflow:hidden!important}html.wp-fs .top,html.wp-fs .wtop{visibility:hidden}html.wp-fs #app{animation:none!important;transform:none!important}
+.sim.wp.wp-full{position:fixed;left:0;top:0;width:var(--fw);height:var(--fh);margin:0;z-index:1000;background:var(--bg);gap:0;padding:0;align-items:stretch}.wp-full.wp-turn{transform-origin:0 0;transform:translateX(var(--fh)) rotate(90deg)}
+.wp-full .wp-head{display:none}.wp-full .wp-stage{display:grid;min-width:0;min-height:0}.wp-full .stage{border:0;box-shadow:none;display:grid;place-items:center;animation:none}
+.wp-full.wp-rgt{grid-template-columns:minmax(0,1fr) 262px;grid-template-rows:minmax(0,1fr)}.wp-full.wp-bot{grid-template-rows:minmax(0,1fr) auto}
+.wp-full .wp-side{padding:10px;overflow-y:auto;gap:8px;background:var(--panel);border:0 solid var(--line)}.wp-full.wp-rgt .wp-side{border-left-width:1px}.wp-full.wp-bot .wp-side{border-top-width:1px;grid-template-columns:minmax(0,1fr) auto;padding:6px 12px 8px}
+.wp-rgt .controls,.wp-rgt .readout{grid-template-columns:1fr!important;gap:6px}.wp-bot .controls{grid-column:1;grid-row:1;grid-template-columns:repeat(auto-fit,minmax(150px,auto));gap:4px 18px}.wp-bot .wp-tools{grid-column:2;grid-row:1;align-items:center}.wp-bot .readout{grid-column:1/-1;grid-row:2;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:6px}
+.wp .ctrl label b{white-space:nowrap}.wp-turn input[type=range]{touch-action:none}.wp-full .ctrl label{font-size:14px}.wp-bot .ctrl label{white-space:nowrap;letter-spacing:-.1px}.wp-full .readout div{font-size:13.5px!important;padding:4px 10px!important}.wp-full .readout b{font-size:16px!important}.wp-bot .readout>div>b{display:inline;margin-left:8px}
+@media (min-width:1200px) and (min-height:650px){.wp-full.wp-rgt{grid-template-columns:minmax(0,1fr) 340px}.wp-full .ctrl label{font-size:17px}.wp-full .readout div{font-size:16px!important;padding:8px 14px!important}.wp-full .readout b{font-size:22px!important}}
 /* animation stage and controls */
 .stage{position:relative;overflow:hidden;border:1px solid var(--line);background:linear-gradient(180deg,var(--canvas-bg),color-mix(in srgb,var(--canvas-bg) 90%,var(--accent)));box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 14px 34px -18px rgba(20,50,38,.35);animation:wstage .4s ease-out}
 :root[data-theme="dark"] .stage{box-shadow:0 14px 34px -18px rgba(0,0,0,.7)}
@@ -10195,11 +10566,169 @@ window.addEventListener('DOMContentLoaded', () => {
   }
   function pauseBtn() {
     const box = document.getElementById('simbox'); if (!box || box.querySelector('.wadd-pausebar') || active < 1) return;
+    const wt = box.querySelector('.wp-tools'); if (wt) { if (!wt.querySelector('.wp-pz')) { wt.insertAdjacentHTML('afterbegin', '<button type="button" class="wadd-pause wp-pz"></button>'); lab(wt.firstChild); } return; }
     box.insertAdjacentHTML('afterbegin', `<div class="wadd-pausebar"><button class="wadd-pause" aria-pressed="${paused}"></button></div>`);
     lab(box.querySelector('.wadd-pause'));
   }
-  function lab(b) { b.setAttribute('aria-pressed', paused); b.innerHTML = paused ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Play animation</span>' : '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg><span>Pause animation</span>'; }
-  document.addEventListener('click', e => { const b = e.target.closest('.wadd-pause'); if (!b) return; paused = !paused; document.querySelectorAll('.wadd-pause').forEach(lab); });
+  function lab(b) { b.setAttribute('aria-pressed', paused); b.innerHTML = paused ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Play<i class="wp-lw"> animation</i></span>' : '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg><span>Pause<i class="wp-lw"> animation</i></span>'; }
+  document.addEventListener('click', e => { const b = e.target.closest('.wadd-pause:not(.wp-fsb)'); if (!b) return; paused = !paused; document.querySelectorAll('.wadd-pause:not(.wp-fsb)').forEach(lab); });
+
+/* ---------- animation player: the whole picture on any screen, full screen, controls beside or below ---------- */
+  const WP = ['circuit', 'heart', 'electrolysis'], CROP = { electrolysis: [172, 0, 416, 322] };
+  const MINPX = 11; let wp = null, wpLive = null;
+  const FSI = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+  const XI = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  const shell0 = simShell;
+  simShell = function (el, o) {
+    if (!wp || wp.el !== el) return shell0(el, o);
+    const m = /^(.*?[.!?])\s+(\S.*)$/s.exec(o.note || ''), lead = m ? m[1] : o.note || '', rest = m ? m[2] : '';
+    el.classList.add('wp');
+    el.innerHTML = `<div class="wp-head">${o.title ? `<h3>${o.title}</h3>` : ''}${lead ? `<p class="simnote">${lead}${rest ? `<span class="wp-rest"> ${rest}</span> <button type="button" class="wp-more" aria-expanded="false">Read more</button>` : ''}</p>` : ''}</div>
+      <div class="wp-stage"><div class="stage"></div></div>
+      <div class="wp-side"><div class="wp-tools"><button type="button" class="wadd-pause wp-fsb" aria-label="Full screen animation">${FSI}<span>Full screen</span></button></div>${o.controls ? `<div class="controls">${o.controls}</div>` : ''}${o.readout ? `<div class="readout">${o.readout}</div>` : ''}</div>`;
+    return el.querySelector('.stage');
+  };
+  const mk0 = mkCanvas;
+  mkCanvas = function (stage, w, h) {
+    const p = wp; if (!p || !p.el.contains(stage)) return mk0(stage, w, h);
+    const c = document.createElement('canvas'); stage.appendChild(c); const x = c.getContext('2d'); x.W = w; x.H = h; x.tf = 1;
+    p.x = x; p.geo = CROP[p.k] || [0, 0, w, h]; return x;
+  };
+  const txt0 = txt; txt = function (x, s, X, Y, o = {}) { return txt0(x, s, X, Y, x.tf && x.tf !== 1 ? Object.assign({}, o, { s: (o.s || 15) * x.tf }) : o); };
+  if (typeof tbg === 'function') { const tbg0 = tbg; tbg = function (x, s, X, Y, o = {}) { const k = x.tf || 1; x.tf = 1; tbg0(x, s, X, Y, Object.assign({}, o, { s: (o.s || 15) * k })); x.tf = k; }; }
+
+  function wpSize(p, cw) { /* draw at cw CSS pixels wide, always sharp, with labels never smaller than MINPX */
+    const [ox, oy, w, h] = p.geo, s = cw / w;
+    if (p.x) {
+      const c = p.x.canvas, k = Math.min(4, Math.max(1.5, s * (window.devicePixelRatio || 1))), W = Math.round(w * k), Hh = Math.round(h * k);
+      if (c.width !== W || c.height !== Hh) { c.width = W; c.height = Hh; }
+      p.x.setTransform(k, 0, 0, k, -ox * k, -oy * k); p.x.tf = Math.min(1.35, Math.max(1, MINPX / (12 * .88 * s)));
+    }
+    p.stage.querySelectorAll('canvas:not(.wadd-fade),svg').forEach(c => { c.style.setProperty('width', cw + 'px', 'important'); c.style.setProperty('min-width', '0', 'important'); c.style.setProperty('height', cw * h / w + 'px', 'important'); });
+  }
+  function wpPlace() {
+    const p = wpLive; if (!p || !p.el.isConnected) return;
+    const el = p.el, side = el.querySelector('.wp-side'), sw = el.querySelector('.wp-stage'), hd = document.querySelector('header.top');
+    const iw = document.documentElement.clientWidth || innerWidth, ih = innerHeight, set = (k, v) => el.style.setProperty(k, v);
+    const want = !p.fs && iw < 600; if (p.relayout && want !== p.compact) { p.compact = want; p.relayout(want); }
+    const [, , w, h] = p.geo;
+    if (p.fs) {
+      const turn = ih > iw && iw < 700, W = turn ? ih : iw, H = turn ? iw : ih; el.classList.toggle('wp-turn', turn); set('--fw', W + 'px'); set('--fh', H + 'px');
+      const pad = 8, fit = {};
+      for (const m of ['wp-bot', 'wp-rgt']) { el.classList.remove('wp-bot', 'wp-rgt'); el.classList.add(m); fit[m] = m === 'wp-bot' ? Math.min((W - pad * 2) / w, (H - side.offsetHeight - pad * 2) / h) : Math.min((W - side.offsetWidth - pad * 2) / w, (H - pad * 2) / h); }
+      const best = fit['wp-bot'] > fit['wp-rgt'] ? 'wp-bot' : 'wp-rgt'; el.classList.remove('wp-bot', 'wp-rgt'); el.classList.add(best); wpSize(p, Math.max(120, Math.floor(w * fit[best]))); return;
+    }
+    el.classList.remove('wp-turn', 'wp-bot', 'wp-rgt');
+    const hh = hd && getComputedStyle(hd).display !== 'none' ? Math.round(hd.getBoundingClientRect().height) : 0; set('--wph', hh + 'px');
+    const beside = iw >= 1000; el.classList.toggle('wp-beside', beside);
+    if (beside) { const pw = el.parentNode.clientWidth, tot = Math.min(iw - 60, 1560); set('--wpw', tot + 'px'); set('--wpm', Math.round((pw - tot) / 2) + 'px'); }
+    const room = beside ? ih - hh - 118 : iw < 600 ? Math.max(240, ih - hh - 190) : ih - hh - 220, aw = sw.clientWidth - 2;
+    wpSize(p, Math.floor(Math.min(aw, Math.max(200, room) * w / h)));
+  }
+  function wpFull(on, quietly) {
+    const p = wpLive; if (!p || !!p.fs === on) return; p.fs = on; p.real = false;
+    document.documentElement.classList.toggle('wp-fs', on); p.el.classList.toggle('wp-full', on);
+    const b = p.el.querySelector('.wp-fsb'); b.innerHTML = on ? XI + '<span>Exit</span>' : FSI + '<span>Full screen</span>'; b.setAttribute('aria-label', on ? 'Exit full screen animation' : 'Full screen animation');
+    if (on) { p.y = window.scrollY; p.inert = []; for (let n = p.el; n && n !== document.body; n = n.parentNode) for (const s of n.parentNode.children) if (s !== n && !s.inert && !/^(SCRIPT|STYLE)$/.test(s.tagName)) { s.inert = true; p.inert.push(s); } }
+    else (p.inert || []).forEach(s => { s.inert = false; });
+    if (!quietly) post({ t: 'simfs', on });
+    wpPlace(); if (!on) { document.documentElement.style.scrollBehavior = 'auto'; window.scrollTo(0, p.y || 0); document.documentElement.style.scrollBehavior = ''; }
+    if (p.el.isConnected) b.focus({ preventScroll: true });
+  }
+  /* sideways on an upright phone: phones read a slider drag as a scroll, so follow the finger ourselves */
+  let drag = null;
+  const slideTo = e => { const r = drag.getBoundingClientRect(), pad = 12, q = Math.min(1, Math.max(0, (e.clientY - r.top - pad) / (r.height - pad * 2))), mn = +drag.min, mx = +drag.max, st = +drag.step || 1, v = Math.min(mx, mn + Math.round(q * (mx - mn) / st) * st); if (Math.abs(v - drag.value) > st / 2) { drag.value = v; drag.dispatchEvent(new Event('input', { bubbles: true })); } };
+  document.addEventListener('pointerdown', e => { if (e.target.matches && e.target.matches('.wp-turn input[type=range]')) { drag = e.target; e.preventDefault(); try { drag.setPointerCapture(e.pointerId); } catch (x) { } slideTo(e); } }, { passive: false });
+  document.addEventListener('pointermove', e => { if (drag) slideTo(e); });
+  ['pointerup', 'pointercancel'].forEach(n => document.addEventListener(n, () => { drag = null; }));
+  document.addEventListener('touchstart', e => { if (e.target.matches && e.target.matches('.wp-turn input[type=range]')) e.preventDefault(); }, { passive: false });
+  window.addEventListener('resize', wpPlace);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && wpLive && wpLive.fs) { e.preventDefault(); wpFull(false); } });
+  document.addEventListener('click', e => {
+    if (!e.target.closest) return;
+    if (e.target.closest('.wp-fsb')) { wpFull(!(wpLive && wpLive.fs)); return; }
+    const m = e.target.closest('.wp-more'); if (m) { const on = m.getAttribute('aria-expanded') !== 'true'; m.setAttribute('aria-expanded', on); m.textContent = on ? 'Read less' : 'Read more'; m.closest('.wp').classList.toggle('wp-open', on); wpPlace(); }
+  });
+  window.addEventListener('message', e => { const m = e.data, p = wpLive; if (!m || !p || !p.fs) return; if (m.t === 'fsstate') { if (m.on) p.real = true; else if (p.real) wpFull(false, true); } });
+
+  /* circuit: a wide drawing, and an upright one for phones */
+  if (SIMS.circuit) SIMS.circuit = (el) => {
+    const p = wp, st = simShell(el, {
+      title: 'Charge, current and resistance',
+      note: 'The blue dots show charge flowing. Increase the potential difference, or decrease the resistance, and the current increases. Both ammeters read the same: in a single loop the current is the same at every point.',
+      controls: slider('pd', 'Potential difference of supply', 1, 12, 0.5, 6, ' V') + slider('r', 'Resistance', 2, 48, 1, 12, ' Ω') + slider('tt', 'Time switched on', 10, 120, 10, 60, ' s'),
+      readout: `<div>Current, I = V ÷ R<b id="ri">–</b></div><div>Charge flow, Q = I t<b id="rq">–</b></div><div>Energy transferred, E = Q V<b id="re">–</b></div>`
+    });
+    let V = 6, R = 12, T = 60, svg, G, stopDots;
+    const WIDE = { b: [30, 14, 680, 266], l: 120, t: 80, r: 640, d: 260, cy: 180, a1: 250, rs: 390, br: 60, vy: 170, a2: 170, sup: [70, 186, 'middle'], res: [390, 55], n: 22 };
+    const TALL = { b: [0, 0, 400, 372], l: 46, t: 88, r: 352, d: 346, cy: 214, a1: 116, rs: 252, br: 54, vy: 176, a2: 288, sup: [78, 220, 'start'], res: [252, 62], n: 18 };
+    function build(c) {
+      G = c ? TALL : WIDE; p.geo = G.b; if (stopDots) stopDots();
+      st.innerHTML = `<svg viewBox="${G.b.join(' ')}" role="img" aria-label="Series circuit with a supply, a resistor, two ammeters in series and a voltmeter across the resistor">
+      <mask id="gpC" maskUnits="userSpaceOnUse" x="0" y="0" width="760" height="380"><rect width="760" height="380" fill="#fff"/><rect x="${G.l - 24}" y="${G.cy - 5}" width="48" height="11" fill="#000"/></mask>
+      <path mask="url(#gpC)" id="loop1" d="M${G.l} ${G.d} L${G.l} ${G.t} L${G.r} ${G.t} L${G.r} ${G.d} Z" fill="none" stroke="var(--ink)" stroke-width="3"/><g mask="url(#gpC)"><g id="dots_loop1"></g></g>
+      <path d="M${G.rs - G.br} ${G.t} L${G.rs - G.br} ${G.vy} L${G.rs + G.br} ${G.vy} L${G.rs + G.br} ${G.t}" fill="none" stroke="var(--ink)" stroke-width="2.5"/><g id="m"></g>
+      <text x="${G.sup[0]}" y="${G.sup[1]}" font-size="16" fill="var(--ink2)" text-anchor="${G.sup[2]}">supply</text><text x="${G.res[0]}" y="${G.res[1]}" font-size="16" fill="var(--ink2)" text-anchor="middle">resistor</text></svg>`;
+      svg = st.querySelector('svg'); draw(); stopDots = chargeDots(svg, 'loop1', G.n, () => 25 + 120 * (V / R));
+    }
+    function draw() {
+      if (!svg) return; const I = V / R, l = G.l, y = G.cy, L = (a, b, c, d, w) => `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke-width="${w}"/>`;
+      svg.querySelector('#m').innerHTML = `<g stroke="var(--ink)">${L(l - 24, y - 6, l + 24, y - 6, 3)}${L(l - 14, y + 6, l + 14, y + 6, 6)}${L(l, y - 30, l, y - 6, 3)}${L(l, y + 6, l, y + 30, 3)}</g>${SYM.res(G.rs, G.t)}${SYM.meter(G.a1, G.t, 'A', I.toFixed(2) + ' A')}${SYM.meter(G.r, G.a2, 'A', I.toFixed(2) + ' A', 'left')}${SYM.meter(G.rs, G.vy, 'V', V.toFixed(1) + ' V', 'below')}`;
+      $('#ri', el).textContent = (Math.round(I * 100) / 100) + ' A'; $('#rq', el).textContent = fmtPlain(I * T) + ' C'; $('#re', el).textContent = fmtPlain(I * T * V) + ' J';
+    }
+    p.relayout = build; p.compact = false; build(false);
+    bindSlider(el, 'pd', ' V', v => { V = v; draw(); }); bindSlider(el, 'r', ' Ω', v => { R = v; draw(); }); bindSlider(el, 'tt', ' s', v => { T = v; draw(); });
+    return () => { if (stopDots) stopDots(); };
+  };
+
+  /* heart: same loop, two shapes. Steps 0-8 carry deoxygenated blood, the rest oxygenated; it changes halfway through the lungs and the body */
+  if (SIMS.heart) SIMS.heart = (el) => {
+    const p = wp, st = simShell(el, { title: 'The double circulatory system', note: 'Blood passes through the heart twice on each full circuit. The right side of the heart is on the left of the diagram (as if you are facing the person).',
+      controls: slider('hr', 'Heart rate', 50, 180, 5, 70, ' beats/min') + pills('hl', [['on', 'Show labels'], ['off', 'Test yourself (hide labels)']], 'on'),
+      readout: `<div>Heart rate<b id="hrbpm"></b></div><div style="flex:2">Remember<b style="font-weight:400;font-size:16px">Arteries carry blood <u>away</u> from the heart, veins carry blood <u>into</u> it.</b></div>` });
+    const x = mkCanvas(st, 760, 400); let bpm = 70, lab_ = true, ph = 0, G, P, seg, tot, sLung, sBody, D = [];
+    const WIDE = { b: [62, 0, 616, 400], P: [[380, 362], [150, 362], [150, 175], [315, 175], [315, 250], [380, 250], [380, 110], [260, 110], [260, 70], [500, 70], [500, 110], [445, 110], [445, 175], [445, 250], [610, 250], [610, 362], [380, 362]],
+      lung: [320, 440, 66, 85, 30], lt: [380, 28], body: [260, 340, 240, 46], bt: [380, 394], c: [380, 225], ch: [[280, 150, 70, 50], [280, 205, 70, 85], [410, 150, 70, 50], [410, 205, 70, 95]], v: [[315, 203], [445, 203]],
+      t: [['right atrium', 272, 160, 'right', 0], ['right ventricle', 272, 270, 'right', 0], ['left atrium', 490, 165, 'left', 0], ['left ventricle', 490, 277, 'left', 0], ['(thick', 490, 296, 'left', 0], ['muscular wall)', 490, 315, 'left', 0], ['vena cava', 138, 270, 'right', 'b'], ['pulmonary artery', 252, 128, 'right', 'b'], ['pulmonary vein', 510, 98, 'left', 'r'], ['aorta', 622, 312, 'left', 'r'], ['valves stop blood flowing backwards', 346, 330, 'center', 0]],
+      k: [[74, 26, 'left'], [74, 48, 'left']] };
+    const TALL = { b: [0, 0, 400, 456], P: [[200, 410], [38, 410], [38, 208], [145, 208], [145, 300], [200, 300], [200, 130], [106, 130], [106, 78], [294, 78], [294, 130], [255, 130], [255, 208], [255, 300], [362, 300], [362, 410], [200, 410]],
+      lung: [150, 250, 78, 66, 27], lt: [200, 50], body: [96, 388, 208, 44], bt: [200, 450], c: [200, 258], ch: [[115, 178, 60, 54], [115, 238, 60, 92], [225, 178, 60, 54], [225, 238, 60, 102]], v: [[145, 235], [255, 235]],
+      t: [['right', 106, 178, 'right', 0], ['atrium', 106, 194, 'right', 0], ['right', 106, 268, 'right', 0], ['ventricle', 106, 284, 'right', 0], ['left', 294, 200, 'left', 0], ['atrium', 294, 216, 'left', 0], ['left', 294, 268, 'left', 0], ['ventricle', 294, 284, 'left', 0], ['(thick', 294, 322, 'left', 0], ['muscular', 294, 338, 'left', 0], ['wall)', 294, 354, 'left', 0], ['vena cava', 50, 340, 'left', 'b'], ['pulmonary', 96, 122, 'right', 'b'], ['artery', 96, 138, 'right', 'b'], ['pulmonary', 304, 122, 'left', 'r'], ['vein', 304, 138, 'left', 'r'], ['aorta', 350, 382, 'right', 'r'], ['valves stop blood flowing backwards', 196, 380, 'center', 0]],
+      k: [[10, 20, 'left'], [390, 20, 'right']] };
+    const at = s => { s = ((s % tot) + tot) % tot; for (let i = 0; i < seg.length; i++) if (s <= seg[i][0] + seg[i][1]) { const f = (s - seg[i][0]) / seg[i][1]; return [P[i][0] + f * (P[i + 1][0] - P[i][0]), P[i][1] + f * (P[i + 1][1] - P[i][1])]; } return P[0]; };
+    function build(c) {
+      const o = tot; G = c ? TALL : WIDE; P = G.P; p.geo = G.b; x.W = G.b[0] + G.b[2]; x.H = G.b[3]; seg = []; tot = 0;
+      for (let i = 0; i < P.length - 1; i++) { const d = Math.hypot(P[i + 1][0] - P[i][0], P[i + 1][1] - P[i][1]); seg.push([tot, d]); tot += d; }
+      sLung = seg[8][0] + seg[8][1] / 2; sBody = tot; D = Array.from({ length: 50 }, (_, i) => o ? D[i] / o * tot : i / 50 * tot);
+    }
+    p.relayout = build; p.compact = false; build(false);
+    bindSlider(el, 'hr', ' beats/min', v => { bpm = v; $('#hrbpm', el).textContent = v + ' bpm'; }); bindPills(el, 'hl', v => lab_ = v === 'on');
+    const red = '#d6453d', blue = '#3d6bd6';
+    return loop(dt => {
+      x.clearRect(0, 0, x.W, x.H); const ink = cssv('--ink2'); ph += dt * bpm / 60; const beat = Math.max(0, Math.sin(ph * Math.PI * 2)) * .05, L = G.lung;
+      x.save(); x.fillStyle = 'rgba(240,150,170,.35)'; [L[0], L[1]].forEach(X => { x.beginPath(); x.ellipse(X, L[2], L[3], L[4], 0, 0, 7); x.fill(); }); x.restore(); txt(x, 'LUNGS', G.lt[0], G.lt[1] - (p.compact ? 6 : 0), { a: 'center', b: 1, c: ink, s: 14 });
+      x.save(); x.fillStyle = 'rgba(200,170,120,.25)'; rrect(x, ...G.body, 12); x.fill(); x.restore(); txt(x, 'BODY CELLS', G.bt[0], G.bt[1], { a: 'center', b: 1, c: ink, s: 14 });
+      x.save(); x.lineWidth = 12; x.lineJoin = 'round'; x.globalAlpha = .25;
+      const half = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], ml = half(P[8], P[9]);
+      [[blue, P.slice(0, 9).concat([ml])], [red, [ml].concat(P.slice(9))]].forEach(([c, q]) => { x.strokeStyle = c; x.beginPath(); q.forEach((v, i) => i ? x.lineTo(...v) : x.moveTo(...v)); x.stroke(); }); x.restore();
+      x.save(); x.translate(...G.c); x.scale(1 + beat, 1 + beat); x.translate(-G.c[0], -G.c[1]);
+      G.ch.forEach(([X, Y, w, h], i) => { const c = i < 2 ? blue : red; x.fillStyle = c + '44'; x.strokeStyle = c; x.lineWidth = i === 3 ? 6 : 2.5; rrect(x, X, Y, w, h, 14); x.fill(); x.stroke(); });
+      G.v.forEach(([X, Y]) => { line(x, X - 14, Y - 4, X, Y + 6, ink, 2); line(x, X + 14, Y - 4, X, Y + 6, ink, 2); }); x.restore();
+      const sp = 0.6 * bpm; D.forEach((s, i) => { D[i] = (s + sp * dt) % tot; const [X, Y] = at(D[i]); circ(x, X, Y, 5, D[i] > sLung && D[i] < sBody ? red : blue); });
+      const dk = document.documentElement.dataset.theme === 'dark', bT = dk ? '#9db9ff' : '#2f5cc8', rT = dk ? '#ff9a92' : '#c2352d';
+      if (lab_) G.t.forEach(([s, X, Y, a, c]) => txt(x, s, X, Y, { a, s: 13.5, c: c === 'b' ? bT : c === 'r' ? rT : ink }));
+      txt(x, '● oxygenated', ...G.k[0].slice(0, 2), { a: G.k[0][2], c: rT, s: 13.5 }); txt(x, '● deoxygenated', ...G.k[1].slice(0, 2), { a: G.k[1][2], c: bT, s: 13.5 });
+    });
+  };
+  WP.forEach(k => {
+    const f = SIMS[k]; if (!f) return;
+    SIMS[k] = (el, o) => {
+      const p = wp = { k, el }; let c; try { c = f(el, o); } finally { wp = null; }
+      p.stage = el.querySelector('.stage'); wpLive = p; wpPlace(); requestAnimationFrame(wpPlace);
+      const ro = window.ResizeObserver ? new ResizeObserver(() => { const w = el.parentNode ? el.parentNode.clientWidth : 0; if (w !== p.pw) { p.pw = w; wpPlace(); } }) : null; if (ro) ro.observe(el.parentNode);
+      return () => { if (p.fs) wpFull(false); if (ro) ro.disconnect(); if (wpLive === p) wpLive = null; if (c) c(); };
+    };
+  });
 
   /* --- keyboard support for div "buttons" and flashcards; labels for icon-only buttons --- */
   document.addEventListener('keydown', e => {
@@ -10837,6 +11366,24 @@ h1{font-size:28px;line-height:1.18}
 }
 @media (max-width:480px){#full[aria-pressed="true"] span{display:none}}
 @media (max-width:389px){.top .seg button{font-size:12px;padding:8px 2px}.top .brand b{font-size:15.5px}}
+/* animation player */
+.wp-lw{font-style:normal}.wp .wp-lw{display:none}
+.sim.wp{grid-template-columns:minmax(0,1fr);gap:12px}.wp-head h3{margin:0 0 4px}.wp-head .simnote{margin:0}.wp-more{border:0;background:none;padding:4px 0;font:inherit;font-weight:700;color:var(--accent);text-decoration:underline;cursor:pointer;white-space:nowrap}
+.wp .stage{overflow:hidden!important}.wp .stage canvas:not(.wadd-fade),.wp .stage svg{margin:0 auto;display:block}
+.wp-side{display:grid;gap:12px;align-content:start;min-width:0}.wp-tools{display:flex;gap:10px}.wp-tools .wadd-pause{flex:1;justify-content:center;height:44px;white-space:nowrap}
+.wp .controls{margin:0}.wp .ctrl input[type=range]{height:34px;margin:0}.wp .ctrl select{min-height:44px;width:100%;max-width:100%}.wp .pillset button{min-height:44px}
+.sim.wp.wp-beside{width:var(--wpw);margin-left:var(--wpm);grid-template-columns:minmax(0,1fr) 330px;column-gap:20px;align-items:start}.wp-beside .wp-head{grid-column:1/-1}.wp-beside .wp-more{display:none}.wp-beside .controls,.wp-beside .readout{grid-template-columns:1fr}.wp-beside .readout div{padding:7px 12px}
+.sim.wp:not(.wp-beside):not(.wp-open) .wp-rest{display:none}
+@media (max-width:999px) and (min-height:560px){.wp:not(.wp-full) .wp-stage{position:sticky;top:var(--wph,0px);z-index:6;background:var(--bg);padding:6px 0;margin:-6px 0}.wp:not(.wp-full) .wp-stage .stage{box-shadow:0 8px 18px -12px rgba(20,50,38,.5)}}
+@media (max-width:599px){.wp .readout{grid-template-columns:1fr 1fr}.wp .readout div{padding:8px 10px;font-size:14px}.wp .readout b{font-size:19px}}
+html.wp-fs,html.wp-fs body{overflow:hidden!important}html.wp-fs .top,html.wp-fs .wtop{visibility:hidden}html.wp-fs #app{animation:none!important;transform:none!important}
+.sim.wp.wp-full{position:fixed;left:0;top:0;width:var(--fw);height:var(--fh);margin:0;z-index:1000;background:var(--bg);gap:0;padding:0;align-items:stretch}.wp-full.wp-turn{transform-origin:0 0;transform:translateX(var(--fh)) rotate(90deg)}
+.wp-full .wp-head{display:none}.wp-full .wp-stage{display:grid;min-width:0;min-height:0}.wp-full .stage{border:0;box-shadow:none;display:grid;place-items:center;animation:none}
+.wp-full.wp-rgt{grid-template-columns:minmax(0,1fr) 262px;grid-template-rows:minmax(0,1fr)}.wp-full.wp-bot{grid-template-rows:minmax(0,1fr) auto}
+.wp-full .wp-side{padding:10px;overflow-y:auto;gap:8px;background:var(--panel);border:0 solid var(--line)}.wp-full.wp-rgt .wp-side{border-left-width:1px}.wp-full.wp-bot .wp-side{border-top-width:1px;grid-template-columns:minmax(0,1fr) auto;padding:6px 12px 8px}
+.wp-rgt .controls,.wp-rgt .readout{grid-template-columns:1fr!important;gap:6px}.wp-bot .controls{grid-column:1;grid-row:1;grid-template-columns:repeat(auto-fit,minmax(150px,auto));gap:4px 18px}.wp-bot .wp-tools{grid-column:2;grid-row:1;align-items:center}.wp-bot .readout{grid-column:1/-1;grid-row:2;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:6px}
+.wp .ctrl label b{white-space:nowrap}.wp-turn input[type=range]{touch-action:none}.wp-full .ctrl label{font-size:14px}.wp-bot .ctrl label{white-space:nowrap;letter-spacing:-.1px}.wp-full .readout div{font-size:13.5px!important;padding:4px 10px!important}.wp-full .readout b{font-size:16px!important}.wp-bot .readout>div>b{display:inline;margin-left:8px}
+@media (min-width:1200px) and (min-height:650px){.wp-full.wp-rgt{grid-template-columns:minmax(0,1fr) 340px}.wp-full .ctrl label{font-size:17px}.wp-full .readout div{font-size:16px!important;padding:8px 14px!important}.wp-full .readout b{font-size:22px!important}}
 /* animation stage and controls */
 .stage{position:relative;overflow:hidden;border:1px solid var(--line);background:linear-gradient(180deg,var(--canvas-bg),color-mix(in srgb,var(--canvas-bg) 90%,var(--accent)));box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 14px 34px -18px rgba(20,50,38,.35);animation:wstage .4s ease-out}
 :root[data-theme="dark"] .stage{box-shadow:0 14px 34px -18px rgba(0,0,0,.7)}
@@ -13256,11 +13803,169 @@ window.addEventListener('DOMContentLoaded', () => {
   }
   function pauseBtn() {
     const box = document.getElementById('simbox'); if (!box || box.querySelector('.wadd-pausebar') || active < 1) return;
+    const wt = box.querySelector('.wp-tools'); if (wt) { if (!wt.querySelector('.wp-pz')) { wt.insertAdjacentHTML('afterbegin', '<button type="button" class="wadd-pause wp-pz"></button>'); lab(wt.firstChild); } return; }
     box.insertAdjacentHTML('afterbegin', `<div class="wadd-pausebar"><button class="wadd-pause" aria-pressed="${paused}"></button></div>`);
     lab(box.querySelector('.wadd-pause'));
   }
-  function lab(b) { b.setAttribute('aria-pressed', paused); b.innerHTML = paused ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Play animation</span>' : '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg><span>Pause animation</span>'; }
-  document.addEventListener('click', e => { const b = e.target.closest('.wadd-pause'); if (!b) return; paused = !paused; document.querySelectorAll('.wadd-pause').forEach(lab); });
+  function lab(b) { b.setAttribute('aria-pressed', paused); b.innerHTML = paused ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Play<i class="wp-lw"> animation</i></span>' : '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg><span>Pause<i class="wp-lw"> animation</i></span>'; }
+  document.addEventListener('click', e => { const b = e.target.closest('.wadd-pause:not(.wp-fsb)'); if (!b) return; paused = !paused; document.querySelectorAll('.wadd-pause:not(.wp-fsb)').forEach(lab); });
+
+/* ---------- animation player: the whole picture on any screen, full screen, controls beside or below ---------- */
+  const WP = ['circuit', 'heart', 'electrolysis'], CROP = { electrolysis: [172, 0, 416, 322] };
+  const MINPX = 11; let wp = null, wpLive = null;
+  const FSI = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+  const XI = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  const shell0 = simShell;
+  simShell = function (el, o) {
+    if (!wp || wp.el !== el) return shell0(el, o);
+    const m = /^(.*?[.!?])\s+(\S.*)$/s.exec(o.note || ''), lead = m ? m[1] : o.note || '', rest = m ? m[2] : '';
+    el.classList.add('wp');
+    el.innerHTML = `<div class="wp-head">${o.title ? `<h3>${o.title}</h3>` : ''}${lead ? `<p class="simnote">${lead}${rest ? `<span class="wp-rest"> ${rest}</span> <button type="button" class="wp-more" aria-expanded="false">Read more</button>` : ''}</p>` : ''}</div>
+      <div class="wp-stage"><div class="stage"></div></div>
+      <div class="wp-side"><div class="wp-tools"><button type="button" class="wadd-pause wp-fsb" aria-label="Full screen animation">${FSI}<span>Full screen</span></button></div>${o.controls ? `<div class="controls">${o.controls}</div>` : ''}${o.readout ? `<div class="readout">${o.readout}</div>` : ''}</div>`;
+    return el.querySelector('.stage');
+  };
+  const mk0 = mkCanvas;
+  mkCanvas = function (stage, w, h) {
+    const p = wp; if (!p || !p.el.contains(stage)) return mk0(stage, w, h);
+    const c = document.createElement('canvas'); stage.appendChild(c); const x = c.getContext('2d'); x.W = w; x.H = h; x.tf = 1;
+    p.x = x; p.geo = CROP[p.k] || [0, 0, w, h]; return x;
+  };
+  const txt0 = txt; txt = function (x, s, X, Y, o = {}) { return txt0(x, s, X, Y, x.tf && x.tf !== 1 ? Object.assign({}, o, { s: (o.s || 15) * x.tf }) : o); };
+  if (typeof tbg === 'function') { const tbg0 = tbg; tbg = function (x, s, X, Y, o = {}) { const k = x.tf || 1; x.tf = 1; tbg0(x, s, X, Y, Object.assign({}, o, { s: (o.s || 15) * k })); x.tf = k; }; }
+
+  function wpSize(p, cw) { /* draw at cw CSS pixels wide, always sharp, with labels never smaller than MINPX */
+    const [ox, oy, w, h] = p.geo, s = cw / w;
+    if (p.x) {
+      const c = p.x.canvas, k = Math.min(4, Math.max(1.5, s * (window.devicePixelRatio || 1))), W = Math.round(w * k), Hh = Math.round(h * k);
+      if (c.width !== W || c.height !== Hh) { c.width = W; c.height = Hh; }
+      p.x.setTransform(k, 0, 0, k, -ox * k, -oy * k); p.x.tf = Math.min(1.35, Math.max(1, MINPX / (12 * .88 * s)));
+    }
+    p.stage.querySelectorAll('canvas:not(.wadd-fade),svg').forEach(c => { c.style.setProperty('width', cw + 'px', 'important'); c.style.setProperty('min-width', '0', 'important'); c.style.setProperty('height', cw * h / w + 'px', 'important'); });
+  }
+  function wpPlace() {
+    const p = wpLive; if (!p || !p.el.isConnected) return;
+    const el = p.el, side = el.querySelector('.wp-side'), sw = el.querySelector('.wp-stage'), hd = document.querySelector('header.top');
+    const iw = document.documentElement.clientWidth || innerWidth, ih = innerHeight, set = (k, v) => el.style.setProperty(k, v);
+    const want = !p.fs && iw < 600; if (p.relayout && want !== p.compact) { p.compact = want; p.relayout(want); }
+    const [, , w, h] = p.geo;
+    if (p.fs) {
+      const turn = ih > iw && iw < 700, W = turn ? ih : iw, H = turn ? iw : ih; el.classList.toggle('wp-turn', turn); set('--fw', W + 'px'); set('--fh', H + 'px');
+      const pad = 8, fit = {};
+      for (const m of ['wp-bot', 'wp-rgt']) { el.classList.remove('wp-bot', 'wp-rgt'); el.classList.add(m); fit[m] = m === 'wp-bot' ? Math.min((W - pad * 2) / w, (H - side.offsetHeight - pad * 2) / h) : Math.min((W - side.offsetWidth - pad * 2) / w, (H - pad * 2) / h); }
+      const best = fit['wp-bot'] > fit['wp-rgt'] ? 'wp-bot' : 'wp-rgt'; el.classList.remove('wp-bot', 'wp-rgt'); el.classList.add(best); wpSize(p, Math.max(120, Math.floor(w * fit[best]))); return;
+    }
+    el.classList.remove('wp-turn', 'wp-bot', 'wp-rgt');
+    const hh = hd && getComputedStyle(hd).display !== 'none' ? Math.round(hd.getBoundingClientRect().height) : 0; set('--wph', hh + 'px');
+    const beside = iw >= 1000; el.classList.toggle('wp-beside', beside);
+    if (beside) { const pw = el.parentNode.clientWidth, tot = Math.min(iw - 60, 1560); set('--wpw', tot + 'px'); set('--wpm', Math.round((pw - tot) / 2) + 'px'); }
+    const room = beside ? ih - hh - 118 : iw < 600 ? Math.max(240, ih - hh - 190) : ih - hh - 220, aw = sw.clientWidth - 2;
+    wpSize(p, Math.floor(Math.min(aw, Math.max(200, room) * w / h)));
+  }
+  function wpFull(on, quietly) {
+    const p = wpLive; if (!p || !!p.fs === on) return; p.fs = on; p.real = false;
+    document.documentElement.classList.toggle('wp-fs', on); p.el.classList.toggle('wp-full', on);
+    const b = p.el.querySelector('.wp-fsb'); b.innerHTML = on ? XI + '<span>Exit</span>' : FSI + '<span>Full screen</span>'; b.setAttribute('aria-label', on ? 'Exit full screen animation' : 'Full screen animation');
+    if (on) { p.y = window.scrollY; p.inert = []; for (let n = p.el; n && n !== document.body; n = n.parentNode) for (const s of n.parentNode.children) if (s !== n && !s.inert && !/^(SCRIPT|STYLE)$/.test(s.tagName)) { s.inert = true; p.inert.push(s); } }
+    else (p.inert || []).forEach(s => { s.inert = false; });
+    if (!quietly) post({ t: 'simfs', on });
+    wpPlace(); if (!on) { document.documentElement.style.scrollBehavior = 'auto'; window.scrollTo(0, p.y || 0); document.documentElement.style.scrollBehavior = ''; }
+    if (p.el.isConnected) b.focus({ preventScroll: true });
+  }
+  /* sideways on an upright phone: phones read a slider drag as a scroll, so follow the finger ourselves */
+  let drag = null;
+  const slideTo = e => { const r = drag.getBoundingClientRect(), pad = 12, q = Math.min(1, Math.max(0, (e.clientY - r.top - pad) / (r.height - pad * 2))), mn = +drag.min, mx = +drag.max, st = +drag.step || 1, v = Math.min(mx, mn + Math.round(q * (mx - mn) / st) * st); if (Math.abs(v - drag.value) > st / 2) { drag.value = v; drag.dispatchEvent(new Event('input', { bubbles: true })); } };
+  document.addEventListener('pointerdown', e => { if (e.target.matches && e.target.matches('.wp-turn input[type=range]')) { drag = e.target; e.preventDefault(); try { drag.setPointerCapture(e.pointerId); } catch (x) { } slideTo(e); } }, { passive: false });
+  document.addEventListener('pointermove', e => { if (drag) slideTo(e); });
+  ['pointerup', 'pointercancel'].forEach(n => document.addEventListener(n, () => { drag = null; }));
+  document.addEventListener('touchstart', e => { if (e.target.matches && e.target.matches('.wp-turn input[type=range]')) e.preventDefault(); }, { passive: false });
+  window.addEventListener('resize', wpPlace);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && wpLive && wpLive.fs) { e.preventDefault(); wpFull(false); } });
+  document.addEventListener('click', e => {
+    if (!e.target.closest) return;
+    if (e.target.closest('.wp-fsb')) { wpFull(!(wpLive && wpLive.fs)); return; }
+    const m = e.target.closest('.wp-more'); if (m) { const on = m.getAttribute('aria-expanded') !== 'true'; m.setAttribute('aria-expanded', on); m.textContent = on ? 'Read less' : 'Read more'; m.closest('.wp').classList.toggle('wp-open', on); wpPlace(); }
+  });
+  window.addEventListener('message', e => { const m = e.data, p = wpLive; if (!m || !p || !p.fs) return; if (m.t === 'fsstate') { if (m.on) p.real = true; else if (p.real) wpFull(false, true); } });
+
+  /* circuit: a wide drawing, and an upright one for phones */
+  if (SIMS.circuit) SIMS.circuit = (el) => {
+    const p = wp, st = simShell(el, {
+      title: 'Charge, current and resistance',
+      note: 'The blue dots show charge flowing. Increase the potential difference, or decrease the resistance, and the current increases. Both ammeters read the same: in a single loop the current is the same at every point.',
+      controls: slider('pd', 'Potential difference of supply', 1, 12, 0.5, 6, ' V') + slider('r', 'Resistance', 2, 48, 1, 12, ' Ω') + slider('tt', 'Time switched on', 10, 120, 10, 60, ' s'),
+      readout: `<div>Current, I = V ÷ R<b id="ri">–</b></div><div>Charge flow, Q = I t<b id="rq">–</b></div><div>Energy transferred, E = Q V<b id="re">–</b></div>`
+    });
+    let V = 6, R = 12, T = 60, svg, G, stopDots;
+    const WIDE = { b: [30, 14, 680, 266], l: 120, t: 80, r: 640, d: 260, cy: 180, a1: 250, rs: 390, br: 60, vy: 170, a2: 170, sup: [70, 186, 'middle'], res: [390, 55], n: 22 };
+    const TALL = { b: [0, 0, 400, 372], l: 46, t: 88, r: 352, d: 346, cy: 214, a1: 116, rs: 252, br: 54, vy: 176, a2: 288, sup: [78, 220, 'start'], res: [252, 62], n: 18 };
+    function build(c) {
+      G = c ? TALL : WIDE; p.geo = G.b; if (stopDots) stopDots();
+      st.innerHTML = `<svg viewBox="${G.b.join(' ')}" role="img" aria-label="Series circuit with a supply, a resistor, two ammeters in series and a voltmeter across the resistor">
+      <mask id="gpC" maskUnits="userSpaceOnUse" x="0" y="0" width="760" height="380"><rect width="760" height="380" fill="#fff"/><rect x="${G.l - 24}" y="${G.cy - 5}" width="48" height="11" fill="#000"/></mask>
+      <path mask="url(#gpC)" id="loop1" d="M${G.l} ${G.d} L${G.l} ${G.t} L${G.r} ${G.t} L${G.r} ${G.d} Z" fill="none" stroke="var(--ink)" stroke-width="3"/><g mask="url(#gpC)"><g id="dots_loop1"></g></g>
+      <path d="M${G.rs - G.br} ${G.t} L${G.rs - G.br} ${G.vy} L${G.rs + G.br} ${G.vy} L${G.rs + G.br} ${G.t}" fill="none" stroke="var(--ink)" stroke-width="2.5"/><g id="m"></g>
+      <text x="${G.sup[0]}" y="${G.sup[1]}" font-size="16" fill="var(--ink2)" text-anchor="${G.sup[2]}">supply</text><text x="${G.res[0]}" y="${G.res[1]}" font-size="16" fill="var(--ink2)" text-anchor="middle">resistor</text></svg>`;
+      svg = st.querySelector('svg'); draw(); stopDots = chargeDots(svg, 'loop1', G.n, () => 25 + 120 * (V / R));
+    }
+    function draw() {
+      if (!svg) return; const I = V / R, l = G.l, y = G.cy, L = (a, b, c, d, w) => `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke-width="${w}"/>`;
+      svg.querySelector('#m').innerHTML = `<g stroke="var(--ink)">${L(l - 24, y - 6, l + 24, y - 6, 3)}${L(l - 14, y + 6, l + 14, y + 6, 6)}${L(l, y - 30, l, y - 6, 3)}${L(l, y + 6, l, y + 30, 3)}</g>${SYM.res(G.rs, G.t)}${SYM.meter(G.a1, G.t, 'A', I.toFixed(2) + ' A')}${SYM.meter(G.r, G.a2, 'A', I.toFixed(2) + ' A', 'left')}${SYM.meter(G.rs, G.vy, 'V', V.toFixed(1) + ' V', 'below')}`;
+      $('#ri', el).textContent = (Math.round(I * 100) / 100) + ' A'; $('#rq', el).textContent = fmtPlain(I * T) + ' C'; $('#re', el).textContent = fmtPlain(I * T * V) + ' J';
+    }
+    p.relayout = build; p.compact = false; build(false);
+    bindSlider(el, 'pd', ' V', v => { V = v; draw(); }); bindSlider(el, 'r', ' Ω', v => { R = v; draw(); }); bindSlider(el, 'tt', ' s', v => { T = v; draw(); });
+    return () => { if (stopDots) stopDots(); };
+  };
+
+  /* heart: same loop, two shapes. Steps 0-8 carry deoxygenated blood, the rest oxygenated; it changes halfway through the lungs and the body */
+  if (SIMS.heart) SIMS.heart = (el) => {
+    const p = wp, st = simShell(el, { title: 'The double circulatory system', note: 'Blood passes through the heart twice on each full circuit. The right side of the heart is on the left of the diagram (as if you are facing the person).',
+      controls: slider('hr', 'Heart rate', 50, 180, 5, 70, ' beats/min') + pills('hl', [['on', 'Show labels'], ['off', 'Test yourself (hide labels)']], 'on'),
+      readout: `<div>Heart rate<b id="hrbpm"></b></div><div style="flex:2">Remember<b style="font-weight:400;font-size:16px">Arteries carry blood <u>away</u> from the heart, veins carry blood <u>into</u> it.</b></div>` });
+    const x = mkCanvas(st, 760, 400); let bpm = 70, lab_ = true, ph = 0, G, P, seg, tot, sLung, sBody, D = [];
+    const WIDE = { b: [62, 0, 616, 400], P: [[380, 362], [150, 362], [150, 175], [315, 175], [315, 250], [380, 250], [380, 110], [260, 110], [260, 70], [500, 70], [500, 110], [445, 110], [445, 175], [445, 250], [610, 250], [610, 362], [380, 362]],
+      lung: [320, 440, 66, 85, 30], lt: [380, 28], body: [260, 340, 240, 46], bt: [380, 394], c: [380, 225], ch: [[280, 150, 70, 50], [280, 205, 70, 85], [410, 150, 70, 50], [410, 205, 70, 95]], v: [[315, 203], [445, 203]],
+      t: [['right atrium', 272, 160, 'right', 0], ['right ventricle', 272, 270, 'right', 0], ['left atrium', 490, 165, 'left', 0], ['left ventricle', 490, 277, 'left', 0], ['(thick', 490, 296, 'left', 0], ['muscular wall)', 490, 315, 'left', 0], ['vena cava', 138, 270, 'right', 'b'], ['pulmonary artery', 252, 128, 'right', 'b'], ['pulmonary vein', 510, 98, 'left', 'r'], ['aorta', 622, 312, 'left', 'r'], ['valves stop blood flowing backwards', 346, 330, 'center', 0]],
+      k: [[74, 26, 'left'], [74, 48, 'left']] };
+    const TALL = { b: [0, 0, 400, 456], P: [[200, 410], [38, 410], [38, 208], [145, 208], [145, 300], [200, 300], [200, 130], [106, 130], [106, 78], [294, 78], [294, 130], [255, 130], [255, 208], [255, 300], [362, 300], [362, 410], [200, 410]],
+      lung: [150, 250, 78, 66, 27], lt: [200, 50], body: [96, 388, 208, 44], bt: [200, 450], c: [200, 258], ch: [[115, 178, 60, 54], [115, 238, 60, 92], [225, 178, 60, 54], [225, 238, 60, 102]], v: [[145, 235], [255, 235]],
+      t: [['right', 106, 178, 'right', 0], ['atrium', 106, 194, 'right', 0], ['right', 106, 268, 'right', 0], ['ventricle', 106, 284, 'right', 0], ['left', 294, 200, 'left', 0], ['atrium', 294, 216, 'left', 0], ['left', 294, 268, 'left', 0], ['ventricle', 294, 284, 'left', 0], ['(thick', 294, 322, 'left', 0], ['muscular', 294, 338, 'left', 0], ['wall)', 294, 354, 'left', 0], ['vena cava', 50, 340, 'left', 'b'], ['pulmonary', 96, 122, 'right', 'b'], ['artery', 96, 138, 'right', 'b'], ['pulmonary', 304, 122, 'left', 'r'], ['vein', 304, 138, 'left', 'r'], ['aorta', 350, 382, 'right', 'r'], ['valves stop blood flowing backwards', 196, 380, 'center', 0]],
+      k: [[10, 20, 'left'], [390, 20, 'right']] };
+    const at = s => { s = ((s % tot) + tot) % tot; for (let i = 0; i < seg.length; i++) if (s <= seg[i][0] + seg[i][1]) { const f = (s - seg[i][0]) / seg[i][1]; return [P[i][0] + f * (P[i + 1][0] - P[i][0]), P[i][1] + f * (P[i + 1][1] - P[i][1])]; } return P[0]; };
+    function build(c) {
+      const o = tot; G = c ? TALL : WIDE; P = G.P; p.geo = G.b; x.W = G.b[0] + G.b[2]; x.H = G.b[3]; seg = []; tot = 0;
+      for (let i = 0; i < P.length - 1; i++) { const d = Math.hypot(P[i + 1][0] - P[i][0], P[i + 1][1] - P[i][1]); seg.push([tot, d]); tot += d; }
+      sLung = seg[8][0] + seg[8][1] / 2; sBody = tot; D = Array.from({ length: 50 }, (_, i) => o ? D[i] / o * tot : i / 50 * tot);
+    }
+    p.relayout = build; p.compact = false; build(false);
+    bindSlider(el, 'hr', ' beats/min', v => { bpm = v; $('#hrbpm', el).textContent = v + ' bpm'; }); bindPills(el, 'hl', v => lab_ = v === 'on');
+    const red = '#d6453d', blue = '#3d6bd6';
+    return loop(dt => {
+      x.clearRect(0, 0, x.W, x.H); const ink = cssv('--ink2'); ph += dt * bpm / 60; const beat = Math.max(0, Math.sin(ph * Math.PI * 2)) * .05, L = G.lung;
+      x.save(); x.fillStyle = 'rgba(240,150,170,.35)'; [L[0], L[1]].forEach(X => { x.beginPath(); x.ellipse(X, L[2], L[3], L[4], 0, 0, 7); x.fill(); }); x.restore(); txt(x, 'LUNGS', G.lt[0], G.lt[1] - (p.compact ? 6 : 0), { a: 'center', b: 1, c: ink, s: 14 });
+      x.save(); x.fillStyle = 'rgba(200,170,120,.25)'; rrect(x, ...G.body, 12); x.fill(); x.restore(); txt(x, 'BODY CELLS', G.bt[0], G.bt[1], { a: 'center', b: 1, c: ink, s: 14 });
+      x.save(); x.lineWidth = 12; x.lineJoin = 'round'; x.globalAlpha = .25;
+      const half = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], ml = half(P[8], P[9]);
+      [[blue, P.slice(0, 9).concat([ml])], [red, [ml].concat(P.slice(9))]].forEach(([c, q]) => { x.strokeStyle = c; x.beginPath(); q.forEach((v, i) => i ? x.lineTo(...v) : x.moveTo(...v)); x.stroke(); }); x.restore();
+      x.save(); x.translate(...G.c); x.scale(1 + beat, 1 + beat); x.translate(-G.c[0], -G.c[1]);
+      G.ch.forEach(([X, Y, w, h], i) => { const c = i < 2 ? blue : red; x.fillStyle = c + '44'; x.strokeStyle = c; x.lineWidth = i === 3 ? 6 : 2.5; rrect(x, X, Y, w, h, 14); x.fill(); x.stroke(); });
+      G.v.forEach(([X, Y]) => { line(x, X - 14, Y - 4, X, Y + 6, ink, 2); line(x, X + 14, Y - 4, X, Y + 6, ink, 2); }); x.restore();
+      const sp = 0.6 * bpm; D.forEach((s, i) => { D[i] = (s + sp * dt) % tot; const [X, Y] = at(D[i]); circ(x, X, Y, 5, D[i] > sLung && D[i] < sBody ? red : blue); });
+      const dk = document.documentElement.dataset.theme === 'dark', bT = dk ? '#9db9ff' : '#2f5cc8', rT = dk ? '#ff9a92' : '#c2352d';
+      if (lab_) G.t.forEach(([s, X, Y, a, c]) => txt(x, s, X, Y, { a, s: 13.5, c: c === 'b' ? bT : c === 'r' ? rT : ink }));
+      txt(x, '● oxygenated', ...G.k[0].slice(0, 2), { a: G.k[0][2], c: rT, s: 13.5 }); txt(x, '● deoxygenated', ...G.k[1].slice(0, 2), { a: G.k[1][2], c: bT, s: 13.5 });
+    });
+  };
+  WP.forEach(k => {
+    const f = SIMS[k]; if (!f) return;
+    SIMS[k] = (el, o) => {
+      const p = wp = { k, el }; let c; try { c = f(el, o); } finally { wp = null; }
+      p.stage = el.querySelector('.stage'); wpLive = p; wpPlace(); requestAnimationFrame(wpPlace);
+      const ro = window.ResizeObserver ? new ResizeObserver(() => { const w = el.parentNode ? el.parentNode.clientWidth : 0; if (w !== p.pw) { p.pw = w; wpPlace(); } }) : null; if (ro) ro.observe(el.parentNode);
+      return () => { if (p.fs) wpFull(false); if (ro) ro.disconnect(); if (wpLive === p) wpLive = null; if (c) c(); };
+    };
+  });
 
   /* --- keyboard support for div "buttons" and flashcards; labels for icon-only buttons --- */
   document.addEventListener('keydown', e => {
@@ -13898,6 +14603,24 @@ h1{font-size:28px;line-height:1.18}
 }
 @media (max-width:480px){#full[aria-pressed="true"] span{display:none}}
 @media (max-width:389px){.top .seg button{font-size:12px;padding:8px 2px}.top .brand b{font-size:15.5px}}
+/* animation player */
+.wp-lw{font-style:normal}.wp .wp-lw{display:none}
+.sim.wp{grid-template-columns:minmax(0,1fr);gap:12px}.wp-head h3{margin:0 0 4px}.wp-head .simnote{margin:0}.wp-more{border:0;background:none;padding:4px 0;font:inherit;font-weight:700;color:var(--accent);text-decoration:underline;cursor:pointer;white-space:nowrap}
+.wp .stage{overflow:hidden!important}.wp .stage canvas:not(.wadd-fade),.wp .stage svg{margin:0 auto;display:block}
+.wp-side{display:grid;gap:12px;align-content:start;min-width:0}.wp-tools{display:flex;gap:10px}.wp-tools .wadd-pause{flex:1;justify-content:center;height:44px;white-space:nowrap}
+.wp .controls{margin:0}.wp .ctrl input[type=range]{height:34px;margin:0}.wp .ctrl select{min-height:44px;width:100%;max-width:100%}.wp .pillset button{min-height:44px}
+.sim.wp.wp-beside{width:var(--wpw);margin-left:var(--wpm);grid-template-columns:minmax(0,1fr) 330px;column-gap:20px;align-items:start}.wp-beside .wp-head{grid-column:1/-1}.wp-beside .wp-more{display:none}.wp-beside .controls,.wp-beside .readout{grid-template-columns:1fr}.wp-beside .readout div{padding:7px 12px}
+.sim.wp:not(.wp-beside):not(.wp-open) .wp-rest{display:none}
+@media (max-width:999px) and (min-height:560px){.wp:not(.wp-full) .wp-stage{position:sticky;top:var(--wph,0px);z-index:6;background:var(--bg);padding:6px 0;margin:-6px 0}.wp:not(.wp-full) .wp-stage .stage{box-shadow:0 8px 18px -12px rgba(20,50,38,.5)}}
+@media (max-width:599px){.wp .readout{grid-template-columns:1fr 1fr}.wp .readout div{padding:8px 10px;font-size:14px}.wp .readout b{font-size:19px}}
+html.wp-fs,html.wp-fs body{overflow:hidden!important}html.wp-fs .top,html.wp-fs .wtop{visibility:hidden}html.wp-fs #app{animation:none!important;transform:none!important}
+.sim.wp.wp-full{position:fixed;left:0;top:0;width:var(--fw);height:var(--fh);margin:0;z-index:1000;background:var(--bg);gap:0;padding:0;align-items:stretch}.wp-full.wp-turn{transform-origin:0 0;transform:translateX(var(--fh)) rotate(90deg)}
+.wp-full .wp-head{display:none}.wp-full .wp-stage{display:grid;min-width:0;min-height:0}.wp-full .stage{border:0;box-shadow:none;display:grid;place-items:center;animation:none}
+.wp-full.wp-rgt{grid-template-columns:minmax(0,1fr) 262px;grid-template-rows:minmax(0,1fr)}.wp-full.wp-bot{grid-template-rows:minmax(0,1fr) auto}
+.wp-full .wp-side{padding:10px;overflow-y:auto;gap:8px;background:var(--panel);border:0 solid var(--line)}.wp-full.wp-rgt .wp-side{border-left-width:1px}.wp-full.wp-bot .wp-side{border-top-width:1px;grid-template-columns:minmax(0,1fr) auto;padding:6px 12px 8px}
+.wp-rgt .controls,.wp-rgt .readout{grid-template-columns:1fr!important;gap:6px}.wp-bot .controls{grid-column:1;grid-row:1;grid-template-columns:repeat(auto-fit,minmax(150px,auto));gap:4px 18px}.wp-bot .wp-tools{grid-column:2;grid-row:1;align-items:center}.wp-bot .readout{grid-column:1/-1;grid-row:2;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:6px}
+.wp .ctrl label b{white-space:nowrap}.wp-turn input[type=range]{touch-action:none}.wp-full .ctrl label{font-size:14px}.wp-bot .ctrl label{white-space:nowrap;letter-spacing:-.1px}.wp-full .readout div{font-size:13.5px!important;padding:4px 10px!important}.wp-full .readout b{font-size:16px!important}.wp-bot .readout>div>b{display:inline;margin-left:8px}
+@media (min-width:1200px) and (min-height:650px){.wp-full.wp-rgt{grid-template-columns:minmax(0,1fr) 340px}.wp-full .ctrl label{font-size:17px}.wp-full .readout div{font-size:16px!important;padding:8px 14px!important}.wp-full .readout b{font-size:22px!important}}
 /* animation stage and controls */
 .stage{position:relative;overflow:hidden;border:1px solid var(--line);background:linear-gradient(180deg,var(--canvas-bg),color-mix(in srgb,var(--canvas-bg) 90%,var(--accent)));box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 14px 34px -18px rgba(20,50,38,.35);animation:wstage .4s ease-out}
 :root[data-theme="dark"] .stage{box-shadow:0 14px 34px -18px rgba(0,0,0,.7)}
@@ -16583,11 +17306,169 @@ window.addEventListener('DOMContentLoaded', () => {
   }
   function pauseBtn() {
     const box = document.getElementById('simbox'); if (!box || box.querySelector('.wadd-pausebar') || active < 1) return;
+    const wt = box.querySelector('.wp-tools'); if (wt) { if (!wt.querySelector('.wp-pz')) { wt.insertAdjacentHTML('afterbegin', '<button type="button" class="wadd-pause wp-pz"></button>'); lab(wt.firstChild); } return; }
     box.insertAdjacentHTML('afterbegin', `<div class="wadd-pausebar"><button class="wadd-pause" aria-pressed="${paused}"></button></div>`);
     lab(box.querySelector('.wadd-pause'));
   }
-  function lab(b) { b.setAttribute('aria-pressed', paused); b.innerHTML = paused ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Play animation</span>' : '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg><span>Pause animation</span>'; }
-  document.addEventListener('click', e => { const b = e.target.closest('.wadd-pause'); if (!b) return; paused = !paused; document.querySelectorAll('.wadd-pause').forEach(lab); });
+  function lab(b) { b.setAttribute('aria-pressed', paused); b.innerHTML = paused ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Play<i class="wp-lw"> animation</i></span>' : '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg><span>Pause<i class="wp-lw"> animation</i></span>'; }
+  document.addEventListener('click', e => { const b = e.target.closest('.wadd-pause:not(.wp-fsb)'); if (!b) return; paused = !paused; document.querySelectorAll('.wadd-pause:not(.wp-fsb)').forEach(lab); });
+
+/* ---------- animation player: the whole picture on any screen, full screen, controls beside or below ---------- */
+  const WP = ['circuit', 'heart', 'electrolysis'], CROP = { electrolysis: [172, 0, 416, 322] };
+  const MINPX = 11; let wp = null, wpLive = null;
+  const FSI = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+  const XI = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  const shell0 = simShell;
+  simShell = function (el, o) {
+    if (!wp || wp.el !== el) return shell0(el, o);
+    const m = /^(.*?[.!?])\s+(\S.*)$/s.exec(o.note || ''), lead = m ? m[1] : o.note || '', rest = m ? m[2] : '';
+    el.classList.add('wp');
+    el.innerHTML = `<div class="wp-head">${o.title ? `<h3>${o.title}</h3>` : ''}${lead ? `<p class="simnote">${lead}${rest ? `<span class="wp-rest"> ${rest}</span> <button type="button" class="wp-more" aria-expanded="false">Read more</button>` : ''}</p>` : ''}</div>
+      <div class="wp-stage"><div class="stage"></div></div>
+      <div class="wp-side"><div class="wp-tools"><button type="button" class="wadd-pause wp-fsb" aria-label="Full screen animation">${FSI}<span>Full screen</span></button></div>${o.controls ? `<div class="controls">${o.controls}</div>` : ''}${o.readout ? `<div class="readout">${o.readout}</div>` : ''}</div>`;
+    return el.querySelector('.stage');
+  };
+  const mk0 = mkCanvas;
+  mkCanvas = function (stage, w, h) {
+    const p = wp; if (!p || !p.el.contains(stage)) return mk0(stage, w, h);
+    const c = document.createElement('canvas'); stage.appendChild(c); const x = c.getContext('2d'); x.W = w; x.H = h; x.tf = 1;
+    p.x = x; p.geo = CROP[p.k] || [0, 0, w, h]; return x;
+  };
+  const txt0 = txt; txt = function (x, s, X, Y, o = {}) { return txt0(x, s, X, Y, x.tf && x.tf !== 1 ? Object.assign({}, o, { s: (o.s || 15) * x.tf }) : o); };
+  if (typeof tbg === 'function') { const tbg0 = tbg; tbg = function (x, s, X, Y, o = {}) { const k = x.tf || 1; x.tf = 1; tbg0(x, s, X, Y, Object.assign({}, o, { s: (o.s || 15) * k })); x.tf = k; }; }
+
+  function wpSize(p, cw) { /* draw at cw CSS pixels wide, always sharp, with labels never smaller than MINPX */
+    const [ox, oy, w, h] = p.geo, s = cw / w;
+    if (p.x) {
+      const c = p.x.canvas, k = Math.min(4, Math.max(1.5, s * (window.devicePixelRatio || 1))), W = Math.round(w * k), Hh = Math.round(h * k);
+      if (c.width !== W || c.height !== Hh) { c.width = W; c.height = Hh; }
+      p.x.setTransform(k, 0, 0, k, -ox * k, -oy * k); p.x.tf = Math.min(1.35, Math.max(1, MINPX / (12 * .88 * s)));
+    }
+    p.stage.querySelectorAll('canvas:not(.wadd-fade),svg').forEach(c => { c.style.setProperty('width', cw + 'px', 'important'); c.style.setProperty('min-width', '0', 'important'); c.style.setProperty('height', cw * h / w + 'px', 'important'); });
+  }
+  function wpPlace() {
+    const p = wpLive; if (!p || !p.el.isConnected) return;
+    const el = p.el, side = el.querySelector('.wp-side'), sw = el.querySelector('.wp-stage'), hd = document.querySelector('header.top');
+    const iw = document.documentElement.clientWidth || innerWidth, ih = innerHeight, set = (k, v) => el.style.setProperty(k, v);
+    const want = !p.fs && iw < 600; if (p.relayout && want !== p.compact) { p.compact = want; p.relayout(want); }
+    const [, , w, h] = p.geo;
+    if (p.fs) {
+      const turn = ih > iw && iw < 700, W = turn ? ih : iw, H = turn ? iw : ih; el.classList.toggle('wp-turn', turn); set('--fw', W + 'px'); set('--fh', H + 'px');
+      const pad = 8, fit = {};
+      for (const m of ['wp-bot', 'wp-rgt']) { el.classList.remove('wp-bot', 'wp-rgt'); el.classList.add(m); fit[m] = m === 'wp-bot' ? Math.min((W - pad * 2) / w, (H - side.offsetHeight - pad * 2) / h) : Math.min((W - side.offsetWidth - pad * 2) / w, (H - pad * 2) / h); }
+      const best = fit['wp-bot'] > fit['wp-rgt'] ? 'wp-bot' : 'wp-rgt'; el.classList.remove('wp-bot', 'wp-rgt'); el.classList.add(best); wpSize(p, Math.max(120, Math.floor(w * fit[best]))); return;
+    }
+    el.classList.remove('wp-turn', 'wp-bot', 'wp-rgt');
+    const hh = hd && getComputedStyle(hd).display !== 'none' ? Math.round(hd.getBoundingClientRect().height) : 0; set('--wph', hh + 'px');
+    const beside = iw >= 1000; el.classList.toggle('wp-beside', beside);
+    if (beside) { const pw = el.parentNode.clientWidth, tot = Math.min(iw - 60, 1560); set('--wpw', tot + 'px'); set('--wpm', Math.round((pw - tot) / 2) + 'px'); }
+    const room = beside ? ih - hh - 118 : iw < 600 ? Math.max(240, ih - hh - 190) : ih - hh - 220, aw = sw.clientWidth - 2;
+    wpSize(p, Math.floor(Math.min(aw, Math.max(200, room) * w / h)));
+  }
+  function wpFull(on, quietly) {
+    const p = wpLive; if (!p || !!p.fs === on) return; p.fs = on; p.real = false;
+    document.documentElement.classList.toggle('wp-fs', on); p.el.classList.toggle('wp-full', on);
+    const b = p.el.querySelector('.wp-fsb'); b.innerHTML = on ? XI + '<span>Exit</span>' : FSI + '<span>Full screen</span>'; b.setAttribute('aria-label', on ? 'Exit full screen animation' : 'Full screen animation');
+    if (on) { p.y = window.scrollY; p.inert = []; for (let n = p.el; n && n !== document.body; n = n.parentNode) for (const s of n.parentNode.children) if (s !== n && !s.inert && !/^(SCRIPT|STYLE)$/.test(s.tagName)) { s.inert = true; p.inert.push(s); } }
+    else (p.inert || []).forEach(s => { s.inert = false; });
+    if (!quietly) post({ t: 'simfs', on });
+    wpPlace(); if (!on) { document.documentElement.style.scrollBehavior = 'auto'; window.scrollTo(0, p.y || 0); document.documentElement.style.scrollBehavior = ''; }
+    if (p.el.isConnected) b.focus({ preventScroll: true });
+  }
+  /* sideways on an upright phone: phones read a slider drag as a scroll, so follow the finger ourselves */
+  let drag = null;
+  const slideTo = e => { const r = drag.getBoundingClientRect(), pad = 12, q = Math.min(1, Math.max(0, (e.clientY - r.top - pad) / (r.height - pad * 2))), mn = +drag.min, mx = +drag.max, st = +drag.step || 1, v = Math.min(mx, mn + Math.round(q * (mx - mn) / st) * st); if (Math.abs(v - drag.value) > st / 2) { drag.value = v; drag.dispatchEvent(new Event('input', { bubbles: true })); } };
+  document.addEventListener('pointerdown', e => { if (e.target.matches && e.target.matches('.wp-turn input[type=range]')) { drag = e.target; e.preventDefault(); try { drag.setPointerCapture(e.pointerId); } catch (x) { } slideTo(e); } }, { passive: false });
+  document.addEventListener('pointermove', e => { if (drag) slideTo(e); });
+  ['pointerup', 'pointercancel'].forEach(n => document.addEventListener(n, () => { drag = null; }));
+  document.addEventListener('touchstart', e => { if (e.target.matches && e.target.matches('.wp-turn input[type=range]')) e.preventDefault(); }, { passive: false });
+  window.addEventListener('resize', wpPlace);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && wpLive && wpLive.fs) { e.preventDefault(); wpFull(false); } });
+  document.addEventListener('click', e => {
+    if (!e.target.closest) return;
+    if (e.target.closest('.wp-fsb')) { wpFull(!(wpLive && wpLive.fs)); return; }
+    const m = e.target.closest('.wp-more'); if (m) { const on = m.getAttribute('aria-expanded') !== 'true'; m.setAttribute('aria-expanded', on); m.textContent = on ? 'Read less' : 'Read more'; m.closest('.wp').classList.toggle('wp-open', on); wpPlace(); }
+  });
+  window.addEventListener('message', e => { const m = e.data, p = wpLive; if (!m || !p || !p.fs) return; if (m.t === 'fsstate') { if (m.on) p.real = true; else if (p.real) wpFull(false, true); } });
+
+  /* circuit: a wide drawing, and an upright one for phones */
+  if (SIMS.circuit) SIMS.circuit = (el) => {
+    const p = wp, st = simShell(el, {
+      title: 'Charge, current and resistance',
+      note: 'The blue dots show charge flowing. Increase the potential difference, or decrease the resistance, and the current increases. Both ammeters read the same: in a single loop the current is the same at every point.',
+      controls: slider('pd', 'Potential difference of supply', 1, 12, 0.5, 6, ' V') + slider('r', 'Resistance', 2, 48, 1, 12, ' Ω') + slider('tt', 'Time switched on', 10, 120, 10, 60, ' s'),
+      readout: `<div>Current, I = V ÷ R<b id="ri">–</b></div><div>Charge flow, Q = I t<b id="rq">–</b></div><div>Energy transferred, E = Q V<b id="re">–</b></div>`
+    });
+    let V = 6, R = 12, T = 60, svg, G, stopDots;
+    const WIDE = { b: [30, 14, 680, 266], l: 120, t: 80, r: 640, d: 260, cy: 180, a1: 250, rs: 390, br: 60, vy: 170, a2: 170, sup: [70, 186, 'middle'], res: [390, 55], n: 22 };
+    const TALL = { b: [0, 0, 400, 372], l: 46, t: 88, r: 352, d: 346, cy: 214, a1: 116, rs: 252, br: 54, vy: 176, a2: 288, sup: [78, 220, 'start'], res: [252, 62], n: 18 };
+    function build(c) {
+      G = c ? TALL : WIDE; p.geo = G.b; if (stopDots) stopDots();
+      st.innerHTML = `<svg viewBox="${G.b.join(' ')}" role="img" aria-label="Series circuit with a supply, a resistor, two ammeters in series and a voltmeter across the resistor">
+      <mask id="gpC" maskUnits="userSpaceOnUse" x="0" y="0" width="760" height="380"><rect width="760" height="380" fill="#fff"/><rect x="${G.l - 24}" y="${G.cy - 5}" width="48" height="11" fill="#000"/></mask>
+      <path mask="url(#gpC)" id="loop1" d="M${G.l} ${G.d} L${G.l} ${G.t} L${G.r} ${G.t} L${G.r} ${G.d} Z" fill="none" stroke="var(--ink)" stroke-width="3"/><g mask="url(#gpC)"><g id="dots_loop1"></g></g>
+      <path d="M${G.rs - G.br} ${G.t} L${G.rs - G.br} ${G.vy} L${G.rs + G.br} ${G.vy} L${G.rs + G.br} ${G.t}" fill="none" stroke="var(--ink)" stroke-width="2.5"/><g id="m"></g>
+      <text x="${G.sup[0]}" y="${G.sup[1]}" font-size="16" fill="var(--ink2)" text-anchor="${G.sup[2]}">supply</text><text x="${G.res[0]}" y="${G.res[1]}" font-size="16" fill="var(--ink2)" text-anchor="middle">resistor</text></svg>`;
+      svg = st.querySelector('svg'); draw(); stopDots = chargeDots(svg, 'loop1', G.n, () => 25 + 120 * (V / R));
+    }
+    function draw() {
+      if (!svg) return; const I = V / R, l = G.l, y = G.cy, L = (a, b, c, d, w) => `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke-width="${w}"/>`;
+      svg.querySelector('#m').innerHTML = `<g stroke="var(--ink)">${L(l - 24, y - 6, l + 24, y - 6, 3)}${L(l - 14, y + 6, l + 14, y + 6, 6)}${L(l, y - 30, l, y - 6, 3)}${L(l, y + 6, l, y + 30, 3)}</g>${SYM.res(G.rs, G.t)}${SYM.meter(G.a1, G.t, 'A', I.toFixed(2) + ' A')}${SYM.meter(G.r, G.a2, 'A', I.toFixed(2) + ' A', 'left')}${SYM.meter(G.rs, G.vy, 'V', V.toFixed(1) + ' V', 'below')}`;
+      $('#ri', el).textContent = (Math.round(I * 100) / 100) + ' A'; $('#rq', el).textContent = fmtPlain(I * T) + ' C'; $('#re', el).textContent = fmtPlain(I * T * V) + ' J';
+    }
+    p.relayout = build; p.compact = false; build(false);
+    bindSlider(el, 'pd', ' V', v => { V = v; draw(); }); bindSlider(el, 'r', ' Ω', v => { R = v; draw(); }); bindSlider(el, 'tt', ' s', v => { T = v; draw(); });
+    return () => { if (stopDots) stopDots(); };
+  };
+
+  /* heart: same loop, two shapes. Steps 0-8 carry deoxygenated blood, the rest oxygenated; it changes halfway through the lungs and the body */
+  if (SIMS.heart) SIMS.heart = (el) => {
+    const p = wp, st = simShell(el, { title: 'The double circulatory system', note: 'Blood passes through the heart twice on each full circuit. The right side of the heart is on the left of the diagram (as if you are facing the person).',
+      controls: slider('hr', 'Heart rate', 50, 180, 5, 70, ' beats/min') + pills('hl', [['on', 'Show labels'], ['off', 'Test yourself (hide labels)']], 'on'),
+      readout: `<div>Heart rate<b id="hrbpm"></b></div><div style="flex:2">Remember<b style="font-weight:400;font-size:16px">Arteries carry blood <u>away</u> from the heart, veins carry blood <u>into</u> it.</b></div>` });
+    const x = mkCanvas(st, 760, 400); let bpm = 70, lab_ = true, ph = 0, G, P, seg, tot, sLung, sBody, D = [];
+    const WIDE = { b: [62, 0, 616, 400], P: [[380, 362], [150, 362], [150, 175], [315, 175], [315, 250], [380, 250], [380, 110], [260, 110], [260, 70], [500, 70], [500, 110], [445, 110], [445, 175], [445, 250], [610, 250], [610, 362], [380, 362]],
+      lung: [320, 440, 66, 85, 30], lt: [380, 28], body: [260, 340, 240, 46], bt: [380, 394], c: [380, 225], ch: [[280, 150, 70, 50], [280, 205, 70, 85], [410, 150, 70, 50], [410, 205, 70, 95]], v: [[315, 203], [445, 203]],
+      t: [['right atrium', 272, 160, 'right', 0], ['right ventricle', 272, 270, 'right', 0], ['left atrium', 490, 165, 'left', 0], ['left ventricle', 490, 277, 'left', 0], ['(thick', 490, 296, 'left', 0], ['muscular wall)', 490, 315, 'left', 0], ['vena cava', 138, 270, 'right', 'b'], ['pulmonary artery', 252, 128, 'right', 'b'], ['pulmonary vein', 510, 98, 'left', 'r'], ['aorta', 622, 312, 'left', 'r'], ['valves stop blood flowing backwards', 346, 330, 'center', 0]],
+      k: [[74, 26, 'left'], [74, 48, 'left']] };
+    const TALL = { b: [0, 0, 400, 456], P: [[200, 410], [38, 410], [38, 208], [145, 208], [145, 300], [200, 300], [200, 130], [106, 130], [106, 78], [294, 78], [294, 130], [255, 130], [255, 208], [255, 300], [362, 300], [362, 410], [200, 410]],
+      lung: [150, 250, 78, 66, 27], lt: [200, 50], body: [96, 388, 208, 44], bt: [200, 450], c: [200, 258], ch: [[115, 178, 60, 54], [115, 238, 60, 92], [225, 178, 60, 54], [225, 238, 60, 102]], v: [[145, 235], [255, 235]],
+      t: [['right', 106, 178, 'right', 0], ['atrium', 106, 194, 'right', 0], ['right', 106, 268, 'right', 0], ['ventricle', 106, 284, 'right', 0], ['left', 294, 200, 'left', 0], ['atrium', 294, 216, 'left', 0], ['left', 294, 268, 'left', 0], ['ventricle', 294, 284, 'left', 0], ['(thick', 294, 322, 'left', 0], ['muscular', 294, 338, 'left', 0], ['wall)', 294, 354, 'left', 0], ['vena cava', 50, 340, 'left', 'b'], ['pulmonary', 96, 122, 'right', 'b'], ['artery', 96, 138, 'right', 'b'], ['pulmonary', 304, 122, 'left', 'r'], ['vein', 304, 138, 'left', 'r'], ['aorta', 350, 382, 'right', 'r'], ['valves stop blood flowing backwards', 196, 380, 'center', 0]],
+      k: [[10, 20, 'left'], [390, 20, 'right']] };
+    const at = s => { s = ((s % tot) + tot) % tot; for (let i = 0; i < seg.length; i++) if (s <= seg[i][0] + seg[i][1]) { const f = (s - seg[i][0]) / seg[i][1]; return [P[i][0] + f * (P[i + 1][0] - P[i][0]), P[i][1] + f * (P[i + 1][1] - P[i][1])]; } return P[0]; };
+    function build(c) {
+      const o = tot; G = c ? TALL : WIDE; P = G.P; p.geo = G.b; x.W = G.b[0] + G.b[2]; x.H = G.b[3]; seg = []; tot = 0;
+      for (let i = 0; i < P.length - 1; i++) { const d = Math.hypot(P[i + 1][0] - P[i][0], P[i + 1][1] - P[i][1]); seg.push([tot, d]); tot += d; }
+      sLung = seg[8][0] + seg[8][1] / 2; sBody = tot; D = Array.from({ length: 50 }, (_, i) => o ? D[i] / o * tot : i / 50 * tot);
+    }
+    p.relayout = build; p.compact = false; build(false);
+    bindSlider(el, 'hr', ' beats/min', v => { bpm = v; $('#hrbpm', el).textContent = v + ' bpm'; }); bindPills(el, 'hl', v => lab_ = v === 'on');
+    const red = '#d6453d', blue = '#3d6bd6';
+    return loop(dt => {
+      x.clearRect(0, 0, x.W, x.H); const ink = cssv('--ink2'); ph += dt * bpm / 60; const beat = Math.max(0, Math.sin(ph * Math.PI * 2)) * .05, L = G.lung;
+      x.save(); x.fillStyle = 'rgba(240,150,170,.35)'; [L[0], L[1]].forEach(X => { x.beginPath(); x.ellipse(X, L[2], L[3], L[4], 0, 0, 7); x.fill(); }); x.restore(); txt(x, 'LUNGS', G.lt[0], G.lt[1] - (p.compact ? 6 : 0), { a: 'center', b: 1, c: ink, s: 14 });
+      x.save(); x.fillStyle = 'rgba(200,170,120,.25)'; rrect(x, ...G.body, 12); x.fill(); x.restore(); txt(x, 'BODY CELLS', G.bt[0], G.bt[1], { a: 'center', b: 1, c: ink, s: 14 });
+      x.save(); x.lineWidth = 12; x.lineJoin = 'round'; x.globalAlpha = .25;
+      const half = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], ml = half(P[8], P[9]);
+      [[blue, P.slice(0, 9).concat([ml])], [red, [ml].concat(P.slice(9))]].forEach(([c, q]) => { x.strokeStyle = c; x.beginPath(); q.forEach((v, i) => i ? x.lineTo(...v) : x.moveTo(...v)); x.stroke(); }); x.restore();
+      x.save(); x.translate(...G.c); x.scale(1 + beat, 1 + beat); x.translate(-G.c[0], -G.c[1]);
+      G.ch.forEach(([X, Y, w, h], i) => { const c = i < 2 ? blue : red; x.fillStyle = c + '44'; x.strokeStyle = c; x.lineWidth = i === 3 ? 6 : 2.5; rrect(x, X, Y, w, h, 14); x.fill(); x.stroke(); });
+      G.v.forEach(([X, Y]) => { line(x, X - 14, Y - 4, X, Y + 6, ink, 2); line(x, X + 14, Y - 4, X, Y + 6, ink, 2); }); x.restore();
+      const sp = 0.6 * bpm; D.forEach((s, i) => { D[i] = (s + sp * dt) % tot; const [X, Y] = at(D[i]); circ(x, X, Y, 5, D[i] > sLung && D[i] < sBody ? red : blue); });
+      const dk = document.documentElement.dataset.theme === 'dark', bT = dk ? '#9db9ff' : '#2f5cc8', rT = dk ? '#ff9a92' : '#c2352d';
+      if (lab_) G.t.forEach(([s, X, Y, a, c]) => txt(x, s, X, Y, { a, s: 13.5, c: c === 'b' ? bT : c === 'r' ? rT : ink }));
+      txt(x, '● oxygenated', ...G.k[0].slice(0, 2), { a: G.k[0][2], c: rT, s: 13.5 }); txt(x, '● deoxygenated', ...G.k[1].slice(0, 2), { a: G.k[1][2], c: bT, s: 13.5 });
+    });
+  };
+  WP.forEach(k => {
+    const f = SIMS[k]; if (!f) return;
+    SIMS[k] = (el, o) => {
+      const p = wp = { k, el }; let c; try { c = f(el, o); } finally { wp = null; }
+      p.stage = el.querySelector('.stage'); wpLive = p; wpPlace(); requestAnimationFrame(wpPlace);
+      const ro = window.ResizeObserver ? new ResizeObserver(() => { const w = el.parentNode ? el.parentNode.clientWidth : 0; if (w !== p.pw) { p.pw = w; wpPlace(); } }) : null; if (ro) ro.observe(el.parentNode);
+      return () => { if (p.fs) wpFull(false); if (ro) ro.disconnect(); if (wpLive === p) wpLive = null; if (c) c(); };
+    };
+  });
 
   /* --- keyboard support for div "buttons" and flashcards; labels for icon-only buttons --- */
   document.addEventListener('keydown', e => {
@@ -17201,6 +18082,24 @@ h1{font-size:28px;line-height:1.18}
 }
 @media (max-width:480px){#full[aria-pressed="true"] span{display:none}}
 @media (max-width:389px){.top .seg button{font-size:12px;padding:8px 2px}.top .brand b{font-size:15.5px}}
+/* animation player */
+.wp-lw{font-style:normal}.wp .wp-lw{display:none}
+.sim.wp{grid-template-columns:minmax(0,1fr);gap:12px}.wp-head h3{margin:0 0 4px}.wp-head .simnote{margin:0}.wp-more{border:0;background:none;padding:4px 0;font:inherit;font-weight:700;color:var(--accent);text-decoration:underline;cursor:pointer;white-space:nowrap}
+.wp .stage{overflow:hidden!important}.wp .stage canvas:not(.wadd-fade),.wp .stage svg{margin:0 auto;display:block}
+.wp-side{display:grid;gap:12px;align-content:start;min-width:0}.wp-tools{display:flex;gap:10px}.wp-tools .wadd-pause{flex:1;justify-content:center;height:44px;white-space:nowrap}
+.wp .controls{margin:0}.wp .ctrl input[type=range]{height:34px;margin:0}.wp .ctrl select{min-height:44px;width:100%;max-width:100%}.wp .pillset button{min-height:44px}
+.sim.wp.wp-beside{width:var(--wpw);margin-left:var(--wpm);grid-template-columns:minmax(0,1fr) 330px;column-gap:20px;align-items:start}.wp-beside .wp-head{grid-column:1/-1}.wp-beside .wp-more{display:none}.wp-beside .controls,.wp-beside .readout{grid-template-columns:1fr}.wp-beside .readout div{padding:7px 12px}
+.sim.wp:not(.wp-beside):not(.wp-open) .wp-rest{display:none}
+@media (max-width:999px) and (min-height:560px){.wp:not(.wp-full) .wp-stage{position:sticky;top:var(--wph,0px);z-index:6;background:var(--bg);padding:6px 0;margin:-6px 0}.wp:not(.wp-full) .wp-stage .stage{box-shadow:0 8px 18px -12px rgba(20,50,38,.5)}}
+@media (max-width:599px){.wp .readout{grid-template-columns:1fr 1fr}.wp .readout div{padding:8px 10px;font-size:14px}.wp .readout b{font-size:19px}}
+html.wp-fs,html.wp-fs body{overflow:hidden!important}html.wp-fs .top,html.wp-fs .wtop{visibility:hidden}html.wp-fs #app{animation:none!important;transform:none!important}
+.sim.wp.wp-full{position:fixed;left:0;top:0;width:var(--fw);height:var(--fh);margin:0;z-index:1000;background:var(--bg);gap:0;padding:0;align-items:stretch}.wp-full.wp-turn{transform-origin:0 0;transform:translateX(var(--fh)) rotate(90deg)}
+.wp-full .wp-head{display:none}.wp-full .wp-stage{display:grid;min-width:0;min-height:0}.wp-full .stage{border:0;box-shadow:none;display:grid;place-items:center;animation:none}
+.wp-full.wp-rgt{grid-template-columns:minmax(0,1fr) 262px;grid-template-rows:minmax(0,1fr)}.wp-full.wp-bot{grid-template-rows:minmax(0,1fr) auto}
+.wp-full .wp-side{padding:10px;overflow-y:auto;gap:8px;background:var(--panel);border:0 solid var(--line)}.wp-full.wp-rgt .wp-side{border-left-width:1px}.wp-full.wp-bot .wp-side{border-top-width:1px;grid-template-columns:minmax(0,1fr) auto;padding:6px 12px 8px}
+.wp-rgt .controls,.wp-rgt .readout{grid-template-columns:1fr!important;gap:6px}.wp-bot .controls{grid-column:1;grid-row:1;grid-template-columns:repeat(auto-fit,minmax(150px,auto));gap:4px 18px}.wp-bot .wp-tools{grid-column:2;grid-row:1;align-items:center}.wp-bot .readout{grid-column:1/-1;grid-row:2;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:6px}
+.wp .ctrl label b{white-space:nowrap}.wp-turn input[type=range]{touch-action:none}.wp-full .ctrl label{font-size:14px}.wp-bot .ctrl label{white-space:nowrap;letter-spacing:-.1px}.wp-full .readout div{font-size:13.5px!important;padding:4px 10px!important}.wp-full .readout b{font-size:16px!important}.wp-bot .readout>div>b{display:inline;margin-left:8px}
+@media (min-width:1200px) and (min-height:650px){.wp-full.wp-rgt{grid-template-columns:minmax(0,1fr) 340px}.wp-full .ctrl label{font-size:17px}.wp-full .readout div{font-size:16px!important;padding:8px 14px!important}.wp-full .readout b{font-size:22px!important}}
 /* animation stage and controls */
 .stage{position:relative;overflow:hidden;border:1px solid var(--line);background:linear-gradient(180deg,var(--canvas-bg),color-mix(in srgb,var(--canvas-bg) 90%,var(--accent)));box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 14px 34px -18px rgba(20,50,38,.35);animation:wstage .4s ease-out}
 :root[data-theme="dark"] .stage{box-shadow:0 14px 34px -18px rgba(0,0,0,.7)}
@@ -20341,11 +21240,169 @@ window.addEventListener('DOMContentLoaded', () => {
   }
   function pauseBtn() {
     const box = document.getElementById('simbox'); if (!box || box.querySelector('.wadd-pausebar') || active < 1) return;
+    const wt = box.querySelector('.wp-tools'); if (wt) { if (!wt.querySelector('.wp-pz')) { wt.insertAdjacentHTML('afterbegin', '<button type="button" class="wadd-pause wp-pz"></button>'); lab(wt.firstChild); } return; }
     box.insertAdjacentHTML('afterbegin', `<div class="wadd-pausebar"><button class="wadd-pause" aria-pressed="${paused}"></button></div>`);
     lab(box.querySelector('.wadd-pause'));
   }
-  function lab(b) { b.setAttribute('aria-pressed', paused); b.innerHTML = paused ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Play animation</span>' : '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg><span>Pause animation</span>'; }
-  document.addEventListener('click', e => { const b = e.target.closest('.wadd-pause'); if (!b) return; paused = !paused; document.querySelectorAll('.wadd-pause').forEach(lab); });
+  function lab(b) { b.setAttribute('aria-pressed', paused); b.innerHTML = paused ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Play<i class="wp-lw"> animation</i></span>' : '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg><span>Pause<i class="wp-lw"> animation</i></span>'; }
+  document.addEventListener('click', e => { const b = e.target.closest('.wadd-pause:not(.wp-fsb)'); if (!b) return; paused = !paused; document.querySelectorAll('.wadd-pause:not(.wp-fsb)').forEach(lab); });
+
+/* ---------- animation player: the whole picture on any screen, full screen, controls beside or below ---------- */
+  const WP = ['circuit', 'heart', 'electrolysis'], CROP = { electrolysis: [172, 0, 416, 322] };
+  const MINPX = 11; let wp = null, wpLive = null;
+  const FSI = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+  const XI = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  const shell0 = simShell;
+  simShell = function (el, o) {
+    if (!wp || wp.el !== el) return shell0(el, o);
+    const m = /^(.*?[.!?])\s+(\S.*)$/s.exec(o.note || ''), lead = m ? m[1] : o.note || '', rest = m ? m[2] : '';
+    el.classList.add('wp');
+    el.innerHTML = `<div class="wp-head">${o.title ? `<h3>${o.title}</h3>` : ''}${lead ? `<p class="simnote">${lead}${rest ? `<span class="wp-rest"> ${rest}</span> <button type="button" class="wp-more" aria-expanded="false">Read more</button>` : ''}</p>` : ''}</div>
+      <div class="wp-stage"><div class="stage"></div></div>
+      <div class="wp-side"><div class="wp-tools"><button type="button" class="wadd-pause wp-fsb" aria-label="Full screen animation">${FSI}<span>Full screen</span></button></div>${o.controls ? `<div class="controls">${o.controls}</div>` : ''}${o.readout ? `<div class="readout">${o.readout}</div>` : ''}</div>`;
+    return el.querySelector('.stage');
+  };
+  const mk0 = mkCanvas;
+  mkCanvas = function (stage, w, h) {
+    const p = wp; if (!p || !p.el.contains(stage)) return mk0(stage, w, h);
+    const c = document.createElement('canvas'); stage.appendChild(c); const x = c.getContext('2d'); x.W = w; x.H = h; x.tf = 1;
+    p.x = x; p.geo = CROP[p.k] || [0, 0, w, h]; return x;
+  };
+  const txt0 = txt; txt = function (x, s, X, Y, o = {}) { return txt0(x, s, X, Y, x.tf && x.tf !== 1 ? Object.assign({}, o, { s: (o.s || 15) * x.tf }) : o); };
+  if (typeof tbg === 'function') { const tbg0 = tbg; tbg = function (x, s, X, Y, o = {}) { const k = x.tf || 1; x.tf = 1; tbg0(x, s, X, Y, Object.assign({}, o, { s: (o.s || 15) * k })); x.tf = k; }; }
+
+  function wpSize(p, cw) { /* draw at cw CSS pixels wide, always sharp, with labels never smaller than MINPX */
+    const [ox, oy, w, h] = p.geo, s = cw / w;
+    if (p.x) {
+      const c = p.x.canvas, k = Math.min(4, Math.max(1.5, s * (window.devicePixelRatio || 1))), W = Math.round(w * k), Hh = Math.round(h * k);
+      if (c.width !== W || c.height !== Hh) { c.width = W; c.height = Hh; }
+      p.x.setTransform(k, 0, 0, k, -ox * k, -oy * k); p.x.tf = Math.min(1.35, Math.max(1, MINPX / (12 * .88 * s)));
+    }
+    p.stage.querySelectorAll('canvas:not(.wadd-fade),svg').forEach(c => { c.style.setProperty('width', cw + 'px', 'important'); c.style.setProperty('min-width', '0', 'important'); c.style.setProperty('height', cw * h / w + 'px', 'important'); });
+  }
+  function wpPlace() {
+    const p = wpLive; if (!p || !p.el.isConnected) return;
+    const el = p.el, side = el.querySelector('.wp-side'), sw = el.querySelector('.wp-stage'), hd = document.querySelector('header.top');
+    const iw = document.documentElement.clientWidth || innerWidth, ih = innerHeight, set = (k, v) => el.style.setProperty(k, v);
+    const want = !p.fs && iw < 600; if (p.relayout && want !== p.compact) { p.compact = want; p.relayout(want); }
+    const [, , w, h] = p.geo;
+    if (p.fs) {
+      const turn = ih > iw && iw < 700, W = turn ? ih : iw, H = turn ? iw : ih; el.classList.toggle('wp-turn', turn); set('--fw', W + 'px'); set('--fh', H + 'px');
+      const pad = 8, fit = {};
+      for (const m of ['wp-bot', 'wp-rgt']) { el.classList.remove('wp-bot', 'wp-rgt'); el.classList.add(m); fit[m] = m === 'wp-bot' ? Math.min((W - pad * 2) / w, (H - side.offsetHeight - pad * 2) / h) : Math.min((W - side.offsetWidth - pad * 2) / w, (H - pad * 2) / h); }
+      const best = fit['wp-bot'] > fit['wp-rgt'] ? 'wp-bot' : 'wp-rgt'; el.classList.remove('wp-bot', 'wp-rgt'); el.classList.add(best); wpSize(p, Math.max(120, Math.floor(w * fit[best]))); return;
+    }
+    el.classList.remove('wp-turn', 'wp-bot', 'wp-rgt');
+    const hh = hd && getComputedStyle(hd).display !== 'none' ? Math.round(hd.getBoundingClientRect().height) : 0; set('--wph', hh + 'px');
+    const beside = iw >= 1000; el.classList.toggle('wp-beside', beside);
+    if (beside) { const pw = el.parentNode.clientWidth, tot = Math.min(iw - 60, 1560); set('--wpw', tot + 'px'); set('--wpm', Math.round((pw - tot) / 2) + 'px'); }
+    const room = beside ? ih - hh - 118 : iw < 600 ? Math.max(240, ih - hh - 190) : ih - hh - 220, aw = sw.clientWidth - 2;
+    wpSize(p, Math.floor(Math.min(aw, Math.max(200, room) * w / h)));
+  }
+  function wpFull(on, quietly) {
+    const p = wpLive; if (!p || !!p.fs === on) return; p.fs = on; p.real = false;
+    document.documentElement.classList.toggle('wp-fs', on); p.el.classList.toggle('wp-full', on);
+    const b = p.el.querySelector('.wp-fsb'); b.innerHTML = on ? XI + '<span>Exit</span>' : FSI + '<span>Full screen</span>'; b.setAttribute('aria-label', on ? 'Exit full screen animation' : 'Full screen animation');
+    if (on) { p.y = window.scrollY; p.inert = []; for (let n = p.el; n && n !== document.body; n = n.parentNode) for (const s of n.parentNode.children) if (s !== n && !s.inert && !/^(SCRIPT|STYLE)$/.test(s.tagName)) { s.inert = true; p.inert.push(s); } }
+    else (p.inert || []).forEach(s => { s.inert = false; });
+    if (!quietly) post({ t: 'simfs', on });
+    wpPlace(); if (!on) { document.documentElement.style.scrollBehavior = 'auto'; window.scrollTo(0, p.y || 0); document.documentElement.style.scrollBehavior = ''; }
+    if (p.el.isConnected) b.focus({ preventScroll: true });
+  }
+  /* sideways on an upright phone: phones read a slider drag as a scroll, so follow the finger ourselves */
+  let drag = null;
+  const slideTo = e => { const r = drag.getBoundingClientRect(), pad = 12, q = Math.min(1, Math.max(0, (e.clientY - r.top - pad) / (r.height - pad * 2))), mn = +drag.min, mx = +drag.max, st = +drag.step || 1, v = Math.min(mx, mn + Math.round(q * (mx - mn) / st) * st); if (Math.abs(v - drag.value) > st / 2) { drag.value = v; drag.dispatchEvent(new Event('input', { bubbles: true })); } };
+  document.addEventListener('pointerdown', e => { if (e.target.matches && e.target.matches('.wp-turn input[type=range]')) { drag = e.target; e.preventDefault(); try { drag.setPointerCapture(e.pointerId); } catch (x) { } slideTo(e); } }, { passive: false });
+  document.addEventListener('pointermove', e => { if (drag) slideTo(e); });
+  ['pointerup', 'pointercancel'].forEach(n => document.addEventListener(n, () => { drag = null; }));
+  document.addEventListener('touchstart', e => { if (e.target.matches && e.target.matches('.wp-turn input[type=range]')) e.preventDefault(); }, { passive: false });
+  window.addEventListener('resize', wpPlace);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && wpLive && wpLive.fs) { e.preventDefault(); wpFull(false); } });
+  document.addEventListener('click', e => {
+    if (!e.target.closest) return;
+    if (e.target.closest('.wp-fsb')) { wpFull(!(wpLive && wpLive.fs)); return; }
+    const m = e.target.closest('.wp-more'); if (m) { const on = m.getAttribute('aria-expanded') !== 'true'; m.setAttribute('aria-expanded', on); m.textContent = on ? 'Read less' : 'Read more'; m.closest('.wp').classList.toggle('wp-open', on); wpPlace(); }
+  });
+  window.addEventListener('message', e => { const m = e.data, p = wpLive; if (!m || !p || !p.fs) return; if (m.t === 'fsstate') { if (m.on) p.real = true; else if (p.real) wpFull(false, true); } });
+
+  /* circuit: a wide drawing, and an upright one for phones */
+  if (SIMS.circuit) SIMS.circuit = (el) => {
+    const p = wp, st = simShell(el, {
+      title: 'Charge, current and resistance',
+      note: 'The blue dots show charge flowing. Increase the potential difference, or decrease the resistance, and the current increases. Both ammeters read the same: in a single loop the current is the same at every point.',
+      controls: slider('pd', 'Potential difference of supply', 1, 12, 0.5, 6, ' V') + slider('r', 'Resistance', 2, 48, 1, 12, ' Ω') + slider('tt', 'Time switched on', 10, 120, 10, 60, ' s'),
+      readout: `<div>Current, I = V ÷ R<b id="ri">–</b></div><div>Charge flow, Q = I t<b id="rq">–</b></div><div>Energy transferred, E = Q V<b id="re">–</b></div>`
+    });
+    let V = 6, R = 12, T = 60, svg, G, stopDots;
+    const WIDE = { b: [30, 14, 680, 266], l: 120, t: 80, r: 640, d: 260, cy: 180, a1: 250, rs: 390, br: 60, vy: 170, a2: 170, sup: [70, 186, 'middle'], res: [390, 55], n: 22 };
+    const TALL = { b: [0, 0, 400, 372], l: 46, t: 88, r: 352, d: 346, cy: 214, a1: 116, rs: 252, br: 54, vy: 176, a2: 288, sup: [78, 220, 'start'], res: [252, 62], n: 18 };
+    function build(c) {
+      G = c ? TALL : WIDE; p.geo = G.b; if (stopDots) stopDots();
+      st.innerHTML = `<svg viewBox="${G.b.join(' ')}" role="img" aria-label="Series circuit with a supply, a resistor, two ammeters in series and a voltmeter across the resistor">
+      <mask id="gpC" maskUnits="userSpaceOnUse" x="0" y="0" width="760" height="380"><rect width="760" height="380" fill="#fff"/><rect x="${G.l - 24}" y="${G.cy - 5}" width="48" height="11" fill="#000"/></mask>
+      <path mask="url(#gpC)" id="loop1" d="M${G.l} ${G.d} L${G.l} ${G.t} L${G.r} ${G.t} L${G.r} ${G.d} Z" fill="none" stroke="var(--ink)" stroke-width="3"/><g mask="url(#gpC)"><g id="dots_loop1"></g></g>
+      <path d="M${G.rs - G.br} ${G.t} L${G.rs - G.br} ${G.vy} L${G.rs + G.br} ${G.vy} L${G.rs + G.br} ${G.t}" fill="none" stroke="var(--ink)" stroke-width="2.5"/><g id="m"></g>
+      <text x="${G.sup[0]}" y="${G.sup[1]}" font-size="16" fill="var(--ink2)" text-anchor="${G.sup[2]}">supply</text><text x="${G.res[0]}" y="${G.res[1]}" font-size="16" fill="var(--ink2)" text-anchor="middle">resistor</text></svg>`;
+      svg = st.querySelector('svg'); draw(); stopDots = chargeDots(svg, 'loop1', G.n, () => 25 + 120 * (V / R));
+    }
+    function draw() {
+      if (!svg) return; const I = V / R, l = G.l, y = G.cy, L = (a, b, c, d, w) => `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke-width="${w}"/>`;
+      svg.querySelector('#m').innerHTML = `<g stroke="var(--ink)">${L(l - 24, y - 6, l + 24, y - 6, 3)}${L(l - 14, y + 6, l + 14, y + 6, 6)}${L(l, y - 30, l, y - 6, 3)}${L(l, y + 6, l, y + 30, 3)}</g>${SYM.res(G.rs, G.t)}${SYM.meter(G.a1, G.t, 'A', I.toFixed(2) + ' A')}${SYM.meter(G.r, G.a2, 'A', I.toFixed(2) + ' A', 'left')}${SYM.meter(G.rs, G.vy, 'V', V.toFixed(1) + ' V', 'below')}`;
+      $('#ri', el).textContent = (Math.round(I * 100) / 100) + ' A'; $('#rq', el).textContent = fmtPlain(I * T) + ' C'; $('#re', el).textContent = fmtPlain(I * T * V) + ' J';
+    }
+    p.relayout = build; p.compact = false; build(false);
+    bindSlider(el, 'pd', ' V', v => { V = v; draw(); }); bindSlider(el, 'r', ' Ω', v => { R = v; draw(); }); bindSlider(el, 'tt', ' s', v => { T = v; draw(); });
+    return () => { if (stopDots) stopDots(); };
+  };
+
+  /* heart: same loop, two shapes. Steps 0-8 carry deoxygenated blood, the rest oxygenated; it changes halfway through the lungs and the body */
+  if (SIMS.heart) SIMS.heart = (el) => {
+    const p = wp, st = simShell(el, { title: 'The double circulatory system', note: 'Blood passes through the heart twice on each full circuit. The right side of the heart is on the left of the diagram (as if you are facing the person).',
+      controls: slider('hr', 'Heart rate', 50, 180, 5, 70, ' beats/min') + pills('hl', [['on', 'Show labels'], ['off', 'Test yourself (hide labels)']], 'on'),
+      readout: `<div>Heart rate<b id="hrbpm"></b></div><div style="flex:2">Remember<b style="font-weight:400;font-size:16px">Arteries carry blood <u>away</u> from the heart, veins carry blood <u>into</u> it.</b></div>` });
+    const x = mkCanvas(st, 760, 400); let bpm = 70, lab_ = true, ph = 0, G, P, seg, tot, sLung, sBody, D = [];
+    const WIDE = { b: [62, 0, 616, 400], P: [[380, 362], [150, 362], [150, 175], [315, 175], [315, 250], [380, 250], [380, 110], [260, 110], [260, 70], [500, 70], [500, 110], [445, 110], [445, 175], [445, 250], [610, 250], [610, 362], [380, 362]],
+      lung: [320, 440, 66, 85, 30], lt: [380, 28], body: [260, 340, 240, 46], bt: [380, 394], c: [380, 225], ch: [[280, 150, 70, 50], [280, 205, 70, 85], [410, 150, 70, 50], [410, 205, 70, 95]], v: [[315, 203], [445, 203]],
+      t: [['right atrium', 272, 160, 'right', 0], ['right ventricle', 272, 270, 'right', 0], ['left atrium', 490, 165, 'left', 0], ['left ventricle', 490, 277, 'left', 0], ['(thick', 490, 296, 'left', 0], ['muscular wall)', 490, 315, 'left', 0], ['vena cava', 138, 270, 'right', 'b'], ['pulmonary artery', 252, 128, 'right', 'b'], ['pulmonary vein', 510, 98, 'left', 'r'], ['aorta', 622, 312, 'left', 'r'], ['valves stop blood flowing backwards', 346, 330, 'center', 0]],
+      k: [[74, 26, 'left'], [74, 48, 'left']] };
+    const TALL = { b: [0, 0, 400, 456], P: [[200, 410], [38, 410], [38, 208], [145, 208], [145, 300], [200, 300], [200, 130], [106, 130], [106, 78], [294, 78], [294, 130], [255, 130], [255, 208], [255, 300], [362, 300], [362, 410], [200, 410]],
+      lung: [150, 250, 78, 66, 27], lt: [200, 50], body: [96, 388, 208, 44], bt: [200, 450], c: [200, 258], ch: [[115, 178, 60, 54], [115, 238, 60, 92], [225, 178, 60, 54], [225, 238, 60, 102]], v: [[145, 235], [255, 235]],
+      t: [['right', 106, 178, 'right', 0], ['atrium', 106, 194, 'right', 0], ['right', 106, 268, 'right', 0], ['ventricle', 106, 284, 'right', 0], ['left', 294, 200, 'left', 0], ['atrium', 294, 216, 'left', 0], ['left', 294, 268, 'left', 0], ['ventricle', 294, 284, 'left', 0], ['(thick', 294, 322, 'left', 0], ['muscular', 294, 338, 'left', 0], ['wall)', 294, 354, 'left', 0], ['vena cava', 50, 340, 'left', 'b'], ['pulmonary', 96, 122, 'right', 'b'], ['artery', 96, 138, 'right', 'b'], ['pulmonary', 304, 122, 'left', 'r'], ['vein', 304, 138, 'left', 'r'], ['aorta', 350, 382, 'right', 'r'], ['valves stop blood flowing backwards', 196, 380, 'center', 0]],
+      k: [[10, 20, 'left'], [390, 20, 'right']] };
+    const at = s => { s = ((s % tot) + tot) % tot; for (let i = 0; i < seg.length; i++) if (s <= seg[i][0] + seg[i][1]) { const f = (s - seg[i][0]) / seg[i][1]; return [P[i][0] + f * (P[i + 1][0] - P[i][0]), P[i][1] + f * (P[i + 1][1] - P[i][1])]; } return P[0]; };
+    function build(c) {
+      const o = tot; G = c ? TALL : WIDE; P = G.P; p.geo = G.b; x.W = G.b[0] + G.b[2]; x.H = G.b[3]; seg = []; tot = 0;
+      for (let i = 0; i < P.length - 1; i++) { const d = Math.hypot(P[i + 1][0] - P[i][0], P[i + 1][1] - P[i][1]); seg.push([tot, d]); tot += d; }
+      sLung = seg[8][0] + seg[8][1] / 2; sBody = tot; D = Array.from({ length: 50 }, (_, i) => o ? D[i] / o * tot : i / 50 * tot);
+    }
+    p.relayout = build; p.compact = false; build(false);
+    bindSlider(el, 'hr', ' beats/min', v => { bpm = v; $('#hrbpm', el).textContent = v + ' bpm'; }); bindPills(el, 'hl', v => lab_ = v === 'on');
+    const red = '#d6453d', blue = '#3d6bd6';
+    return loop(dt => {
+      x.clearRect(0, 0, x.W, x.H); const ink = cssv('--ink2'); ph += dt * bpm / 60; const beat = Math.max(0, Math.sin(ph * Math.PI * 2)) * .05, L = G.lung;
+      x.save(); x.fillStyle = 'rgba(240,150,170,.35)'; [L[0], L[1]].forEach(X => { x.beginPath(); x.ellipse(X, L[2], L[3], L[4], 0, 0, 7); x.fill(); }); x.restore(); txt(x, 'LUNGS', G.lt[0], G.lt[1] - (p.compact ? 6 : 0), { a: 'center', b: 1, c: ink, s: 14 });
+      x.save(); x.fillStyle = 'rgba(200,170,120,.25)'; rrect(x, ...G.body, 12); x.fill(); x.restore(); txt(x, 'BODY CELLS', G.bt[0], G.bt[1], { a: 'center', b: 1, c: ink, s: 14 });
+      x.save(); x.lineWidth = 12; x.lineJoin = 'round'; x.globalAlpha = .25;
+      const half = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], ml = half(P[8], P[9]);
+      [[blue, P.slice(0, 9).concat([ml])], [red, [ml].concat(P.slice(9))]].forEach(([c, q]) => { x.strokeStyle = c; x.beginPath(); q.forEach((v, i) => i ? x.lineTo(...v) : x.moveTo(...v)); x.stroke(); }); x.restore();
+      x.save(); x.translate(...G.c); x.scale(1 + beat, 1 + beat); x.translate(-G.c[0], -G.c[1]);
+      G.ch.forEach(([X, Y, w, h], i) => { const c = i < 2 ? blue : red; x.fillStyle = c + '44'; x.strokeStyle = c; x.lineWidth = i === 3 ? 6 : 2.5; rrect(x, X, Y, w, h, 14); x.fill(); x.stroke(); });
+      G.v.forEach(([X, Y]) => { line(x, X - 14, Y - 4, X, Y + 6, ink, 2); line(x, X + 14, Y - 4, X, Y + 6, ink, 2); }); x.restore();
+      const sp = 0.6 * bpm; D.forEach((s, i) => { D[i] = (s + sp * dt) % tot; const [X, Y] = at(D[i]); circ(x, X, Y, 5, D[i] > sLung && D[i] < sBody ? red : blue); });
+      const dk = document.documentElement.dataset.theme === 'dark', bT = dk ? '#9db9ff' : '#2f5cc8', rT = dk ? '#ff9a92' : '#c2352d';
+      if (lab_) G.t.forEach(([s, X, Y, a, c]) => txt(x, s, X, Y, { a, s: 13.5, c: c === 'b' ? bT : c === 'r' ? rT : ink }));
+      txt(x, '● oxygenated', ...G.k[0].slice(0, 2), { a: G.k[0][2], c: rT, s: 13.5 }); txt(x, '● deoxygenated', ...G.k[1].slice(0, 2), { a: G.k[1][2], c: bT, s: 13.5 });
+    });
+  };
+  WP.forEach(k => {
+    const f = SIMS[k]; if (!f) return;
+    SIMS[k] = (el, o) => {
+      const p = wp = { k, el }; let c; try { c = f(el, o); } finally { wp = null; }
+      p.stage = el.querySelector('.stage'); wpLive = p; wpPlace(); requestAnimationFrame(wpPlace);
+      const ro = window.ResizeObserver ? new ResizeObserver(() => { const w = el.parentNode ? el.parentNode.clientWidth : 0; if (w !== p.pw) { p.pw = w; wpPlace(); } }) : null; if (ro) ro.observe(el.parentNode);
+      return () => { if (p.fs) wpFull(false); if (ro) ro.disconnect(); if (wpLive === p) wpLive = null; if (c) c(); };
+    };
+  });
 
   /* --- keyboard support for div "buttons" and flashcards; labels for icon-only buttons --- */
   document.addEventListener('keydown', e => {
@@ -20939,6 +21996,7 @@ window.addEventListener('message', e => {
   if (m.t === 'settings' && m.s) { ['qual', 'tier', 'theme'].forEach(k => { if (m.s[k] && H[k] !== m.s[k]) H[k] = m.s[k]; }); saveH(); syncSegs(); applyTheme(); broadcast(m.app); }
   if (m.t === 'act') recordActivity(m);
   if (m.t === 'fs') toggleFullPage(m.on);
+  if (m.t === 'simfs') simFull(m.on);
   if (m.t === 'visit' && m.view) { H.last = { app: m.app, view: m.view, title: m.title || '', tab: m.tab || '', ts: Date.now() }; saveH(); dirty = true; }
   if (m.t === 'data') { dirty = true; }
   if (m.t === 'home') nav({ v: 'home' });
@@ -21209,6 +22267,14 @@ function toggleFullPage(want) {
     if (document.body.classList.contains('focusmode')) focusMode(false);
     if (fsReal()) try { const r = (document.exitFullscreen || document.webkitExitFullscreen).call(document); if (r && r.catch) r.catch(() => { }); } catch (e) { }
   }
+}
+/* an animation asks for the whole screen, turned sideways where the device allows it; elsewhere the page itself turns the picture */
+let simOwn = false;
+function simFull(on) {
+  const d = document.documentElement, rq = d.requestFullscreen || d.webkitRequestFullscreen, o = window.screen && screen.orientation;
+  const turn = () => { try { if (o && o.lock && matchMedia('(pointer: coarse)').matches) o.lock('landscape').catch(() => { }); } catch (e) { } };
+  if (on) { if (fsReal()) { turn(); fsBroadcast(); } else if (rq) try { const r = rq.call(d); simOwn = true; if (r && r.then) r.then(turn, () => { simOwn = false; }); else turn(); } catch (e) { simOwn = false; } }
+  else { try { if (o && o.unlock) o.unlock(); } catch (e) { } if (simOwn && fsReal()) toggleFullPage(false); simOwn = false; }
 }
 function fsBroadcast() {
   const on = fsNow(), fm = document.body.classList.contains('focusmode');
@@ -21917,10 +22983,21 @@ checkLevels(); levReady = true;
   document.addEventListener('visibilitychange', () => { note(false); });
   /* offline saving + update notice */
   let reloading = false, REG = null;
+  const NEWS = [{"id": 1, "notes": ["Heart, circuit and electrolysis animations now fit your phone", "New full screen button for those animations", "Updates now list what’s changed"]}], NEWSID = Math.max(...NEWS.map(x => x.id));
+  /* updated without seeing the list (for example by closing and reopening the app): show it once */
+  if (!Object.keys(H.days || {}).length && !H.news) { H.news = NEWSID; saveH(); }
+  else if ((H.news || 0) < NEWSID) setTimeout(() => {
+    const b = $('#updbar'); if (!b || !b.hidden) return; b.dataset.mode = 'done'; b.querySelector('#updttl').textContent = 'The app has been updated.';
+    const seen = H.news || 0, u = NEWS.filter(x => x.id > seen).sort((x, y) => y.id - x.id).flatMap(r => r.notes); $('#updnews').innerHTML = u.slice(0, 4).map(t => `<li>${esc(t)}</li>`).join(''); $('#updwhat').hidden = false;
+    $('#updgo').textContent = 'OK'; $('#updgo').onclick = () => { b.hidden = true; $('#updgo').textContent = 'Reload'; b.querySelector('#updttl').textContent = 'A new version of the revision app is ready.'; }; H.news = NEWSID; saveH(); b.hidden = false;
+  }, 1500);
   document.body.classList.add('can-update');
-  const showUpdate = w => {
-    const b = $('#updbar'); if (!b) return; b.hidden = false;
-    $('#updgo').onclick = () => { b.querySelector('#updgo').disabled = true; w.postMessage({ t: 'skipWaiting' }); };
+  const listNews = a => { const n = a.sort((x, y) => y.id - x.id).flatMap(r => r.notes), u = $('#updnews'); u.innerHTML = n.slice(0, 4).map(t => `<li>${esc(t)}</li>`).join('') + (n.length > 4 ? '<li>and more</li>' : ''); $('#updwhat').hidden = !n.length; };
+  const showUpdate = async w => {
+    const b = $('#updbar'); if (!b) return; b.dataset.mode = 'new';
+    try { const r = await fetch('whatsnew.json?t=' + Date.now(), { cache: 'no-store' }); const a = (await r.json()).filter(x => x.id > NEWSID); listNews(a); if (a.length) { H.news = Math.max(...a.map(x => x.id)); saveH(); } } catch (e) { $('#updwhat').hidden = true; }
+    b.hidden = false;
+    $('#updttl').textContent = 'A new version of the revision app is ready.'; $('#updgo').textContent = 'Reload'; $('#updgo').onclick = () => { b.querySelector('#updgo').disabled = true; w.postMessage({ t: 'skipWaiting' }); };
   };
   navigator.serviceWorker.register('sw.js').then(reg => {
     REG = reg;
@@ -21948,7 +23025,7 @@ checkLevels(); levReady = true;
     } catch (x) { say('Could not check just now. Try again in a minute.'); }
     b.disabled = false;
   });
-  navigator.serviceWorker.addEventListener('controllerchange', () => { if (navigator.serviceWorker.controller && !reloading && $('#updbar') && !$('#updbar').hidden) { reloading = true; location.reload(); } });
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (navigator.serviceWorker.controller && !reloading && $('#updbar') && !$('#updbar').hidden && $('#updbar').dataset.mode === 'new') { reloading = true; location.reload(); } });
 })();
 
 /* ---------- in-app PDF viewer (draws pages with PDF.js, so it works on phones, in the installed app and offline) ---------- */
