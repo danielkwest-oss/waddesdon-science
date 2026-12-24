@@ -472,6 +472,10 @@ body.inapp #hub{display:none}
 .confetti{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:199;overflow:hidden}
 
 @keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.9}}
+.animcard{position:relative;overflow:hidden;padding-bottom:30px}.animcard .awave{position:absolute;left:0;bottom:3px;width:1200px;height:16px;pointer-events:none;animation:awave 2.4s linear infinite}.awave path{fill:none;stroke:var(--navy);stroke-width:2;opacity:.45}
+.atom ellipse{fill:none;stroke:currentColor;stroke-width:1.5;opacity:.5}.atom circle{fill:var(--gold,#C9A54A)}.atom .tri{fill:currentColor;stroke:currentColor;stroke-width:2;stroke-linejoin:round;animation:atri 2.4s ease-in-out infinite}
+.atom .ax{transform:translateX(21px);animation:aox 1.2s cubic-bezier(.37,0,.63,1) infinite alternate}.atom .ay{animation:aoy 1.2s cubic-bezier(.37,0,.63,1) infinite alternate}
+@keyframes aox{from{transform:translateX(-21px)}to{transform:translateX(21px)}}@keyframes aoy{from{transform:translateY(-8px)}to{transform:translateY(8px)}}@keyframes atri{50%{transform:scale(1.16)}}@keyframes awave{to{transform:translateX(-60px)}}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}.confetti{display:none}}
 </style>
 </head>
@@ -1844,68 +1848,119 @@ const G = {
   tube: (x, y, h, liq = 0, col = 'rgba(80,150,230,.3)', w = 30) => `${liq ? `<path d="M${x + 2} ${y + h - liq} V${y + h - w / 2} A${w / 2 - 2} ${w / 2 - 2} 0 0 0 ${x + w - 2} ${y + h - w / 2} V${y + h - liq} Z" fill="${col}"/>` : ''}<path d="M${x} ${y} V${y + h - w / 2} A${w / 2} ${w / 2} 0 0 0 ${x + w} ${y + h - w / 2} V${y}" fill="none" stroke="var(--ink2)" stroke-width="2.5"/>`,
   tile: (x, y, cols) => `<rect x="${x}" y="${y}" width="${cols.length * 40 + 10}" height="56" rx="6" fill="#fafafa" stroke="var(--ink2)" stroke-width="2"/>${cols.map((c, i) => `<circle cx="${x + 25 + i * 40}" cy="${y + 28}" r="15" fill="${c}" stroke="#bbb" stroke-width="1.5"/>`).join('')}`,
 };
-const RPDIAG = {
-  rpM: () => wrapSvg(`
-    ${D.t(190, 24, 'Light microscope', { b: 1 })}
-    <path d="M150 300 H300 L290 280 H160 Z" fill="#6b7280"/>
-    <path d="M250 280 V120 Q250 90 220 80" fill="none" stroke="#6b7280" stroke-width="18"/>
-    <rect x="160" y="40" width="22" height="70" fill="#4b5563" transform="rotate(-20 171 75)"/>
-    <rect x="186" y="110" width="30" height="40" fill="#4b5563"/><rect x="192" y="150" width="18" height="30" fill="#374151"/>
-    <rect x="130" y="200" width="140" height="10" fill="#4b5563"/><rect x="160" y="193" width="60" height="7" fill="rgba(120,180,240,.5)" stroke="var(--ink2)"/>
-    <line x1="140" y1="196" x2="165" y2="196" stroke="#222" stroke-width="3"/><line x1="235" y1="196" x2="260" y2="196" stroke="#222" stroke-width="3"/>
-    <ellipse cx="201" cy="250" rx="18" ry="6" fill="#f2c94c" stroke="#b08d1a"/><circle cx="262" cy="165" r="14" fill="#9ca3af"/><circle cx="262" cy="200" r="9" fill="#9ca3af"/>
-    ${D.lab(170, 50, 'eyepiece lens', 90, 40, 'end')}${D.lab(201, 165, 'objective lens', 90, 140, 'end')}${D.lab(140, 205, 'stage', 90, 205, 'end')}${D.lab(190, 196, 'slide', 90, 175, 'end')}${D.lab(201, 250, 'lamp', 90, 255, 'end')}
-    ${D.lab(262, 165, 'coarse focus', 300, 150)}${D.lab(262, 200, 'fine focus', 300, 210)}${D.lab(245, 196, 'stage clips', 300, 180)}
-    ${D.t(560, 24, 'Preparing an onion slide', { b: 1 })}
-    <rect x="440" y="200" width="240" height="40" fill="rgba(120,180,240,.25)" stroke="var(--ink2)" stroke-width="2"/>
-    <rect x="530" y="207" width="70" height="26" fill="rgba(230,170,60,.35)"/>
-    <line x1="520" y1="150" x2="605" y2="198" stroke="var(--ink2)" stroke-width="2.5"/><line x1="520" y1="150" x2="480" y2="110" stroke="#888" stroke-width="4"/>
-    ${D.lab(565, 220, 'onion epidermis + drop of iodine', 560, 280, 'middle')}${D.lab(560, 172, 'cover slip lowered at an angle (no air bubbles)', 470, 80)}${D.lab(480, 110, 'mounted needle', 430, 95, 'end')}
-    ${D.t(560, 320, 'Start on the lowest-power objective', { c: 'ink2', s: 14 })}`, 330, 'Light microscope and slide preparation'),
-  rpB: () => wrapSvg(`
-    ${D.t(220, 24, 'Agar plate after 48 hours', { b: 1 })}
-    <circle cx="220" cy="175" r="130" fill="rgba(230,210,140,.45)" stroke="var(--ink2)" stroke-width="3"/>
-    <circle cx="220" cy="175" r="118" fill="rgba(200,180,110,.35)"/>
-    ${[[160, 120, 34, 'A'], [285, 125, 22, 'B'], [175, 235, 12, 'C'], [280, 235, 0, 'control']].map(([X, Y, r, l]) => `${r ? `<circle cx="${X}" cy="${Y}" r="${r}" fill="var(--canvas-bg)" stroke="#bbb" stroke-dasharray="3 3"/>` : ''}<circle cx="${X}" cy="${Y}" r="8" fill="#fff" stroke="var(--ink2)" stroke-width="1.5"/>${D.t(X, Y + (r || 8) + 16, l, { s: 13 })}`).join('')}
-    <line x1="110" y1="60" x2="160" y2="60" stroke="#888" stroke-width="10"/><line x1="280" y1="290" x2="330" y2="290" stroke="#888" stroke-width="10"/>
-    ${D.lab(180, 80, 'clear zone: bacteria killed', 380, 70)}${D.lab(130, 175, 'lawn of bacteria on agar', 380, 175)}${D.lab(140, 60, 'tape in a few strips: not sealed', 380, 40)}
-    ${D.t(560, 120, 'Area of clear zone = πr²', { b: 1, s: 17, a: 'start' })}${D.t(560, 150, 'r = diameter ÷ 2', { a: 'start' })}
-    ${D.t(560, 200, 'Incubate at 25 °C', { a: 'start' })}${D.t(560, 222, '(pathogens less likely to grow)', { a: 'start', s: 13, c: 'ink2' })}
-    ${D.t(560, 260, 'Sterilise the loop in a flame', { a: 'start' })}${D.t(560, 282, 'and let it cool first', { a: 'start', s: 13, c: 'ink2' })}`, 330, 'Agar plate with antiseptic discs and clear zones'),
-  rpO: () => wrapSvg(`
-    ${D.t(250, 24, 'Potato cylinders in different solutions', { b: 1 })}
-    ${[0, .2, .4, .6, .8, 1].map((c, i) => `${G.tube(60 + i * 75, 60, 170, 120, `rgba(80,150,230,${.15 + c * .35})`)}<rect x="${68 + i * 75}" y="${130 + (i < 2 ? -6 : 0)}" width="14" height="${i < 2 ? 62 : 50 - i * 3}" fill="#e8d38a" stroke="#a68a2a"/>${D.t(75 + i * 75, 255, c.toFixed(1), { s: 14 })}`).join('')}
-    ${D.t(250, 280, 'Sugar concentration (mol/dm³)', { s: 14, c: 'ink2' })}
-    <g transform="translate(520 40)"><line x1="0" y1="140" x2="210" y2="140" stroke="var(--ink2)" stroke-width="1.5"/><line x1="0" y1="10" x2="0" y2="250" stroke="var(--ink2)" stroke-width="1.5"/>
-    <polyline points="10,40 50,90 90,130 130,165 170,195 205,215" fill="none" stroke="var(--elec)" stroke-width="3"/>
-    <circle cx="98" cy="140" r="5" fill="var(--quant)"/>${D.t(105, 30, '% change in mass', { s: 13, a: 'middle' })}${D.t(105, 272, 'concentration', { s: 13 })}
-    ${D.t(8, 185, 'crosses zero: same', { s: 12, a: 'start', c: 'ink2' })}${D.t(8, 200, 'concentration as', { s: 12, a: 'start', c: 'ink2' })}${D.t(8, 215, 'inside the cells', { s: 12, a: 'start', c: 'ink2' })}</g>
-    ${D.t(250, 315, '% change = (final − initial) ÷ initial × 100', { s: 14, b: 1 })}`, 330, 'Osmosis practical set-up and graph'),
-  rpF: () => wrapSvg(`
-    ${[['Benedict\'s (sugars)', 'heat in a water bath', 'rgba(60,110,220,.6)', 'rgba(200,80,30,.8)', 'blue → green → yellow → brick red'], ['Biuret (protein)', 'no heating', 'rgba(60,110,220,.6)', 'rgba(140,60,170,.75)', 'blue → purple']].map(([n, h, a, b, s], i) => `
-      ${D.t(150 + i * 270, 26, n, { b: 1 })}${G.tube(95 + i * 270, 50, 150, 80, a)}${G.tube(175 + i * 270, 50, 150, 80, b)}
-      ${D.t(110 + i * 270, 225, 'before', { s: 13 })}${D.t(190 + i * 270, 225, 'positive', { s: 13 })}${D.t(150 + i * 270, 250, s, { s: 13, c: 'ink2' })}${D.t(150 + i * 270, 270, '(' + h + ')', { s: 12, c: 'ink2' })}`).join('')}
-    ${D.t(650, 26, 'Iodine (starch)', { b: 1 })}${G.tile(570, 60, ['rgba(200,120,40,.8)', 'rgba(20,20,60,.9)'])}${D.t(588, 140, 'negative', { s: 12, a: 'end' })}${D.t(642, 140, 'positive', { s: 12, a: 'start' })}
-    ${D.t(650, 170, 'orange-brown → blue-black', { s: 13, c: 'ink2' })}
-    ${D.t(650, 230, 'First: grind food with', { s: 13, c: 'ink2' })}${D.t(650, 248, 'distilled water and filter', { s: 13, c: 'ink2' })}`, 300, 'Food test colour changes'),
-  rpA: () => wrapSvg(`
-    ${D.t(180, 24, 'Water bath at 35 °C', { b: 1 })}
-    ${G.beaker(60, 90, 240, 170, 130, 'rgba(80,150,230,.25)')}${G.tube(110, 60, 170, 90, 'rgba(240,240,240,.7)')}${G.tube(170, 60, 170, 90, 'rgba(200,220,255,.6)')}${G.tube(230, 60, 170, 90, 'rgba(255,240,200,.7)')}
-    ${D.t(125, 285, 'starch', { s: 13 })}${D.t(185, 285, 'amylase', { s: 13 })}${D.t(245, 285, 'buffer', { s: 13 })}${D.thermo(285, 40, 150)}
-    ${D.t(555, 24, 'Sample into iodine every 30 s', { b: 1 })}
-    ${G.tile(395, 60, ['rgba(20,20,60,.9)', 'rgba(20,20,60,.9)', 'rgba(50,40,80,.85)', 'rgba(120,80,60,.8)', 'rgba(200,120,40,.8)', 'rgba(200,120,40,.8)', 'rgba(200,120,40,.8)', 'rgba(200,120,40,.8)'])}
-    ${['30', '60', '90', '120', '150', '180', '210', '240'].map((s, i) => D.t(420 + i * 40, 135, s, { s: 12 })).join('')}${D.t(560, 155, 'time (s)', { s: 13, c: 'ink2' })}
-    ${D.t(560, 200, 'Stays orange from 150 s: all the starch is digested', { s: 14 })}
-    ${D.t(560, 250, 'Rate = 1000 ÷ time', { b: 1, s: 16 })}${D.t(560, 275, 'Repeat with buffers at different pH', { s: 13, c: 'ink2' })}`, 300, 'Amylase and pH practical'),
-  rpP: () => wrapSvg(`
-    <rect x="40" y="250" width="680" height="16" fill="#e8d38a" stroke="#a68a2a"/>${[0, 1, 2, 3, 4, 5].map(i => `<line x1="${516 - i * 71}" y1="250" x2="${516 - i * 71}" y2="240" stroke="var(--ink2)" stroke-width="2"/>${D.t(516 - i * 71, 285, i * 10 + ' cm', { s: 12 })}`).join('')}
-    <circle cx="160" cy="150" r="26" fill="rgba(242,201,76,.9)" stroke="#b08d1a" stroke-width="2"/><rect x="110" y="132" width="22" height="36" fill="#555"/><rect x="118" y="168" width="8" height="82" fill="#555"/>
-    ${G.beaker(330, 120, 90, 130, 110)}${G.tube(500, 50, 200, 160, 'rgba(80,150,230,.3)', 32)}
-    <path d="M516 230 V120" stroke="#3e7d3a" stroke-width="4"/>${[0, 1, 2, 3, 4].map(k => `<line x1="516" y1="${220 - k * 22}" x2="${516 + (k % 2 ? 14 : -14)}" y2="${210 - k * 22}" stroke="#4f9d4a" stroke-width="3"/>`).join('')}
-    ${[0, 1, 2, 3].map(k => `<circle cx="${516 + (k % 2 ? 3 : -3)}" cy="${110 - k * 14}" r="4" fill="#fff" stroke="var(--ink2)"/>`).join('')}
-    ${D.lab(160, 150, 'lamp', 110, 80, 'end')}${D.lab(375, 170, 'beaker of water absorbs heat', 300, 60, 'middle')}${D.lab(516, 180, 'pondweed', 570, 170)}${D.lab(520, 90, 'count O₂ bubbles per minute', 570, 40)}${D.lab(540, 215, 'sodium hydrogencarbonate', 570, 215)}${D.t(576, 236, 'solution (CO₂ source)', { a: 'start' })}
-    ${D.t(380, 320, 'distance from the lamp: measure with a metre ruler', { s: 14, c: 'ink2' })}`, 330, 'Photosynthesis practical with pondweed and lamp'),
-};
+const RPDIAG = {};
+/* ===== Practical apparatus drawings (one shared kit; two 380-wide halves: side by side on PC and paper, stacked on phones) ===== */
+const RK = (() => {
+  const INK = 'var(--ink)', I2 = 'var(--ink2)', WAT = 'rgba(90,160,235,.38)', RED = '#d23b2e';
+  let mc; const tw = (s, z, b) => { mc = mc || document.createElement('canvas').getContext('2d'); mc.font = `${b ? 700 : 400} ${z}px "Open Sans", Arial, sans-serif`; return mc.measureText(s).width; };
+  const defs = `<defs><linearGradient id="gm§"><stop offset="0" stop-color="#8a929d"/><stop offset=".4" stop-color="#d3d9e0"/><stop offset="1" stop-color="#7b838e"/></linearGradient><linearGradient id="gk§"><stop offset="0" stop-color="#3c434d"/><stop offset=".4" stop-color="#727c89"/><stop offset="1" stop-color="#343a43"/></linearGradient><linearGradient id="gw§" x2="0" y2="1"><stop offset="0" stop-color="#ddb67f"/><stop offset="1" stop-color="#b4854c"/></linearGradient><linearGradient id="gb§" x2="0" y2="1"><stop offset="0" stop-color="#b9c2cc"/><stop offset="1" stop-color="#8f99a5"/></linearGradient><linearGradient id="gc§" x2="0" y2="1"><stop offset="0" stop-color="#5a6473"/><stop offset="1" stop-color="#3b4350"/></linearGradient><linearGradient id="gf§" x2="0" y2="1"><stop offset="0" stop-color="#4b7ff0" stop-opacity=".25"/><stop offset="1" stop-color="#3d74ea" stop-opacity=".95"/></linearGradient><linearGradient id="gg§" x2="0" y2="1"><stop offset="0" stop-color="#a5cf86"/><stop offset="1" stop-color="#86b867"/></linearGradient><radialGradient id="gl§"><stop offset="0" stop-color="#fff6c9"/><stop offset="1" stop-color="#f5c842"/></radialGradient></defs>`;
+  const K = {
+    INK, I2, WAT, RED,
+    t: (x, y, s, o = {}) => `<text x="${x}" y="${y}" font-size="${o.s || 14.5}"${o.b ? ' font-weight="700"' : ''} fill="${o.c || INK}" text-anchor="${o.a || 'middle'}"${o.r ? ` transform="rotate(${o.r} ${x} ${y})"` : ''}>${s}</text>`,
+    h: (x, s) => K.t(x, 22, s, { b: 1, s: 16 }),
+    // label: text block with a leader line that always starts at the edge of the text, never through it
+    lab: (px, py, s, x, y, a = 'start', o = {}) => {
+      const L = Array.isArray(s) ? s : [s], z = o.s || 14.5, lh = z + 3, w = Math.max(...L.map(q => tw(q, z, o.b))), x0 = a === 'start' ? x : a === 'end' ? x - w : x - w / 2, x1 = x0 + w, h = lh * L.length, y0 = y - h / 2, y1 = y + h / 2;
+      let sx, sy; if (px < x0 - 4) { sx = x0 - 5; sy = y; } else if (px > x1 + 4) { sx = x1 + 5; sy = y; } else { sx = Math.max(x0 + 8, Math.min(x1 - 8, px)); sy = py < y ? y0 - 2 : y1 + 3; }
+      const c = o.c || INK, lc = o.lc || I2;
+      return `<line class="ld" x1="${px}" y1="${py}" x2="${sx.toFixed(1)}" y2="${sy.toFixed(1)}" stroke="${lc}" stroke-width="1.4"/><circle cx="${px}" cy="${py}" r="2.8" fill="${lc}"/>` + L.map((q, i) => K.t(x, +(y0 + lh * i + z * .98).toFixed(1), q, { a, s: z, c, b: o.b })).join('');
+    },
+    r: (x, y, w, h, f, o = {}) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${o.r || 0}" fill="${f}"${o.k ? ` stroke="${o.k}" stroke-width="${o.w || 1.5}"` : ''}${o.x || ''}/>`,
+    c: (x, y, r, f, k, w = 1.5) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"${k ? ` stroke="${k}" stroke-width="${w}"` : ''}/>`,
+    p: (d, f, k, w = 2, x = '') => `<path d="${d}" fill="${f || 'none'}"${k ? ` stroke="${k}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"` : ''}${x}/>`,
+    w: (d, c = INK) => K.p(d, 'none', c, 2.6),
+    beaker: (x, y, w, h, liq = 0, col = WAT) => `${liq ? `<path d="M${x + 1} ${y + h - liq} V${y + h - 8} Q${x + 1} ${y + h - 1} ${x + 9} ${y + h - 1} H${x + w - 9} Q${x + w - 1} ${y + h - 1} ${x + w - 1} ${y + h - 8} V${y + h - liq} Z" fill="${col}"/><line x1="${x + 2}" x2="${x + w - 2}" y1="${y + h - liq}" y2="${y + h - liq}" stroke="#fff" stroke-opacity=".7" stroke-width="1.5"/>` : ''}<path d="M${x - 5} ${y - 2} Q${x} ${y} ${x} ${y + 6} V${y + h - 8} Q${x} ${y + h} ${x + 8} ${y + h} H${x + w - 8} Q${x + w} ${y + h} ${x + w} ${y + h - 8} V${y + 6} Q${x + w} ${y} ${x + w + 5} ${y - 2}" fill="none" stroke="${I2}" stroke-width="2.4" stroke-linecap="round"/>`,
+    tube: (x, y, w, h, liq = 0, col = WAT) => { const R = w / 2, B = y + h - R, T = y + h - liq; return `<path d="M${x} ${y} V${B} A${R} ${R} 0 0 0 ${x + w} ${B} V${y} Z" fill="rgba(225,238,250,.25)"/>${liq ? `<path d="M${x + 1} ${T} V${B} A${R - 1} ${R - 1} 0 0 0 ${x + w - 1} ${B} V${T} Z" fill="${col}"/>` : ''}<path d="M${x - 3} ${y} H${x} V${B} A${R} ${R} 0 0 0 ${x + w} ${B} V${y} H${x + w + 3}" fill="none" stroke="${I2}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M${x + w * .22} ${y + 10} V${B - 4}" stroke="#fff" stroke-opacity=".55" stroke-width="2.4" stroke-linecap="round"/>`; },
+    conical: (cx, y, w, h, liq = 0, col = WAT) => { const n = w * .15, S = y + h * .3, B = y + h, hw = t => n + (w / 2 - n) * (t - S) / (B - S), T = B - liq; return `${liq ? `<path d="M${cx - hw(T) + 1} ${T} L${cx - w / 2 + 2} ${B - 1} H${cx + w / 2 - 2} L${cx + hw(T) - 1} ${T} Z" fill="${col}"/>` : ''}<path d="M${cx - n - 4} ${y} H${cx - n} V${S} L${cx - w / 2} ${B - 5} Q${cx - w / 2 - 1} ${B} ${cx - w / 2 + 5} ${B} H${cx + w / 2 - 5} Q${cx + w / 2 + 1} ${B} ${cx + w / 2} ${B - 5} L${cx + n} ${S} V${y} H${cx + n + 4}" fill="none" stroke="${I2}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>`; },
+    burner: (cx, y, h, f = 34) => `${K.p(`M${cx - 6} ${y} Q${cx - 11} ${y - f * .45} ${cx} ${y - f} Q${cx + 11} ${y - f * .45} ${cx + 6} ${y} Z`, 'url(#gf§)')}${K.p(`M${cx - 3} ${y} Q${cx - 5} ${y - f * .25} ${cx} ${y - f * .5} Q${cx + 5} ${y - f * .25} ${cx + 3} ${y} Z`, '#bfe0ff')}${K.r(cx - 7, y, 14, h - 8, 'url(#gm§)', { r: 1, k: '#5d6570', w: 1 })}${K.r(cx - 9, y + h - 22, 18, 9, '#c79a3a', { r: 2 })}${K.c(cx, y + h - 17.5, 2.4, '#4a3a14')}${K.p(`M${cx - 22} ${y + h} Q${cx - 20} ${y + h - 9} ${cx} ${y + h - 9} Q${cx + 20} ${y + h - 9} ${cx + 22} ${y + h} Z`, 'url(#gk§)')}`,
+    tripod: (cx, y, w, h) => `${K.p(`M${cx - w / 2 + 6} ${y + 4} L${cx - w / 2 - 3} ${y + h} M${cx + w / 2 - 6} ${y + 4} L${cx + w / 2 + 3} ${y + h}`, 'none', '#6d7580', 4)}${K.r(cx - w / 2, y, w, 4.5, '#6d7580', { r: 2 })}${K.r(cx - w / 2 + 6, y - 3, w - 12, 3, '#b9bec5')}`,
+    thermo: (x, y, h, f = .5) => `${K.r(x - 4, y, 8, h, '#f4f7fa', { r: 4, k: I2, w: 1.3 })}${K.r(x - 1.7, y + h * (1 - f), 3.4, h * f, RED)}${K.c(x, y + h, 6.5, RED, I2, 1)}`,
+    watch: (x, y, r) => `${K.r(x - 4, y - r - 9, 8, 9, 'url(#gm§)', { r: 1 })}${K.c(x, y, r, '#fbfcfd', '#4d5561', 3.5)}${[...Array(12)].map((_, i) => { const a = i * Math.PI / 6; return `<line x1="${(x + Math.sin(a) * (r - 5)).toFixed(1)}" y1="${(y - Math.cos(a) * (r - 5)).toFixed(1)}" x2="${(x + Math.sin(a) * (r - 8)).toFixed(1)}" y2="${(y - Math.cos(a) * (r - 8)).toFixed(1)}" stroke="#4d5561" stroke-width="1.3"/>`; }).join('')}${K.p(`M${x} ${y} L${x + r * .4} ${y - r * .45}`, 'none', RED, 2)}${K.c(x, y, 2.2, '#4d5561')}`,
+    stand: (x, y0, y1, bx, bw) => `${K.r(bx, y1, bw, 10, 'url(#gc§)', { r: 3 })}${K.r(x - 4, y0, 8, y1 - y0, 'url(#gm§)', { r: 2 })}`,
+    bal: (x, y, w, s) => `${K.r(x + w * .1, y - 7, w * .8, 6, 'url(#gm§)', { r: 3 })}${K.p(`M${x + 6} ${y} H${x + w - 6} L${x + w} ${y + 28} H${x} Z`, 'url(#gc§)')}${K.r(x + w / 2 - 36, y + 6, 72, 17, '#d8ecd0', { r: 3 })}${K.t(x + w / 2, y + 19.5, s, { b: 1, s: 13, c: '#1c2a1c' })}`,
+    rulerH: (x, y, w, n, f, o = {}) => `${K.r(x, y, w, o.h || 22, '#f5e4b3', { r: 2, k: '#a08c4f', w: 1.2 })}${[...Array(n + 1)].map((_, i) => { const X = x + 8 + i * (w - 16) / n, m = i % (o.m || 5) === 0; return `<line x1="${X}" x2="${X}" y1="${y}" y2="${y + (m ? 9 : 5)}" stroke="#5b4d22" stroke-width="1.2"/>${m && f ? K.t(X, y + 19, f(i), { s: 11, c: '#3c3315' }) : ''}`; }).join('')}`,
+    rulerV: (x, y, w, h, n, f, o = {}) => `${K.r(x, y, w, h, '#f5e4b3', { r: 2, k: '#a08c4f', w: 1.2 })}${[...Array(n + 1)].map((_, i) => { const Y = y + h - i * h / n, m = i % (o.m || 5) === 0; return `${i % n ? `<line x1="${x}" x2="${x + (m ? 9 : 5)}" y1="${Y}" y2="${Y}" stroke="#5b4d22" stroke-width="1.2"/>` : ''}${m && f ? K.t(x + w - 2, i === 0 ? Y - 2 : i === n ? Y + 10 : Y + 4, f(i), { s: 10.5, c: '#3c3315', a: 'end' }) : ''}`; }).join('')}`,
+    ar: (a, b, c, d, col = INK, w = 2, both) => { const L = Math.hypot(c - a, d - b), u = (c - a) / L, v = (d - b) / L, s = 9, q = 4.5, hd = (X, Y, m) => `<polygon points="${X.toFixed(1)},${Y.toFixed(1)} ${(X - m * u * s - v * q).toFixed(1)},${(Y - m * v * s + u * q).toFixed(1)} ${(X - m * u * s + v * q).toFixed(1)},${(Y - m * v * s - u * q).toFixed(1)}" fill="${col}"/>`; return `<line x1="${both ? a + u * s : a}" y1="${both ? b + v * s : b}" x2="${c - u * s}" y2="${d - v * s}" stroke="${col}" stroke-width="${w}"/>${hd(c, d, 1)}${both ? hd(a, b, -1) : ''}`; },
+    ax: (x, y, w, h, xl, yl, off = 14) => `<path d="M${x} ${y} V${y + h} H${x + w}" fill="none" stroke="${I2}" stroke-width="1.8"/>${K.t(x + w / 2, y + h + 24, xl, { s: 14 })}${K.t(x - off, y + h / 2, yl, { s: 14, r: -90 })}`,
+    m: (x, y, l, r = 17) => `${K.c(x, y, r, 'var(--panel)', INK, 2.6)}${K.t(x, y + 6, l, { b: 1, s: 17 })}`,
+    cell: (x, y) => `<line x1="${x - 5}" x2="${x - 5}" y1="${y - 17}" y2="${y + 17}" stroke="${INK}" stroke-width="2.6"/><line x1="${x + 5}" x2="${x + 5}" y1="${y - 9}" y2="${y + 9}" stroke="${INK}" stroke-width="5"/>`,
+    res: (x, y, w = 46) => K.r(x - w / 2, y - 9, w, 18, 'var(--panel)', { k: INK, w: 2.6 }),
+    box: (x, y, w, h, L) => `${K.r(x, y, w, h, 'var(--panel)', { r: 8, k: I2, w: 1.5 })}${L.map((q, i) => K.t(x + w / 2, y + 20 + i * 18, q[0] === '*' ? q.slice(1) : q, { b: q[0] === '*', s: 14 })).join('')}`,
+    bub: a => a.map(([x, y, r]) => K.c(x, y, r, 'rgba(255,255,255,.75)', I2, 1.1)).join(''),
+    // a limb: thick rounded stroke with an outline
+    limb: (d, w, c, o = '#00000040') => K.p(d, 'none', o, w + 2.4) + K.p(d, 'none', c, w),
+  };
+  K.make = (A, B, h, lbl) => {
+    const one = (vb, inner, cls, id) => `<svg class="${cls}" viewBox="${vb}" role="img" aria-label="${lbl}">${(defs + inner).replaceAll('§', id)}</svg>`, bh = typeof h === 'number' ? [h, h] : h, H = Math.max(...bh);
+    return `<div class="stage rpfig" style="margin-bottom:14px">${one(`0 0 780 ${H}`, `<g>${A}</g><g transform="translate(400 0)">${B}</g>`, 'rpw', 'w')}${one(`-4 0 388 ${bh[0] + bh[1] + 14}`, `<g>${A}</g><line x1="20" x2="360" y1="${bh[0] + 4}" y2="${bh[0] + 4}" stroke="var(--line)" stroke-width="1.5"/><g transform="translate(0 ${bh[0] + 14})">${B}</g>`, 'rps', 's')}</div>`;
+  };
+  return K;
+})();
+{ const st = document.createElement('style'); st.textContent = '.rpfig .rps{display:none!important}.rpfig svg{min-width:0!important;max-width:1000px;margin:0 auto}@media (max-width:600px){.rpfig .rpw{display:none!important}.rpfig .rps{display:block!important}}'; document.head.appendChild(st); }
+
+Object.assign(RPDIAG, (K => ({
+  rpM: () => K.make(`${K.h(190, 'Light microscope')}
+    ${K.p('M122 312 Q124 296 146 296 H254 Q268 296 270 312 Z', 'url(#gc§)')}
+    ${K.p('M240 298 V150 Q240 98 196 98', 'none', '#4d5561', 19)}${K.p('M240 298 V150 Q240 98 196 98', 'none', '#79828f', 14)}
+    <g transform="rotate(-32 188 96)">${K.r(176, 38, 24, 54, 'url(#gm§)', { r: 3, k: '#5d6570', w: 1 })}${K.r(173, 30, 30, 13, 'url(#gk§)', { r: 3 })}</g>
+    ${K.r(166, 82, 46, 32, 'url(#gk§)', { r: 8 })}${K.r(172, 114, 32, 10, 'url(#gm§)', { r: 2 })}
+    <g transform="rotate(28 188 118)">${K.r(182, 124, 12, 22, 'url(#gm§)', { r: 2, k: '#5d6570', w: 1 })}</g>${K.p('M179 124 H197 V148 L193 166 H183 L179 148 Z', 'url(#gm§)', '#5d6570', 1)}${K.r(179, 137, 18, 4, '#3b82c4')}
+    ${K.p('M176 262 L183 200 H193 L200 262 Z', '#ffe58a', null, 0, ' opacity=".45"')}
+    ${K.r(130, 188, 104, 10, 'url(#gk§)', { r: 2 })}${K.r(156, 183, 62, 5, 'rgba(150,200,240,.8)', { k: '#4a79a3', w: 1 })}${K.p('M138 186 L164 181 M232 186 L210 181', 'none', '#2b3038', 3)}
+    ${K.p('M168 296 V276 Q168 262 188 262 Q208 262 208 276 V296 Z', 'url(#gk§)')}<ellipse cx="188" cy="266" rx="14" ry="5" fill="url(#gl§)"/>
+    ${K.c(240, 226, 15, 'url(#gm§)', '#5d6570')}${K.c(240, 258, 9, 'url(#gm§)', '#5d6570')}
+    ${K.lab(146, 48, 'eyepiece lens', 106, 48, 'end')}${K.lab(184, 154, 'objective lens', 106, 140, 'end')}${K.lab(164, 185, 'slide', 106, 172, 'end')}${K.lab(136, 194, 'stage', 106, 204, 'end')}${K.lab(180, 267, 'lamp', 106, 262, 'end')}
+    ${K.lab(224, 184, 'stage clips', 282, 178)}${K.lab(248, 226, 'coarse focus', 282, 222)}${K.lab(245, 258, 'fine focus', 282, 262)}`,
+  `${K.h(190, 'Preparing an onion slide')}
+    ${K.p('M150 238 Q160 224 196 224 Q240 224 250 238 Z', 'rgba(196,120,40,.6)')}${K.r(158, 233, 82, 5, '#e7c9dd', { k: '#a97895', w: 1 })}
+    ${K.r(60, 238, 260, 10, 'rgba(150,200,240,.65)', { r: 1, k: '#4a79a3', w: 1.4 })}
+    ${K.p('M262 236 L140 176', 'none', '#4a79a3', 5)}${K.p('M262 236 L140 176', 'none', '#cfe6f8', 2.4)}
+    ${K.limb('M64 92 L104 136', 9, '#c48a4a')}${K.p('M106 138 L146 182', 'none', '#7b838e', 3)}
+    ${K.p('M286 176 Q292 206 276 226', 'none', K.I2, 1.6)}<polygon points="272,233 273,221 282,227" fill="${K.I2}"/>
+    ${K.lab(88, 118, 'mounted needle', 128, 96)}${K.lab(200, 205, ['cover slip lowered at an', 'angle: no air bubbles'], 196, 148)}
+    ${K.lab(198, 236, ['onion epidermis in', 'a drop of iodine'], 150, 282, 'middle')}${K.lab(300, 245, 'glass slide', 302, 276, 'middle')}
+    ${K.t(190, 320, 'Start on the lowest-power objective', { c: K.I2, s: 14 })}`, 330, 'Light microscope and slide preparation'),
+  rpB: () => K.make(`${K.h(150, 'Agar plate after 48 hours')}
+    ${K.c(128, 182, 114, 'rgba(200,215,225,.35)', K.I2, 2.4)}${K.c(128, 182, 105, '#e6d39a', '#c3ac68')}
+    ${[[88, 135, 36, 'A'], [176, 138, 25, 'B'], [88, 232, 14, 'C'], [156, 220, 0, 'control']].map(([X, Y, r, l]) => `${r ? K.c(X, Y, r, '#fbf7ea', '#c3ac68', 1) : ''}${K.c(X, Y, 8, '#fff', '#555')}${K.t(X, Y + (r || 8) + 15, l, { s: 13, c: '#2b2413' })}`).join('')}
+    ${[[207, 261, 45], [49, 103, 45]].map(([x, y, a]) => `<g transform="rotate(${a} ${x} ${y})">${K.r(x - 16, y - 7, 32, 14, 'rgba(150,158,168,.85)', { k: '#7b838e', w: 1 })}</g>`).join('')}
+    ${K.lab(190, 128, ['clear zone:', 'bacteria killed'], 262, 84)}${K.lab(218, 188, ['lawn of', 'bacteria'], 262, 184)}${K.lab(212, 266, ['strips of tape:', 'not sealed'], 262, 282)}`,
+  `${K.h(190, 'Measure each clear zone')}
+    ${K.r(80, 40, 220, 134, '#e6d39a', { r: 8, k: '#c3ac68' })}${K.c(190, 96, 50, '#fbf7ea', '#c3ac68')}${K.c(190, 96, 12, '#fff', '#555')}
+    <path d="M140 96 V152 M240 96 V152" stroke="#6b5d2c" stroke-width="1" stroke-dasharray="3 3"/>${K.ar(140, 148, 240, 148, '#2b2413', 1.8, 1)}${K.t(190, 167, 'diameter', { s: 13, c: '#2b2413' })}
+    ${K.t(190, 204, 'Area of clear zone = πr²', { b: 1, s: 17 })}${K.t(190, 228, 'r = diameter ÷ 2')}
+    ${K.t(190, 262, 'Incubate at 25 °C: pathogens are less likely to grow', { s: 13.5, c: K.I2 })}${K.t(190, 284, 'Sterilise the loop in a flame, then let it cool', { s: 13.5, c: K.I2 })}`, 310, 'Agar plate with antiseptic discs and clear zones'),
+  rpO: () => K.make(`${K.h(190, 'Potato cylinders in sugar solutions')}
+    ${[0, .2, .4, .6, .8, 1].map((c, i) => { const x = 30 + i * 58, h = 66 - i * 4.4; return `${K.tube(x, 56, 30, 172, 118, `rgba(80,150,230,${.16 + c * .4})`)}${K.r(x + 8, 222 - h, 14, h, '#ecd893', { r: 2, k: '#a68a2a' })}${K.t(x + 15, 248, c.toFixed(1), { s: 14 })}`; }).join('')}
+    ${K.t(190, 270, 'sugar concentration (mol/dm³)', { s: 14, c: K.I2 })}${K.t(190, 300, '% change = (final − initial) ÷ initial × 100', { s: 14, b: 1 })}`,
+  `${K.h(200, 'Graph of the results')}${K.ax(66, 44, 290, 226, 'sugar concentration (mol/dm³)', '% change in mass', 30)}
+    <line x1="66" x2="356" y1="150" y2="150" stroke="${K.I2}" stroke-width="1.4" stroke-dasharray="5 4"/>${K.t(60, 155, '0', { a: 'end', s: 13 })}
+    ${K.p('M66 72 C110 100 140 124 182 150 S290 222 346 240', 'none', 'var(--elec)', 3)}${K.lab(182, 150, ['crosses zero: same', 'concentration as', 'inside the cells'], 220, 92)}${K.c(182, 150, 5, 'var(--quant)')}
+    ${K.t(78, 60, 'gains water', { a: 'start', s: 13, c: K.I2 })}${K.t(170, 250, 'loses water', { a: 'middle', s: 13, c: K.I2 })}`, 310, 'Osmosis practical set-up and graph'),
+  rpF: () => K.make(`${K.h(95, "Benedict's (sugars)")}${K.h(285, 'Biuret (protein)')}
+    ${[[95, '#cf5b2a', ['blue → green →', 'yellow → brick red'], 'heat in a water bath'], [285, '#9a55b5', ['blue → purple'], 'no heating']].map(([X, b, L, n]) => `${K.tube(X - 57, 46, 32, 150, 84, 'rgba(70,130,235,.75)')}${K.tube(X + 25, 46, 32, 150, 84, b)}${K.ar(X - 16, 120, X + 16, 120, K.I2)}${K.t(X - 41, 216, 'before', { s: 13.5 })}${K.t(X + 41, 216, 'positive', { s: 13.5 })}${L.map((q, i) => K.t(X, 244 + i * 18, q, { b: 1, s: 14 })).join('')}${K.t(X, 244 + L.length * 18 + 4, n, { s: 13.5, c: K.I2 })}`).join('')}`,
+  `${K.h(95, 'Iodine (starch)')}${K.h(285, 'First: food solution')}
+    ${K.r(27, 78, 136, 74, '#fbfcfd', { r: 7, k: '#8a929d', w: 2 })}${K.c(61, 115, 22, '#d08a3a', '#b9bec5')}${K.c(129, 115, 22, '#1d1d4a', '#b9bec5')}${K.t(61, 176, 'negative', { s: 13.5 })}${K.t(129, 176, 'positive', { s: 13.5 })}${K.t(95, 216, 'orange-brown', { b: 1, s: 14 })}${K.t(95, 234, '→ blue-black', { b: 1, s: 14 })}
+    ${K.limb('M316 66 L288 128', 13, '#e9e4da', '#8d8778')}${K.p('M236 118 H334 Q332 178 285 178 Q238 178 236 118 Z', '#f3efe6', '#8d8778', 2)}${K.p('M247 136 H323 Q312 167 285 167 Q258 167 247 136 Z', '#b9cf8e')}${K.r(262, 178, 46, 8, '#d9d3c4', { r: 2, k: '#8d8778' })}
+    ${K.t(285, 216, 'Grind the food with', { s: 14 })}${K.t(285, 234, 'distilled water,', { s: 14 })}${K.t(285, 252, 'then filter', { s: 14 })}`, 300, 'Food test colour changes'),
+  rpA: () => K.make(`${K.h(190, 'Water bath at 35 °C')}
+    ${K.beaker(34, 104, 312, 164, 124, 'rgba(90,160,235,.28)')}${[[70, 'starch', 'rgba(235,235,235,.95)'], [150, 'amylase', 'rgba(250,240,205,.95)'], [230, 'pH buffer', 'rgba(190,215,250,.95)']].map(([x, n, c]) => `${K.tube(x, 74, 32, 170, 82, c)}${K.t(x + 16, 62, n, { s: 14 })}`).join('')}${K.thermo(312, 56, 180, .55)}
+    ${K.t(190, 290, 'Leave all three to reach 35 °C before mixing', { s: 14, c: K.I2 })}`,
+  `${K.h(190, 'Sample into iodine every 30 s')}
+    ${K.r(16, 44, 348, 66, '#fbfcfd', { r: 7, k: '#8a929d', w: 2 })}${['#1d1d4a', '#1d1d4a', '#3a3055', '#7c5540', '#d08a3a', '#d08a3a', '#d08a3a', '#d08a3a'].map((c, i) => K.c(43 + i * 42, 77, 17, c, '#b9bec5') + K.t(43 + i * 42, 130, (i + 1) * 30, { s: 13.5 })).join('')}
+    ${K.t(190, 150, 'time (s)', { s: 13.5, c: K.I2 })}${K.t(190, 184, 'Stays orange-brown from 150 s:', { s: 14.5 })}${K.t(190, 203, 'all the starch is digested')}
+    ${K.t(190, 240, 'Rate = 1000 ÷ time', { b: 1, s: 17 })}${K.t(190, 266, 'Repeat with buffers at different pH', { s: 14, c: K.I2 })}`, 305, 'Amylase and pH practical'),
+  rpP: () => K.make(`${K.h(190, 'Set-up')}
+    ${K.r(10, 250, 360, 12, 'url(#gw§)', { r: 2 })}
+    ${K.p('M75 116 L330 96 V240 L75 166 Z', '#ffe58a', null, 0, ' opacity=".28"')}
+    ${K.r(36, 240, 48, 10, 'url(#gc§)', { r: 3 })}${K.r(48, 150, 7, 92, 'url(#gm§)')}${K.p('M46 112 H64 L82 104 V178 L64 170 H46 Q38 141 46 112 Z', 'url(#gk§)')}${K.c(80, 141, 17, 'url(#gl§)', '#c99a1c')}
+    ${K.beaker(160, 130, 70, 120, 96)}${K.tube(288, 92, 34, 158, 128)}${K.p('M305 240 V140', 'none', '#3e7d3a', 3.5)}${[0, 1, 2, 3, 4, 5].map(k => K.p(`M305 ${232 - k * 16} q${k % 2 ? 6 : -6} -10 ${k % 2 ? 11 : -11} -9`, 'none', '#58a34f', 3.2)).join('')}${K.bub([[298, 128, 3.5], [303, 116, 3.5], [297, 106, 3]])}
+    ${K.ar(80, 280, 305, 280, K.INK, 1.8, 1)}<path d="M80 160 V288 M305 256 V288" stroke="${K.I2}" stroke-width="1" stroke-dasharray="3 3"/>${K.t(192, 302, 'distance: change this with a metre ruler', { s: 14 })}
+    ${K.lab(60, 112, 'lamp', 60, 74, 'middle')}${K.lab(196, 162, ['beaker of water', 'absorbs heat'], 190, 74, 'middle')}${K.lab(314, 158, 'pondweed', 318, 62, 'middle')}`,
+  `${K.h(190, 'Close-up of the pondweed')}
+    ${K.tube(56, 48, 78, 240, 196)}${K.p('M95 268 V122', 'none', '#3e7d3a', 6)}${[0, 1, 2, 3, 4, 5, 6].map(k => K.p(`M95 ${256 - k * 20} q${k % 2 ? 12 : -12} -20 ${k % 2 ? 24 : -24} -14`, 'none', '#58a34f', 5)).join('')}${K.bub([[90, 112, 5], [99, 102, 4], [92, 98, 3.5], [97, 82, 5], [91, 70, 4]])}
+    ${K.lab(101, 82, ['count the oxygen bubbles', 'given off in one minute'], 160, 82)}${K.lab(108, 180, 'pondweed', 160, 164)}${K.lab(126, 226, ['sodium hydrogencarbonate', 'solution (gives CO₂)'], 160, 226)}`, 315, 'Photosynthesis practical with pondweed and lamp'),
+}))(RK));
 
 /* ---- sims_core.js ---- */
 /* ===== simulation helpers ===== */
@@ -5178,8 +5233,8 @@ const RPS = [
       e: '<p>Beaker, lid with two graphite rods, low-voltage d.c. power supply, leads and crocodile clips, small test tubes, damp blue litmus paper, splints.</p><p><b>Gas tests:</b> hydrogen — burning splint, squeaky pop; oxygen — relights a glowing splint; chlorine — bleaches damp litmus paper.</p>',
       r: '<p><b>Risk:</b> chlorine is toxic — use low concentrations, work in a ventilated room and switch off as soon as the test is done. Wear eye protection. Copper compounds are harmful.</p>',
     },
-    tips: ['Copper forms as a pink-brown coating on the cathode.', 'Gases can be collected in a small test tube full of the solution placed over each electrode.', 'Halide ions (Cl<sup>−</sup>, Br<sup>−</sup>) give the halogen at the anode; otherwise oxygen forms.', 'Use inert electrodes (graphite) so the electrodes do not take part in the reaction.'],
-    method: ['Pour the solution into a beaker.', 'Put the lid on with the two graphite electrodes dipping into the solution.', 'Connect the electrodes to the d.c. power supply.', 'Fill two small test tubes with the solution and turn them upside down over the electrodes.', 'Switch on and observe what happens at each electrode.', 'Test any gases collected and record your observations.', 'Repeat with the other solutions.'],
+    tips: ['Copper forms as a pink-brown coating on the cathode.', 'To collect a gas, the electrode must come up through the base so that a small test tube full of the solution fits over it.', 'Halide ions (Cl<sup>−</sup>, Br<sup>−</sup>) give the halogen at the anode; otherwise oxygen forms.', 'Use inert electrodes (graphite) so the electrodes do not take part in the reaction.'],
+    method: ['Pour the solution into a beaker.', 'Put the lid on with the two graphite electrodes dipping into the solution.', 'Connect the electrodes to the d.c. power supply.', 'Switch on and observe what happens at each electrode.', 'Hold damp blue litmus paper near the anode: chlorine bleaches it.', 'To collect other gases, use electrodes that come up through the base, with a small test tube full of the solution over each one. Test each gas with a splint.', 'Repeat with the other solutions.'],
     quiz: [
       { q: 'Why are graphite electrodes used?', o: ['They are inert — they do not react', 'They are magnetic', 'They speed up the reaction', 'They are cheaper than plastic'], why: 'Inert electrodes do not take part in the reaction.' },
       { q: 'A gas forms at the anode that bleaches damp litmus paper. What is it?', o: ['Chlorine', 'Oxygen', 'Hydrogen', 'Carbon dioxide'], why: 'Chlorine bleaches litmus.' },
@@ -5548,40 +5603,101 @@ const G = {
   tripod: (x, y, w) => `<rect x="${x - w / 2}" y="${y}" width="${w}" height="5" fill="#888"/><line x1="${x - w / 2 + 6}" y1="${y + 5}" x2="${x - w / 2 - 6}" y2="${y + 70}" stroke="#666" stroke-width="4"/><line x1="${x + w / 2 - 6}" y1="${y + 5}" x2="${x + w / 2 + 6}" y2="${y + 70}" stroke="#666" stroke-width="4"/>`,
   conical: (x, y, s = 1, liq = 0, col = 'rgba(80,150,230,.3)') => `${liq ? `<path d="M${x - 46 * s + liq * .4} ${y + 80 * s - liq} L${x - 50 * s} ${y + 80 * s} H${x + 50 * s} L${x + 46 * s - liq * .4} ${y + 80 * s - liq} Z" fill="${col}"/>` : ''}<path d="M${x - 12 * s} ${y} V${y + 25 * s} L${x - 50 * s} ${y + 80 * s} H${x + 50 * s} L${x + 12 * s} ${y + 25 * s} V${y}" fill="none" stroke="var(--ink2)" stroke-width="3"/>`,
 };
-const RPDIAG = {
-  rpS: () => wrapSvg(`
-    ${D.t(130, 26, '1. React', { b: 1 })}${D.t(380, 26, '2. Filter', { b: 1 })}${D.t(630, 26, '3. Evaporate and crystallise', { b: 1 })}
-    ${G.beaker(90, 120, 80, 80, 45, 'rgba(60,110,200,.35)')}<rect x="112" y="186" width="34" height="8" fill="#222"/>${G.tripod(130, 205, 110)}<rect x="72" y="200" width="116" height="5" fill="#bbb"/>${G.flame(130, 236)}
-    <path d="M150 70 L120 112" stroke="#888" stroke-width="4"/><rect x="146" y="62" width="22" height="10" rx="2" fill="#222"/>
-    ${D.lab(130, 160, 'warm dilute acid', 200, 140)}${D.lab(150, 72, 'add copper(II) oxide', 190, 60)}${D.lab(130, 190, 'excess solid', 200, 175)}
-    <path d="M330 80 H430 L392 140 V170 H368 V140 Z" fill="none" stroke="var(--ink2)" stroke-width="3"/><path d="M340 84 H420 L380 136 Z" fill="#f4efe2"/><path d="M362 125 H398 L380 136 Z" fill="#222"/>
-    ${G.conical(380, 176, .9, 22, 'rgba(60,110,200,.35)')}${D.lab(400, 100, 'filter paper', 440, 70)}${D.lab(380, 250, 'filtrate: salt solution', 440, 300)}${D.lab(372, 130, 'excess oxide', 300, 120, 'end')}
-    <path d="M580 120 Q630 175 680 120" fill="rgba(60,110,200,.35)" stroke="var(--ink2)" stroke-width="3"/>${G.beaker(570, 128, 120, 72, 50)}${G.tripod(630, 205, 130)}${G.flame(630, 236)}
-    ${D.lab(610, 135, 'evaporating basin', 600, 70)}${D.lab(660, 190, 'water bath', 680, 255)}`, 330, 'Making a salt: reacting, filtering and evaporating'),
-  rpT: () => wrapSvg(`
-    <rect x="130" y="20" width="12" height="290" fill="#9aa1aa"/><rect x="110" y="300" width="160" height="12" fill="#9aa1aa"/><rect x="142" y="80" width="80" height="8" fill="#9aa1aa"/>
-    <rect x="220" y="30" width="22" height="200" fill="rgba(230,120,80,.18)" stroke="var(--ink2)" stroke-width="2.5"/>${[0, 1, 2, 3, 4, 5, 6, 7].map(i => `<line x1="220" y1="${45 + i * 22}" x2="230" y2="${45 + i * 22}" stroke="var(--ink2)" stroke-width="1.5"/>`).join('')}
-    <path d="M226 230 V245 L231 255 L236 245 V230" fill="none" stroke="var(--ink2)" stroke-width="2.5"/><rect x="236" y="234" width="16" height="6" fill="#555"/>
-    ${G.conical(231, 262, .6, 18, 'rgba(230,80,160,.35)')}<rect x="170" y="310" width="122" height="8" fill="#f5f5f5" stroke="var(--ink2)"/>
-    ${D.lab(242, 90, 'burette containing the acid', 300, 70)}${D.lab(250, 237, 'tap: drop by drop near the end point', 300, 215)}${D.lab(245, 300, 'conical flask: 25.0 cm³ alkali + indicator', 300, 275)}${D.lab(280, 314, 'white tile', 300, 322)}
-    <path d="M560 60 V200 M560 200 Q545 220 560 240 Q575 220 560 200" stroke="var(--ink2)" stroke-width="3" fill="rgba(80,150,230,.25)"/><circle cx="560" cy="50" r="14" fill="#c0392b"/><line x1="548" y1="130" x2="572" y2="130" stroke="var(--ink2)" stroke-width="2"/>
-    ${D.lab(560, 130, 'pipette: fill to the line', 590, 160)}${D.t(590, 186, '(25.0 cm³)', { a: 'start' })}${D.lab(560, 50, 'pipette filler', 590, 40)}${D.t(330, 22, 'Read the burette at eye level, at the bottom of the meniscus', { c: 'ink2', a: 'start', s: 14 })}`, 330, 'Titration apparatus'),
-  rpE: () => wrapSvg(`
-    ${G.beaker(230, 110, 300, 190, 150, 'rgba(60,110,200,.3)')}<rect x="220" y="100" width="320" height="12" fill="#c9b48a"/>
-    <rect x="300" y="60" width="18" height="200" fill="#4a4f57"/><rect x="442" y="60" width="18" height="200" fill="#4a4f57"/>
-    <path d="M286 280 V170 Q309 150 332 170 V280" fill="rgba(255,255,255,.35)" stroke="var(--ink2)" stroke-width="2.5"/><path d="M428 280 V170 Q451 150 474 170 V280" fill="rgba(255,255,255,.35)" stroke="var(--ink2)" stroke-width="2.5"/>
-    <circle cx="309" cy="210" r="4" fill="none" stroke="var(--ink2)"/><circle cx="313" cy="230" r="3" fill="none" stroke="var(--ink2)"/><circle cx="451" cy="215" r="4" fill="none" stroke="var(--ink2)"/>
-    ${D.w([[309, 60], [309, 30], [350, 30]])}${D.w([[451, 60], [451, 30], [410, 30]])}<rect x="350" y="12" width="60" height="36" rx="6" fill="#4a5263"/>${D.t(380, 35, 'd.c.', { c: 'canvas-bg', b: 1 })}
-    ${D.t(309, 52, '−', { b: 1, s: 22 })}${D.t(451, 52, '+', { b: 1, s: 22 })}
-    ${D.lab(300, 140, 'cathode (−), graphite', 200, 130, 'end')}${D.lab(460, 140, 'anode (+), graphite', 560, 130)}${D.lab(286, 230, 'test tube to collect gas', 200, 250, 'end')}${D.lab(474, 260, 'electrolyte (aqueous solution)', 560, 270)}
-    ${D.t(380, 322, 'Tests: hydrogen — squeaky pop · oxygen — relights a glowing splint · chlorine — bleaches damp litmus', { c: 'ink2', s: 14 })}`, 330, 'Electrolysis apparatus'),
-  rpH: () => wrapSvg(`
-    ${G.beaker(250, 120, 180, 180)}<path d="M275 130 L290 290 H390 L405 130" fill="#f7f7f2" stroke="var(--ink2)" stroke-width="3"/><path d="M290 200 L292 288 H388 L390 200 Z" fill="rgba(80,150,230,.3)"/>
-    <rect x="268" y="118" width="144" height="12" rx="3" fill="#e9e6dc" stroke="var(--ink2)" stroke-width="2"/>${D.thermo(360, 40, 220)}
-    <path d="M560 70 V240 H600 V70" fill="rgba(80,150,230,.3)" stroke="var(--ink2)" stroke-width="3"/>${[0, 1, 2, 3, 4, 5].map(i => `<line x1="560" y1="${100 + i * 25}" x2="572" y2="${100 + i * 25}" stroke="var(--ink2)"/>`).join('')}
-    ${D.lab(278, 200, 'polystyrene cup', 180, 190, 'end')}${D.lab(300, 124, 'lid', 180, 110, 'end')}${D.lab(360, 70, 'thermometer', 430, 50)}${D.lab(252, 260, 'beaker (stops the cup falling over)', 240, 318, 'end')}${D.lab(340, 260, 'acid + alkali', 470, 230)}${D.t(580, 262, 'measuring cylinder', { c: 'ink2' })}${D.t(580, 280, '(alkali)', { c: 'ink2' })}
-    ${D.t(380, 22, 'Record the starting temperature and the highest temperature after each addition', { c: 'ink2', s: 14 })}`, 330, 'Temperature change apparatus'),
-};
+const RPDIAG = {};
+/* ===== Practical apparatus drawings (one shared kit; two 380-wide halves: side by side on PC and paper, stacked on phones) ===== */
+const RK = (() => {
+  const INK = 'var(--ink)', I2 = 'var(--ink2)', WAT = 'rgba(90,160,235,.38)', RED = '#d23b2e';
+  let mc; const tw = (s, z, b) => { mc = mc || document.createElement('canvas').getContext('2d'); mc.font = `${b ? 700 : 400} ${z}px "Open Sans", Arial, sans-serif`; return mc.measureText(s).width; };
+  const defs = `<defs><linearGradient id="gm§"><stop offset="0" stop-color="#8a929d"/><stop offset=".4" stop-color="#d3d9e0"/><stop offset="1" stop-color="#7b838e"/></linearGradient><linearGradient id="gk§"><stop offset="0" stop-color="#3c434d"/><stop offset=".4" stop-color="#727c89"/><stop offset="1" stop-color="#343a43"/></linearGradient><linearGradient id="gw§" x2="0" y2="1"><stop offset="0" stop-color="#ddb67f"/><stop offset="1" stop-color="#b4854c"/></linearGradient><linearGradient id="gb§" x2="0" y2="1"><stop offset="0" stop-color="#b9c2cc"/><stop offset="1" stop-color="#8f99a5"/></linearGradient><linearGradient id="gc§" x2="0" y2="1"><stop offset="0" stop-color="#5a6473"/><stop offset="1" stop-color="#3b4350"/></linearGradient><linearGradient id="gf§" x2="0" y2="1"><stop offset="0" stop-color="#4b7ff0" stop-opacity=".25"/><stop offset="1" stop-color="#3d74ea" stop-opacity=".95"/></linearGradient><linearGradient id="gg§" x2="0" y2="1"><stop offset="0" stop-color="#a5cf86"/><stop offset="1" stop-color="#86b867"/></linearGradient><radialGradient id="gl§"><stop offset="0" stop-color="#fff6c9"/><stop offset="1" stop-color="#f5c842"/></radialGradient></defs>`;
+  const K = {
+    INK, I2, WAT, RED,
+    t: (x, y, s, o = {}) => `<text x="${x}" y="${y}" font-size="${o.s || 14.5}"${o.b ? ' font-weight="700"' : ''} fill="${o.c || INK}" text-anchor="${o.a || 'middle'}"${o.r ? ` transform="rotate(${o.r} ${x} ${y})"` : ''}>${s}</text>`,
+    h: (x, s) => K.t(x, 22, s, { b: 1, s: 16 }),
+    // label: text block with a leader line that always starts at the edge of the text, never through it
+    lab: (px, py, s, x, y, a = 'start', o = {}) => {
+      const L = Array.isArray(s) ? s : [s], z = o.s || 14.5, lh = z + 3, w = Math.max(...L.map(q => tw(q, z, o.b))), x0 = a === 'start' ? x : a === 'end' ? x - w : x - w / 2, x1 = x0 + w, h = lh * L.length, y0 = y - h / 2, y1 = y + h / 2;
+      let sx, sy; if (px < x0 - 4) { sx = x0 - 5; sy = y; } else if (px > x1 + 4) { sx = x1 + 5; sy = y; } else { sx = Math.max(x0 + 8, Math.min(x1 - 8, px)); sy = py < y ? y0 - 2 : y1 + 3; }
+      const c = o.c || INK, lc = o.lc || I2;
+      return `<line class="ld" x1="${px}" y1="${py}" x2="${sx.toFixed(1)}" y2="${sy.toFixed(1)}" stroke="${lc}" stroke-width="1.4"/><circle cx="${px}" cy="${py}" r="2.8" fill="${lc}"/>` + L.map((q, i) => K.t(x, +(y0 + lh * i + z * .98).toFixed(1), q, { a, s: z, c, b: o.b })).join('');
+    },
+    r: (x, y, w, h, f, o = {}) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${o.r || 0}" fill="${f}"${o.k ? ` stroke="${o.k}" stroke-width="${o.w || 1.5}"` : ''}${o.x || ''}/>`,
+    c: (x, y, r, f, k, w = 1.5) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"${k ? ` stroke="${k}" stroke-width="${w}"` : ''}/>`,
+    p: (d, f, k, w = 2, x = '') => `<path d="${d}" fill="${f || 'none'}"${k ? ` stroke="${k}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"` : ''}${x}/>`,
+    w: (d, c = INK) => K.p(d, 'none', c, 2.6),
+    beaker: (x, y, w, h, liq = 0, col = WAT) => `${liq ? `<path d="M${x + 1} ${y + h - liq} V${y + h - 8} Q${x + 1} ${y + h - 1} ${x + 9} ${y + h - 1} H${x + w - 9} Q${x + w - 1} ${y + h - 1} ${x + w - 1} ${y + h - 8} V${y + h - liq} Z" fill="${col}"/><line x1="${x + 2}" x2="${x + w - 2}" y1="${y + h - liq}" y2="${y + h - liq}" stroke="#fff" stroke-opacity=".7" stroke-width="1.5"/>` : ''}<path d="M${x - 5} ${y - 2} Q${x} ${y} ${x} ${y + 6} V${y + h - 8} Q${x} ${y + h} ${x + 8} ${y + h} H${x + w - 8} Q${x + w} ${y + h} ${x + w} ${y + h - 8} V${y + 6} Q${x + w} ${y} ${x + w + 5} ${y - 2}" fill="none" stroke="${I2}" stroke-width="2.4" stroke-linecap="round"/>`,
+    tube: (x, y, w, h, liq = 0, col = WAT) => { const R = w / 2, B = y + h - R, T = y + h - liq; return `<path d="M${x} ${y} V${B} A${R} ${R} 0 0 0 ${x + w} ${B} V${y} Z" fill="rgba(225,238,250,.25)"/>${liq ? `<path d="M${x + 1} ${T} V${B} A${R - 1} ${R - 1} 0 0 0 ${x + w - 1} ${B} V${T} Z" fill="${col}"/>` : ''}<path d="M${x - 3} ${y} H${x} V${B} A${R} ${R} 0 0 0 ${x + w} ${B} V${y} H${x + w + 3}" fill="none" stroke="${I2}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M${x + w * .22} ${y + 10} V${B - 4}" stroke="#fff" stroke-opacity=".55" stroke-width="2.4" stroke-linecap="round"/>`; },
+    conical: (cx, y, w, h, liq = 0, col = WAT) => { const n = w * .15, S = y + h * .3, B = y + h, hw = t => n + (w / 2 - n) * (t - S) / (B - S), T = B - liq; return `${liq ? `<path d="M${cx - hw(T) + 1} ${T} L${cx - w / 2 + 2} ${B - 1} H${cx + w / 2 - 2} L${cx + hw(T) - 1} ${T} Z" fill="${col}"/>` : ''}<path d="M${cx - n - 4} ${y} H${cx - n} V${S} L${cx - w / 2} ${B - 5} Q${cx - w / 2 - 1} ${B} ${cx - w / 2 + 5} ${B} H${cx + w / 2 - 5} Q${cx + w / 2 + 1} ${B} ${cx + w / 2} ${B - 5} L${cx + n} ${S} V${y} H${cx + n + 4}" fill="none" stroke="${I2}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>`; },
+    burner: (cx, y, h, f = 34) => `${K.p(`M${cx - 6} ${y} Q${cx - 11} ${y - f * .45} ${cx} ${y - f} Q${cx + 11} ${y - f * .45} ${cx + 6} ${y} Z`, 'url(#gf§)')}${K.p(`M${cx - 3} ${y} Q${cx - 5} ${y - f * .25} ${cx} ${y - f * .5} Q${cx + 5} ${y - f * .25} ${cx + 3} ${y} Z`, '#bfe0ff')}${K.r(cx - 7, y, 14, h - 8, 'url(#gm§)', { r: 1, k: '#5d6570', w: 1 })}${K.r(cx - 9, y + h - 22, 18, 9, '#c79a3a', { r: 2 })}${K.c(cx, y + h - 17.5, 2.4, '#4a3a14')}${K.p(`M${cx - 22} ${y + h} Q${cx - 20} ${y + h - 9} ${cx} ${y + h - 9} Q${cx + 20} ${y + h - 9} ${cx + 22} ${y + h} Z`, 'url(#gk§)')}`,
+    tripod: (cx, y, w, h) => `${K.p(`M${cx - w / 2 + 6} ${y + 4} L${cx - w / 2 - 3} ${y + h} M${cx + w / 2 - 6} ${y + 4} L${cx + w / 2 + 3} ${y + h}`, 'none', '#6d7580', 4)}${K.r(cx - w / 2, y, w, 4.5, '#6d7580', { r: 2 })}${K.r(cx - w / 2 + 6, y - 3, w - 12, 3, '#b9bec5')}`,
+    thermo: (x, y, h, f = .5) => `${K.r(x - 4, y, 8, h, '#f4f7fa', { r: 4, k: I2, w: 1.3 })}${K.r(x - 1.7, y + h * (1 - f), 3.4, h * f, RED)}${K.c(x, y + h, 6.5, RED, I2, 1)}`,
+    watch: (x, y, r) => `${K.r(x - 4, y - r - 9, 8, 9, 'url(#gm§)', { r: 1 })}${K.c(x, y, r, '#fbfcfd', '#4d5561', 3.5)}${[...Array(12)].map((_, i) => { const a = i * Math.PI / 6; return `<line x1="${(x + Math.sin(a) * (r - 5)).toFixed(1)}" y1="${(y - Math.cos(a) * (r - 5)).toFixed(1)}" x2="${(x + Math.sin(a) * (r - 8)).toFixed(1)}" y2="${(y - Math.cos(a) * (r - 8)).toFixed(1)}" stroke="#4d5561" stroke-width="1.3"/>`; }).join('')}${K.p(`M${x} ${y} L${x + r * .4} ${y - r * .45}`, 'none', RED, 2)}${K.c(x, y, 2.2, '#4d5561')}`,
+    stand: (x, y0, y1, bx, bw) => `${K.r(bx, y1, bw, 10, 'url(#gc§)', { r: 3 })}${K.r(x - 4, y0, 8, y1 - y0, 'url(#gm§)', { r: 2 })}`,
+    bal: (x, y, w, s) => `${K.r(x + w * .1, y - 7, w * .8, 6, 'url(#gm§)', { r: 3 })}${K.p(`M${x + 6} ${y} H${x + w - 6} L${x + w} ${y + 28} H${x} Z`, 'url(#gc§)')}${K.r(x + w / 2 - 36, y + 6, 72, 17, '#d8ecd0', { r: 3 })}${K.t(x + w / 2, y + 19.5, s, { b: 1, s: 13, c: '#1c2a1c' })}`,
+    rulerH: (x, y, w, n, f, o = {}) => `${K.r(x, y, w, o.h || 22, '#f5e4b3', { r: 2, k: '#a08c4f', w: 1.2 })}${[...Array(n + 1)].map((_, i) => { const X = x + 8 + i * (w - 16) / n, m = i % (o.m || 5) === 0; return `<line x1="${X}" x2="${X}" y1="${y}" y2="${y + (m ? 9 : 5)}" stroke="#5b4d22" stroke-width="1.2"/>${m && f ? K.t(X, y + 19, f(i), { s: 11, c: '#3c3315' }) : ''}`; }).join('')}`,
+    rulerV: (x, y, w, h, n, f, o = {}) => `${K.r(x, y, w, h, '#f5e4b3', { r: 2, k: '#a08c4f', w: 1.2 })}${[...Array(n + 1)].map((_, i) => { const Y = y + h - i * h / n, m = i % (o.m || 5) === 0; return `${i % n ? `<line x1="${x}" x2="${x + (m ? 9 : 5)}" y1="${Y}" y2="${Y}" stroke="#5b4d22" stroke-width="1.2"/>` : ''}${m && f ? K.t(x + w - 2, i === 0 ? Y - 2 : i === n ? Y + 10 : Y + 4, f(i), { s: 10.5, c: '#3c3315', a: 'end' }) : ''}`; }).join('')}`,
+    ar: (a, b, c, d, col = INK, w = 2, both) => { const L = Math.hypot(c - a, d - b), u = (c - a) / L, v = (d - b) / L, s = 9, q = 4.5, hd = (X, Y, m) => `<polygon points="${X.toFixed(1)},${Y.toFixed(1)} ${(X - m * u * s - v * q).toFixed(1)},${(Y - m * v * s + u * q).toFixed(1)} ${(X - m * u * s + v * q).toFixed(1)},${(Y - m * v * s - u * q).toFixed(1)}" fill="${col}"/>`; return `<line x1="${both ? a + u * s : a}" y1="${both ? b + v * s : b}" x2="${c - u * s}" y2="${d - v * s}" stroke="${col}" stroke-width="${w}"/>${hd(c, d, 1)}${both ? hd(a, b, -1) : ''}`; },
+    ax: (x, y, w, h, xl, yl, off = 14) => `<path d="M${x} ${y} V${y + h} H${x + w}" fill="none" stroke="${I2}" stroke-width="1.8"/>${K.t(x + w / 2, y + h + 24, xl, { s: 14 })}${K.t(x - off, y + h / 2, yl, { s: 14, r: -90 })}`,
+    m: (x, y, l, r = 17) => `${K.c(x, y, r, 'var(--panel)', INK, 2.6)}${K.t(x, y + 6, l, { b: 1, s: 17 })}`,
+    cell: (x, y) => `<line x1="${x - 5}" x2="${x - 5}" y1="${y - 17}" y2="${y + 17}" stroke="${INK}" stroke-width="2.6"/><line x1="${x + 5}" x2="${x + 5}" y1="${y - 9}" y2="${y + 9}" stroke="${INK}" stroke-width="5"/>`,
+    res: (x, y, w = 46) => K.r(x - w / 2, y - 9, w, 18, 'var(--panel)', { k: INK, w: 2.6 }),
+    box: (x, y, w, h, L) => `${K.r(x, y, w, h, 'var(--panel)', { r: 8, k: I2, w: 1.5 })}${L.map((q, i) => K.t(x + w / 2, y + 20 + i * 18, q[0] === '*' ? q.slice(1) : q, { b: q[0] === '*', s: 14 })).join('')}`,
+    bub: a => a.map(([x, y, r]) => K.c(x, y, r, 'rgba(255,255,255,.75)', I2, 1.1)).join(''),
+    // a limb: thick rounded stroke with an outline
+    limb: (d, w, c, o = '#00000040') => K.p(d, 'none', o, w + 2.4) + K.p(d, 'none', c, w),
+  };
+  K.make = (A, B, h, lbl) => {
+    const one = (vb, inner, cls, id) => `<svg class="${cls}" viewBox="${vb}" role="img" aria-label="${lbl}">${(defs + inner).replaceAll('§', id)}</svg>`, bh = typeof h === 'number' ? [h, h] : h, H = Math.max(...bh);
+    return `<div class="stage rpfig" style="margin-bottom:14px">${one(`0 0 780 ${H}`, `<g>${A}</g><g transform="translate(400 0)">${B}</g>`, 'rpw', 'w')}${one(`-4 0 388 ${bh[0] + bh[1] + 14}`, `<g>${A}</g><line x1="20" x2="360" y1="${bh[0] + 4}" y2="${bh[0] + 4}" stroke="var(--line)" stroke-width="1.5"/><g transform="translate(0 ${bh[0] + 14})">${B}</g>`, 'rps', 's')}</div>`;
+  };
+  return K;
+})();
+{ const st = document.createElement('style'); st.textContent = '.rpfig .rps{display:none!important}.rpfig svg{min-width:0!important;max-width:1000px;margin:0 auto}@media (max-width:600px){.rpfig .rpw{display:none!important}.rpfig .rps{display:block!important}}'; document.head.appendChild(st); }
+
+Object.assign(RPDIAG, (K => {
+  const B = 'rgba(50,120,225,.5)', B2 = 'rgba(40,110,220,.68)';
+  const basin = (cx, y, w, liq) => `${K.p(`M${cx - w / 2 + 6} ${y + 8} Q${cx} ${y + w * .56} ${cx + w / 2 - 6} ${y + 8} Z`, liq)}${K.p(`M${cx - w / 2} ${y} Q${cx} ${y + w * .72} ${cx + w / 2} ${y}`, 'rgba(255,255,255,.18)', K.I2, 2.6)}`;
+  const xt = (x, y, s, a) => `<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})"><polygon points="0,-10 9,-4 9,6 0,11 -9,6 -9,-4" fill="#2f7fe0"/><polygon points="0,-10 9,-4 0,1 -9,-4" fill="#8fc0fb"/><polygon points="0,1 9,-4 9,6 0,11" fill="#1f63bd"/></g>`;
+  return {
+  rpS: () => K.make(`${K.h(76, '1. React')}${K.h(268, '2. Filter')}
+    ${K.beaker(30, 122, 72, 74, 46, B)}${K.p('M40 194 Q66 178 92 194 Z', '#23262b', '#7b838e', .8)}${K.tripod(66, 201, 92, 104)}${K.burner(66, 248, 58)}${K.limb('M92 62 L74 96', 3, '#8a929d')}${K.p('M62 100 q2 -12 14 -10 q6 4 2 12 z', '#23262b', '#7b838e', .8)}${[[66, 112], [71, 120], [62, 126]].map(([x, y]) => K.c(x, y, 1.9, '#23262b', '#7b838e', .6)).join('')}
+    ${K.lab(78, 96, ['copper(II)', 'oxide'], 112, 84)}${K.lab(94, 164, ['warm', 'dilute acid'], 118, 142)}${K.lab(84, 191, ['excess', 'solid'], 118, 190)}
+    ${K.p('M212 72 H296 L261 128 V166 H247 V128 Z', 'rgba(225,238,250,.25)', K.I2, 2.4)}${K.p('M220 77 H288 L254 128 Z', '#f6f1e2', '#b8ad8b', 1.2)}${K.p('M236 101 H272 L254 128 Z', '#23262b')}${K.conical(254, 158, 88, 100, 30, B)}
+    ${K.lab(280, 86, 'filter paper', 302, 70)}${K.lab(262, 108, ['excess', 'oxide'], 302, 116)}${K.lab(284, 246, ['filtrate:', 'salt solution'], 292, 292, 'middle')}`,
+  `${K.h(98, '3. Evaporate')}${K.h(286, '4. Crystallise')}
+    ${K.beaker(44, 124, 92, 74, 52)}${basin(90, 104, 108, B2)}${K.p('M66 92 q-6 -9 0 -18 q6 -9 0 -18 M90 92 q-6 -9 0 -18 q6 -9 0 -18 M114 92 q-6 -9 0 -18 q6 -9 0 -18', 'none', '#9fb4c6', 2)}${K.tripod(90, 203, 110, 104)}${K.burner(90, 250, 56)}
+    ${K.lab(137, 114, ['evaporating', 'basin'], 162, 86)}${K.lab(130, 176, ['water', 'bath'], 162, 172)}
+    ${basin(288, 174, 124, 'rgba(40,110,220,.3)')}${xt(268, 206, 1, 8)}${xt(290, 212, 1.15, -14)}${xt(310, 205, .95, 22)}${xt(280, 194, .8, 40)}${xt(300, 193, .75, -30)}
+    ${K.lab(300, 196, 'blue crystals', 286, 140, 'middle')}${K.t(286, 256, 'Leave to cool,')}${K.t(286, 275, 'then pat dry')}${K.t(286, 294, 'with filter paper')}`, 318, 'Making a salt: reacting, filtering, evaporating and crystallising'),
+  rpT: () => K.make(`${K.h(190, 'Titration')}
+    ${K.stand(60, 36, 304, 30, 142)}${K.r(56, 86, 62, 7, 'url(#gm§)', { r: 2 })}${K.r(104, 80, 28, 19, 'url(#gk§)', { r: 3 })}
+    ${K.r(110, 44, 16, 164, 'rgba(225,238,250,.35)')}${K.r(111, 64, 14, 144, 'rgba(240,150,110,.5)')}${K.p('M110 40 V208 L115 216 V236 L118 246 L121 236 V216 L126 208 V40', 'none', K.I2, 2.2)}${[...Array(11)].map((_, i) => `<line x1="110" x2="${i % 5 ? 115 : 119}" y1="${54 + i * 15}" y2="${54 + i * 15}" stroke="${K.I2}" stroke-width="1.2"/>`).join('')}
+    ${K.r(111, 218, 14, 8, '#3b4350', { r: 2 })}${K.r(124, 219.5, 14, 5, '#3b4350', { r: 2 })}${K.r(78, 298, 82, 6, '#fff', { r: 1, k: '#9aa1aa', w: 1.2 })}${K.conical(118, 240, 62, 58, 18, 'rgba(238,90,160,.55)')}
+    ${K.lab(124, 124, ['burette containing', 'the acid'], 188, 100)}${K.lab(136, 222, ['tap: drop by drop', 'near the end point'], 188, 186)}${K.lab(138, 288, ['conical flask: 25.0 cm³', 'alkali + indicator'], 188, 246)}${K.lab(156, 301, 'white tile', 188, 298)}`,
+  `${K.h(92, 'Measuring the alkali')}
+    ${K.p('M61 76 V136 Q46 146 46 172 Q46 198 61 208 V286 L64 304 L67 286 V208 Q82 198 82 172 Q82 146 67 136 V76', 'rgba(225,238,250,.35)', K.I2, 2.2)}${K.p('M62 104 V137 Q47.500 147 47.500 172 Q47.500 197 62 207 V286 L64 302 L66 286 V207 Q80.500 197 80.500 172 Q80.500 147 66 137 V104 Z', K.WAT)}<line x1="55" x2="73" y1="104" y2="104" stroke="${K.RED}" stroke-width="2.4"/>
+    ${K.p('M57 78 V66 Q46 60 46 50 Q46 36 64 36 Q82 36 82 50 Q82 60 71 66 V78 Z', '#c8352a', '#8f1f18', 1.2)}
+    ${K.lab(80, 50, 'pipette filler', 104, 52)}${K.lab(72, 104, ['fill to this line', '(25.0 cm³)'], 104, 106)}${K.lab(80, 176, 'pipette', 104, 176)}
+    ${K.p('M262 150 V286 M334 150 V286', 'none', K.I2, 2.6)}${K.p('M263 206 Q298 236 333 206 V286 H263 Z', 'rgba(240,150,110,.5)')}${K.p('M263 206 Q298 236 333 206', 'none', '#c06a3c', 2)}${[0, 1, 2, 3, 4, 5, 6].map(i => `<line x1="262" x2="${i === 3 ? 282 : 274}" y1="${164 + i * 19}" y2="${164 + i * 19}" stroke="${K.I2}" stroke-width="1.5"/>`).join('')}
+    <line x1="196" x2="300" y1="221" y2="221" stroke="${K.RED}" stroke-width="1.8" stroke-dasharray="5 4"/>${K.p('M168 221 Q180 208 194 221 Q180 234 168 221 Z', '#fff', '#4d5561', 1.8)}${K.c(183, 221, 5, '#3b2a1a')}
+    ${K.t(298, 98, 'Read at eye level,')}${K.t(298, 116, 'from the bottom of')}${K.t(298, 134, 'the meniscus')}`, 322, 'Titration apparatus'),
+  rpE: () => K.make(`${K.h(190, 'Electrolysis')}
+    ${K.beaker(84, 118, 212, 172, 138, 'rgba(60,130,225,.4)')}${K.r(72, 108, 236, 9, '#d9e6f0', { r: 3, k: '#8a929d', w: 1.4 })}
+    ${[134, 230].map(x => K.r(x, 72, 16, 186, 'url(#gk§)', { r: 3 }) + K.r(x - 1, 64, 18, 14, 'url(#gm§)', { r: 2, k: '#5d6570', w: 1 })).join('')}
+    ${K.w('M142 64 V46 H162')}${K.w('M238 64 V46 H218')}${K.r(162, 32, 56, 28, 'url(#gc§)', { r: 5 })}${K.t(190, 51, 'd.c.', { b: 1, c: '#fff', s: 14 })}${K.t(122, 90, '−', { b: 1, s: 20 })}${K.t(256, 88, '+', { b: 1, s: 20 })}
+    ${K.bub([[127, 236, 4], [155, 226, 3.5], [128, 208, 3.5], [156, 196, 4], [127, 180, 3], [154, 170, 3], [224, 232, 4], [251, 218, 4], [223, 200, 3.5], [252, 184, 3]])}
+    ${K.lab(136, 134, ['cathode (−)', 'graphite'], 77, 142, 'end', { s: 13.5 })}${K.lab(244, 134, ['anode (+)', 'graphite'], 312, 142, 'start', { s: 13.5 })}${K.lab(190, 262, 'electrolyte (aqueous solution)', 190, 312, 'middle')}`,
+  `${K.h(190, 'Collecting gases to test')}
+    ${K.beaker(110, 92, 160, 128, 100, 'rgba(60,130,225,.4)')}${[146, 222].map(x => `${K.r(x - 5, 158, 10, 74, 'url(#gk§)', { r: 2 })}${K.p(`M${x - 13} 196 V74 A13 13 0 0 1 ${x + 13} 74 V196`, 'rgba(60,130,225,.32)', K.I2, 2.2)}`).join('')}${K.p('M134 100 V74 A12 12 0 0 1 158 74 V100 Z', '#f4f8fc')}${K.p('M210 84 V74 A12 12 0 0 1 234 74 V84 Z', '#f4f8fc')}
+    ${K.bub([[143, 150, 3], [149, 136, 3], [144, 120, 3], [219, 148, 3], [225, 130, 3]])}${K.r(136, 218, 20, 10, '#3b4350', { r: 2 })}${K.r(212, 218, 20, 10, '#3b4350', { r: 2 })}
+    ${K.lab(140, 84, ['gas', 'collects'], 92, 74, 'end')}${K.lab(233, 150, ['test tube full', 'of solution'], 286, 128)}${K.lab(223, 224, ['electrode', 'through base'], 286, 200)}
+    ${[['Hydrogen', 'burning splint: squeaky pop'], ['Oxygen', 'relights a glowing splint'], ['Chlorine', 'bleaches damp litmus paper']].map(([a, b], i) => K.t(116, 262 + i * 21, a, { b: 1, a: 'end', s: 14 }) + K.t(128, 262 + i * 21, b, { a: 'start', s: 14 })).join('')}`, 326, 'Electrolysis apparatus'),
+  rpH: () => K.make(`${K.h(190, 'Measuring the temperature change')}
+    ${K.beaker(104, 122, 156, 172)}${K.p('M126 116 L140 286 H224 L238 116 Z', '#fbfaf5', '#a9a694', 2.4)}${K.p('M134.500 200 L141.500 283 H222.500 L229.500 200 Z', 'rgba(90,160,235,.45)')}${K.r(118, 106, 128, 11, '#ece8dc', { r: 3, k: '#a9a694', w: 1.8 })}${K.thermo(182, 46, 216, .52)}
+    ${K.lab(124, 111, 'lid', 88, 96, 'end')}${K.lab(131, 160, ['polystyrene', 'cup'], 88, 158, 'end')}${K.lab(105, 250, ['beaker stops', 'it falling over'], 94, 262, 'end', { s: 14 })}${K.lab(186, 66, 'thermometer', 222, 62)}${K.lab(210, 238, ['acid +', 'alkali'], 284, 220)}`,
+  `${K.h(200, 'Graph of the results')}${K.ax(64, 46, 290, 214, 'volume of alkali added (cm³)', 'highest temperature (°C)')}
+    ${K.p('M64 236 L200 96', 'none', K.RED, 2.6)}${K.p('M200 96 L340 168', 'none', 'var(--elec)', 2.6)}${[[64, 236], [98, 203], [132, 164], [166, 133], [234, 112], [268, 133], [302, 147], [336, 167]].map(([x, y]) => K.p(`M${x - 4} ${y - 4} l8 8 m0 -8 l-8 8`, 'none', K.INK, 1.8)).join('')}
+    <line x1="200" x2="200" y1="96" y2="260" stroke="${K.I2}" stroke-width="1.4" stroke-dasharray="5 4"/>${K.lab(200, 96, ['lines cross: acid', 'exactly neutralised'], 214, 62)}`, 318, 'Temperature change apparatus'),
+  }; })(RK));
 
 /* ---- sims_core.js ---- */
 /* ===== simulation helpers ===== */
@@ -8903,74 +9019,104 @@ const D = {
   thermo: (x, y, h) => `<rect x="${x - 4}" y="${y}" width="8" height="${h}" rx="4" fill="#eef1f5" stroke="var(--ink2)" stroke-width="1.5"/><rect x="${x - 2}" y="${y + h * 0.45}" width="4" height="${h * 0.55}" fill="#c0392b"/><circle cx="${x}" cy="${y + h}" r="7" fill="#c0392b"/>`,
 };
 const wrapSvg = (inner, h = 330, lbl = '') => `<div class="stage" style="margin-bottom:14px"><svg viewBox="0 0 760 ${h}" role="img" aria-label="${lbl}">${inner}</svg></div>`;
-const RPDIAG = {
-  rp1: () => wrapSvg(`
-    <rect x="70" y="110" width="210" height="190" rx="10" fill="#e8d9a8" opacity=".9"/>
-    <rect x="95" y="135" width="160" height="150" rx="4" fill="#a9b3be" stroke="var(--ink2)" stroke-width="2"/>
-    ${D.t(175, 270, '1 kg metal block', { b: 1, c: 'ink' })}
-    <rect x="128" y="60" width="16" height="150" rx="3" fill="#555"/><rect x="128" y="160" width="16" height="50" fill="#e5532b"/>
-    ${D.thermo(212, 40, 150)}
-    ${D.w([[136, 60], [136, 30], [420, 30], [420, 80]])}${D.w([[136, 60], [136, 30]])}
-    <path d="M144 70 C 170 70, 300 100, 330 100 L 420 100" fill="none" stroke="var(--ink)" stroke-width="3"/>
-    <rect x="400" y="60" width="150" height="70" rx="10" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/>${D.t(475, 90, 'joulemeter', { b: 1 })}${D.t(475, 114, '18 000 J', { c: 'rp', b: 1 })}
-    <path d="M550 80 H620 V200" fill="none" stroke="var(--ink)" stroke-width="3"/><path d="M550 110 H590 V200" fill="none" stroke="var(--ink)" stroke-width="3"/>
-    <rect x="560" y="200" width="100" height="70" rx="10" fill="#4a5263"/>${D.t(610, 242, 'power supply', { c: 'canvas-bg', b: 1, s: 14 })}
-    ${D.lab(212, 70, 'thermometer', 300, 150)}${D.lab(140, 200, 'immersion heater', 300, 250)}${D.lab(75, 230, 'insulation', 20, 320, 'start')}
-    <circle cx="690" cy="60" r="26" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/><path d="M690 60 V42 M690 60 L703 66" stroke="var(--ink)" stroke-width="3"/>${D.t(690, 106, 'stopwatch', { s: 14 })}
-  `, 330, 'Specific heat capacity apparatus: insulated metal block with heater and thermometer, joulemeter and power supply'),
-  rp2: () => wrapSvg(`
-    <path d="M200 80 V290 H480 V80" fill="none" stroke="var(--ink)" stroke-width="4"/>
-    <rect x="204" y="110" width="272" height="176" fill="#e8d9a8"/>
-    ${[...Array(28)].map((_, i) => `<circle cx="${215 + (i % 7) * 40}" cy="${125 + Math.floor(i / 7) * 45}" r="9" fill="#d6c38a"/>`).join('')}
-    <path d="M270 120 V270 H410 V120" fill="#dfeaf6" stroke="var(--ink)" stroke-width="3"/>
-    <rect x="272" y="160" width="136" height="108" fill="#8fb6e3" opacity=".7"/>
-    <rect x="250" y="100" width="180" height="16" rx="3" fill="#8b6b3d"/>
-    ${D.thermo(340, 40, 190)}
-    ${D.lab(340, 60, 'thermometer', 500, 50)}${D.lab(420, 108, 'cardboard lid', 520, 100)}${D.lab(300, 220, 'hot water (fixed volume)', 520, 160)}${D.lab(450, 250, 'insulating material', 520, 220)}${D.lab(480, 280, 'large beaker', 520, 280)}${D.lab(270, 230, 'small beaker', 160, 250, 'end')}
-    <circle cx="90" cy="100" r="30" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/><path d="M90 100 V78 M90 100 L106 108" stroke="var(--ink)" stroke-width="3"/>${D.t(90, 150, 'stopwatch', { s: 14 })}
-  `, 320, 'Thermal insulation apparatus: small beaker of hot water inside a large beaker packed with insulation, lid and thermometer'),
-  rp3: () => wrapSvg(`
-    <rect x="120" y="190" width="520" height="34" rx="4" fill="#f3e3b5" stroke="var(--ink2)" stroke-width="1.5"/>
-    ${[...Array(11)].map((_, i) => `<line x1="${140 + i * 48}" y1="190" x2="${140 + i * 48}" y2="${i % 5 === 0 ? 210 : 202}" stroke="var(--ink2)" stroke-width="1.5"/>${i % 5 === 0 ? D.t(140 + i * 48, 220, i * 10 + ' cm', { s: 12, c: 'ink2' }) : ''}`).join('')}
-    <line x1="140" y1="180" x2="620" y2="180" stroke="#b87333" stroke-width="3"/>
-    ${D.w([[140, 180], [140, 70], [300, 70]])}${D.w([[340, 70], [520, 70]])}${D.w([[560, 70], [620, 70], [620, 120]])}
-    ${D.cellH(320, 70)}${D.m(540, 70, 'A')}
-    <path d="M620 120 L476 168" fill="none" stroke="var(--ink)" stroke-width="3"/><path d="M468 162 l14 0 l-4 18 z" fill="#c0392b"/>
-    ${D.w([[140, 180], [105, 180], [105, 270], [300, 270]])}${D.w([[340, 270], [476, 270], [476, 186]])}${D.m(320, 270, 'V')}
-    ${D.lab(478, 176, 'crocodile clip', 655, 172, 'start')}${D.lab(300, 180, 'resistance wire', 300, 150, 'start')}${D.lab(400, 207, 'metre ruler', 670, 230, 'start')}
-    ${D.t(320, 40, 'battery or power supply', { s: 14 })}${D.t(540, 112, 'ammeter (in series)', { s: 14 })}${D.t(320, 310, 'voltmeter (across the length being tested)', { s: 14 })}
-  `, 320, 'Resistance of a wire circuit: battery, ammeter, wire on a metre ruler with crocodile clip, voltmeter across the wire'),
-  rp4: () => wrapSvg(`
-    ${D.w([[120, 90], [120, 60], [300, 60]])}${D.w([[340, 60], [470, 60]])}${D.w([[510, 60], [640, 60], [640, 180]])}
-    ${D.w([[640, 180], [640, 250], [420, 250]])}${D.w([[340, 250], [120, 250], [120, 90]])}
-    ${D.cellH(320, 60)}${D.m(490, 60, 'A')}${D.varres(380, 250)}
-    <rect x="610" y="150" width="60" height="60" rx="8" fill="var(--panel)" stroke="var(--ink)" stroke-width="3" stroke-dasharray="6 4"/>${D.t(640, 186, '?', { s: 22, b: 1 })}
-    ${D.w([[640, 130], [720, 130], [720, 160]])}${D.w([[720, 200], [720, 230], [640, 230]])}${D.m(720, 180, 'V')}
-    ${D.t(320, 30, 'power supply', { s: 14 })}${D.t(490, 102, 'ammeter', { s: 14 })}${D.t(380, 295, 'variable resistor (changes the pd)', { s: 14 })}${D.t(560, 300, '', { s: 14 })}
-    ${D.lab(610, 180, 'component: resistor, filament lamp or diode', 600, 150, 'end')}
-    ${D.t(705, 120, 'voltmeter', { s: 14, a: 'end' })}
-    <g transform="translate(180,200)">${D.t(0, 0, 'reverse the supply connections', { s: 14, a: 'start', c: 'ink2' })}${D.t(0, 18, 'to get negative readings', { s: 14, a: 'start', c: 'ink2' })}</g>
-  `, 320, 'I–V characteristics circuit: power supply, variable resistor, ammeter, component with voltmeter across it'),
-  rp5: () => wrapSvg(`
-    ${D.t(190, 28, 'Regular solid', { b: 1, s: 17 })}${D.t(560, 28, 'Irregular solid (displacement)', { b: 1, s: 17 })}
-    <line x1="380" y1="15" x2="380" y2="330" stroke="var(--line)" stroke-width="2"/>
-    ${D.t(190, 58, 'Measure length, width and height', { s: 14, c: 'ink2' })}${D.t(190, 76, 'with a ruler or Vernier callipers', { s: 14, c: 'ink2' })}
-    <rect x="80" y="100" width="200" height="16" fill="#f3e3b5" stroke="var(--ink2)"/>${[...Array(9)].map((_, i) => `<line x1="${90 + i * 22}" y1="100" x2="${90 + i * 22}" y2="108" stroke="var(--ink2)"/>`).join('')}
-    <path d="M125 222 V172 H185 V222 Z M125 172 L145 152 H205 L185 172 M205 152 V202 L185 222" fill="#b9c2cc" stroke="var(--ink)" stroke-width="2.5"/>
-    <rect x="70" y="230" width="200" height="30" rx="6" fill="#4a5263"/><rect x="90" y="222" width="160" height="10" rx="3" fill="#7a7f8a"/>${D.t(170, 252, '0.054 kg', { c: 'canvas-bg', b: 1, s: 14 })}
-    ${D.t(170, 282, 'balance (measures mass)', { s: 14 })}${D.t(190, 316, 'volume = length × width × height', { s: 14, c: 'ink2' })}
-    <path d="M490 40 V160" stroke="var(--ink2)" stroke-width="2"/>${D.t(500, 70, 'object on a thread', { s: 14, a: 'start' })}
-    <path d="M440 110 V270 H560 V110" fill="#dfeaf6" stroke="var(--ink)" stroke-width="3"/><rect x="443" y="130" width="114" height="137" fill="#8fb6e3" opacity=".7"/>
-    <path d="M475 160 Q480 185 500 190 Q520 180 515 160 Z" fill="#8a6d4a"/>
-    <path d="M560 135 L610 150 L610 158 L560 145 Z" fill="#dfeaf6" stroke="var(--ink)" stroke-width="2.5"/>
-    <path d="M612 160 Q614 175 616 190" stroke="#4f8fd6" stroke-width="3" fill="none" stroke-dasharray="4 4"/>
-    <path d="M600 190 V290 H650 V190" fill="#eef4fb" stroke="var(--ink)" stroke-width="3"/><rect x="602" y="250" width="46" height="38" fill="#8fb6e3" opacity=".7"/>
-    ${[...Array(6)].map((_, i) => `<line x1="600" y1="${205 + i * 15}" x2="612" y2="${205 + i * 15}" stroke="var(--ink2)"/>`).join('')}
-    ${D.t(660, 232, 'measuring', { s: 14, a: 'start' })}${D.t(660, 250, 'cylinder', { s: 14, a: 'start' })}
-    ${D.t(500, 292, 'displacement (eureka) can,', { s: 14 })}${D.t(500, 309, 'filled to the spout first', { s: 14 })}
-    ${D.t(560, 334, 'volume of water collected = volume of object', { s: 14, c: 'ink2' })}
-  `, 345, 'Density apparatus: regular solid measured with a ruler and balance; irregular solid in a displacement can with a measuring cylinder'),
-};
+const RPDIAG = {};
+/* ===== Practical apparatus drawings (one shared kit; two 380-wide halves: side by side on PC and paper, stacked on phones) ===== */
+const RK = (() => {
+  const INK = 'var(--ink)', I2 = 'var(--ink2)', WAT = 'rgba(90,160,235,.38)', RED = '#d23b2e';
+  let mc; const tw = (s, z, b) => { mc = mc || document.createElement('canvas').getContext('2d'); mc.font = `${b ? 700 : 400} ${z}px "Open Sans", Arial, sans-serif`; return mc.measureText(s).width; };
+  const defs = `<defs><linearGradient id="gm§"><stop offset="0" stop-color="#8a929d"/><stop offset=".4" stop-color="#d3d9e0"/><stop offset="1" stop-color="#7b838e"/></linearGradient><linearGradient id="gk§"><stop offset="0" stop-color="#3c434d"/><stop offset=".4" stop-color="#727c89"/><stop offset="1" stop-color="#343a43"/></linearGradient><linearGradient id="gw§" x2="0" y2="1"><stop offset="0" stop-color="#ddb67f"/><stop offset="1" stop-color="#b4854c"/></linearGradient><linearGradient id="gb§" x2="0" y2="1"><stop offset="0" stop-color="#b9c2cc"/><stop offset="1" stop-color="#8f99a5"/></linearGradient><linearGradient id="gc§" x2="0" y2="1"><stop offset="0" stop-color="#5a6473"/><stop offset="1" stop-color="#3b4350"/></linearGradient><linearGradient id="gf§" x2="0" y2="1"><stop offset="0" stop-color="#4b7ff0" stop-opacity=".25"/><stop offset="1" stop-color="#3d74ea" stop-opacity=".95"/></linearGradient><linearGradient id="gg§" x2="0" y2="1"><stop offset="0" stop-color="#a5cf86"/><stop offset="1" stop-color="#86b867"/></linearGradient><radialGradient id="gl§"><stop offset="0" stop-color="#fff6c9"/><stop offset="1" stop-color="#f5c842"/></radialGradient></defs>`;
+  const K = {
+    INK, I2, WAT, RED,
+    t: (x, y, s, o = {}) => `<text x="${x}" y="${y}" font-size="${o.s || 14.5}"${o.b ? ' font-weight="700"' : ''} fill="${o.c || INK}" text-anchor="${o.a || 'middle'}"${o.r ? ` transform="rotate(${o.r} ${x} ${y})"` : ''}>${s}</text>`,
+    h: (x, s) => K.t(x, 22, s, { b: 1, s: 16 }),
+    // label: text block with a leader line that always starts at the edge of the text, never through it
+    lab: (px, py, s, x, y, a = 'start', o = {}) => {
+      const L = Array.isArray(s) ? s : [s], z = o.s || 14.5, lh = z + 3, w = Math.max(...L.map(q => tw(q, z, o.b))), x0 = a === 'start' ? x : a === 'end' ? x - w : x - w / 2, x1 = x0 + w, h = lh * L.length, y0 = y - h / 2, y1 = y + h / 2;
+      let sx, sy; if (px < x0 - 4) { sx = x0 - 5; sy = y; } else if (px > x1 + 4) { sx = x1 + 5; sy = y; } else { sx = Math.max(x0 + 8, Math.min(x1 - 8, px)); sy = py < y ? y0 - 2 : y1 + 3; }
+      const c = o.c || INK, lc = o.lc || I2;
+      return `<line class="ld" x1="${px}" y1="${py}" x2="${sx.toFixed(1)}" y2="${sy.toFixed(1)}" stroke="${lc}" stroke-width="1.4"/><circle cx="${px}" cy="${py}" r="2.8" fill="${lc}"/>` + L.map((q, i) => K.t(x, +(y0 + lh * i + z * .98).toFixed(1), q, { a, s: z, c, b: o.b })).join('');
+    },
+    r: (x, y, w, h, f, o = {}) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${o.r || 0}" fill="${f}"${o.k ? ` stroke="${o.k}" stroke-width="${o.w || 1.5}"` : ''}${o.x || ''}/>`,
+    c: (x, y, r, f, k, w = 1.5) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"${k ? ` stroke="${k}" stroke-width="${w}"` : ''}/>`,
+    p: (d, f, k, w = 2, x = '') => `<path d="${d}" fill="${f || 'none'}"${k ? ` stroke="${k}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"` : ''}${x}/>`,
+    w: (d, c = INK) => K.p(d, 'none', c, 2.6),
+    beaker: (x, y, w, h, liq = 0, col = WAT) => `${liq ? `<path d="M${x + 1} ${y + h - liq} V${y + h - 8} Q${x + 1} ${y + h - 1} ${x + 9} ${y + h - 1} H${x + w - 9} Q${x + w - 1} ${y + h - 1} ${x + w - 1} ${y + h - 8} V${y + h - liq} Z" fill="${col}"/><line x1="${x + 2}" x2="${x + w - 2}" y1="${y + h - liq}" y2="${y + h - liq}" stroke="#fff" stroke-opacity=".7" stroke-width="1.5"/>` : ''}<path d="M${x - 5} ${y - 2} Q${x} ${y} ${x} ${y + 6} V${y + h - 8} Q${x} ${y + h} ${x + 8} ${y + h} H${x + w - 8} Q${x + w} ${y + h} ${x + w} ${y + h - 8} V${y + 6} Q${x + w} ${y} ${x + w + 5} ${y - 2}" fill="none" stroke="${I2}" stroke-width="2.4" stroke-linecap="round"/>`,
+    tube: (x, y, w, h, liq = 0, col = WAT) => { const R = w / 2, B = y + h - R, T = y + h - liq; return `<path d="M${x} ${y} V${B} A${R} ${R} 0 0 0 ${x + w} ${B} V${y} Z" fill="rgba(225,238,250,.25)"/>${liq ? `<path d="M${x + 1} ${T} V${B} A${R - 1} ${R - 1} 0 0 0 ${x + w - 1} ${B} V${T} Z" fill="${col}"/>` : ''}<path d="M${x - 3} ${y} H${x} V${B} A${R} ${R} 0 0 0 ${x + w} ${B} V${y} H${x + w + 3}" fill="none" stroke="${I2}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M${x + w * .22} ${y + 10} V${B - 4}" stroke="#fff" stroke-opacity=".55" stroke-width="2.4" stroke-linecap="round"/>`; },
+    conical: (cx, y, w, h, liq = 0, col = WAT) => { const n = w * .15, S = y + h * .3, B = y + h, hw = t => n + (w / 2 - n) * (t - S) / (B - S), T = B - liq; return `${liq ? `<path d="M${cx - hw(T) + 1} ${T} L${cx - w / 2 + 2} ${B - 1} H${cx + w / 2 - 2} L${cx + hw(T) - 1} ${T} Z" fill="${col}"/>` : ''}<path d="M${cx - n - 4} ${y} H${cx - n} V${S} L${cx - w / 2} ${B - 5} Q${cx - w / 2 - 1} ${B} ${cx - w / 2 + 5} ${B} H${cx + w / 2 - 5} Q${cx + w / 2 + 1} ${B} ${cx + w / 2} ${B - 5} L${cx + n} ${S} V${y} H${cx + n + 4}" fill="none" stroke="${I2}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>`; },
+    burner: (cx, y, h, f = 34) => `${K.p(`M${cx - 6} ${y} Q${cx - 11} ${y - f * .45} ${cx} ${y - f} Q${cx + 11} ${y - f * .45} ${cx + 6} ${y} Z`, 'url(#gf§)')}${K.p(`M${cx - 3} ${y} Q${cx - 5} ${y - f * .25} ${cx} ${y - f * .5} Q${cx + 5} ${y - f * .25} ${cx + 3} ${y} Z`, '#bfe0ff')}${K.r(cx - 7, y, 14, h - 8, 'url(#gm§)', { r: 1, k: '#5d6570', w: 1 })}${K.r(cx - 9, y + h - 22, 18, 9, '#c79a3a', { r: 2 })}${K.c(cx, y + h - 17.5, 2.4, '#4a3a14')}${K.p(`M${cx - 22} ${y + h} Q${cx - 20} ${y + h - 9} ${cx} ${y + h - 9} Q${cx + 20} ${y + h - 9} ${cx + 22} ${y + h} Z`, 'url(#gk§)')}`,
+    tripod: (cx, y, w, h) => `${K.p(`M${cx - w / 2 + 6} ${y + 4} L${cx - w / 2 - 3} ${y + h} M${cx + w / 2 - 6} ${y + 4} L${cx + w / 2 + 3} ${y + h}`, 'none', '#6d7580', 4)}${K.r(cx - w / 2, y, w, 4.5, '#6d7580', { r: 2 })}${K.r(cx - w / 2 + 6, y - 3, w - 12, 3, '#b9bec5')}`,
+    thermo: (x, y, h, f = .5) => `${K.r(x - 4, y, 8, h, '#f4f7fa', { r: 4, k: I2, w: 1.3 })}${K.r(x - 1.7, y + h * (1 - f), 3.4, h * f, RED)}${K.c(x, y + h, 6.5, RED, I2, 1)}`,
+    watch: (x, y, r) => `${K.r(x - 4, y - r - 9, 8, 9, 'url(#gm§)', { r: 1 })}${K.c(x, y, r, '#fbfcfd', '#4d5561', 3.5)}${[...Array(12)].map((_, i) => { const a = i * Math.PI / 6; return `<line x1="${(x + Math.sin(a) * (r - 5)).toFixed(1)}" y1="${(y - Math.cos(a) * (r - 5)).toFixed(1)}" x2="${(x + Math.sin(a) * (r - 8)).toFixed(1)}" y2="${(y - Math.cos(a) * (r - 8)).toFixed(1)}" stroke="#4d5561" stroke-width="1.3"/>`; }).join('')}${K.p(`M${x} ${y} L${x + r * .4} ${y - r * .45}`, 'none', RED, 2)}${K.c(x, y, 2.2, '#4d5561')}`,
+    stand: (x, y0, y1, bx, bw) => `${K.r(bx, y1, bw, 10, 'url(#gc§)', { r: 3 })}${K.r(x - 4, y0, 8, y1 - y0, 'url(#gm§)', { r: 2 })}`,
+    bal: (x, y, w, s) => `${K.r(x + w * .1, y - 7, w * .8, 6, 'url(#gm§)', { r: 3 })}${K.p(`M${x + 6} ${y} H${x + w - 6} L${x + w} ${y + 28} H${x} Z`, 'url(#gc§)')}${K.r(x + w / 2 - 36, y + 6, 72, 17, '#d8ecd0', { r: 3 })}${K.t(x + w / 2, y + 19.5, s, { b: 1, s: 13, c: '#1c2a1c' })}`,
+    rulerH: (x, y, w, n, f, o = {}) => `${K.r(x, y, w, o.h || 22, '#f5e4b3', { r: 2, k: '#a08c4f', w: 1.2 })}${[...Array(n + 1)].map((_, i) => { const X = x + 8 + i * (w - 16) / n, m = i % (o.m || 5) === 0; return `<line x1="${X}" x2="${X}" y1="${y}" y2="${y + (m ? 9 : 5)}" stroke="#5b4d22" stroke-width="1.2"/>${m && f ? K.t(X, y + 19, f(i), { s: 11, c: '#3c3315' }) : ''}`; }).join('')}`,
+    rulerV: (x, y, w, h, n, f, o = {}) => `${K.r(x, y, w, h, '#f5e4b3', { r: 2, k: '#a08c4f', w: 1.2 })}${[...Array(n + 1)].map((_, i) => { const Y = y + h - i * h / n, m = i % (o.m || 5) === 0; return `${i % n ? `<line x1="${x}" x2="${x + (m ? 9 : 5)}" y1="${Y}" y2="${Y}" stroke="#5b4d22" stroke-width="1.2"/>` : ''}${m && f ? K.t(x + w - 2, i === 0 ? Y - 2 : i === n ? Y + 10 : Y + 4, f(i), { s: 10.5, c: '#3c3315', a: 'end' }) : ''}`; }).join('')}`,
+    ar: (a, b, c, d, col = INK, w = 2, both) => { const L = Math.hypot(c - a, d - b), u = (c - a) / L, v = (d - b) / L, s = 9, q = 4.5, hd = (X, Y, m) => `<polygon points="${X.toFixed(1)},${Y.toFixed(1)} ${(X - m * u * s - v * q).toFixed(1)},${(Y - m * v * s + u * q).toFixed(1)} ${(X - m * u * s + v * q).toFixed(1)},${(Y - m * v * s - u * q).toFixed(1)}" fill="${col}"/>`; return `<line x1="${both ? a + u * s : a}" y1="${both ? b + v * s : b}" x2="${c - u * s}" y2="${d - v * s}" stroke="${col}" stroke-width="${w}"/>${hd(c, d, 1)}${both ? hd(a, b, -1) : ''}`; },
+    ax: (x, y, w, h, xl, yl, off = 14) => `<path d="M${x} ${y} V${y + h} H${x + w}" fill="none" stroke="${I2}" stroke-width="1.8"/>${K.t(x + w / 2, y + h + 24, xl, { s: 14 })}${K.t(x - off, y + h / 2, yl, { s: 14, r: -90 })}`,
+    m: (x, y, l, r = 17) => `${K.c(x, y, r, 'var(--panel)', INK, 2.6)}${K.t(x, y + 6, l, { b: 1, s: 17 })}`,
+    cell: (x, y) => `<line x1="${x - 5}" x2="${x - 5}" y1="${y - 17}" y2="${y + 17}" stroke="${INK}" stroke-width="2.6"/><line x1="${x + 5}" x2="${x + 5}" y1="${y - 9}" y2="${y + 9}" stroke="${INK}" stroke-width="5"/>`,
+    res: (x, y, w = 46) => K.r(x - w / 2, y - 9, w, 18, 'var(--panel)', { k: INK, w: 2.6 }),
+    box: (x, y, w, h, L) => `${K.r(x, y, w, h, 'var(--panel)', { r: 8, k: I2, w: 1.5 })}${L.map((q, i) => K.t(x + w / 2, y + 20 + i * 18, q[0] === '*' ? q.slice(1) : q, { b: q[0] === '*', s: 14 })).join('')}`,
+    bub: a => a.map(([x, y, r]) => K.c(x, y, r, 'rgba(255,255,255,.75)', I2, 1.1)).join(''),
+    // a limb: thick rounded stroke with an outline
+    limb: (d, w, c, o = '#00000040') => K.p(d, 'none', o, w + 2.4) + K.p(d, 'none', c, w),
+  };
+  K.make = (A, B, h, lbl) => {
+    const one = (vb, inner, cls, id) => `<svg class="${cls}" viewBox="${vb}" role="img" aria-label="${lbl}">${(defs + inner).replaceAll('§', id)}</svg>`, bh = typeof h === 'number' ? [h, h] : h, H = Math.max(...bh);
+    return `<div class="stage rpfig" style="margin-bottom:14px">${one(`0 0 780 ${H}`, `<g>${A}</g><g transform="translate(400 0)">${B}</g>`, 'rpw', 'w')}${one(`-4 0 388 ${bh[0] + bh[1] + 14}`, `<g>${A}</g><line x1="20" x2="360" y1="${bh[0] + 4}" y2="${bh[0] + 4}" stroke="var(--line)" stroke-width="1.5"/><g transform="translate(0 ${bh[0] + 14})">${B}</g>`, 'rps', 's')}</div>`;
+  };
+  return K;
+})();
+{ const st = document.createElement('style'); st.textContent = '.rpfig .rps{display:none!important}.rpfig svg{min-width:0!important;max-width:1000px;margin:0 auto}@media (max-width:600px){.rpfig .rpw{display:none!important}.rpfig .rps{display:block!important}}'; document.head.appendChild(st); }
+
+Object.assign(RPDIAG, (K => {
+  const sup = (x, y, w = 92) => `${K.r(x, y, w, 46, 'url(#gc§)', { r: 6 })}${K.t(x + w / 2, y + 28, 'power supply', { b: 1, c: '#fff', s: 13 })}`;
+  const cube = (x, y, s) => `${K.p(`M${x} ${y} h${s} v${s} h${-s} Z`, 'url(#gb§)', '#4d5561', 1.8)}${K.p(`M${x} ${y} l16 -14 h${s} l-16 14 Z`, '#d3d9e0', '#4d5561', 1.8)}${K.p(`M${x + s} ${y} l16 -14 v${s} l-16 14 Z`, '#7f8995', '#4d5561', 1.8)}`;
+  return {
+  rp1: () => K.make(`${K.h(190, 'Heating the block')}
+    ${K.r(26, 118, 196, 180, '#ecdba6', { r: 10, k: '#c7b170' })}${K.r(52, 144, 144, 128, 'url(#gb§)', { r: 4, k: '#5d6570', w: 1.8 })}
+    ${K.r(80, 140, 18, 86, '#6d7784')}${K.r(82, 82, 14, 140, 'url(#gk§)', { r: 3 })}${K.r(82, 160, 14, 62, '#e8562c', { r: 3 })}${K.r(149, 140, 14, 74, '#6d7784')}${K.thermo(156, 58, 146, .55)}${K.t(124, 258, '1 kg metal block', { b: 1, s: 14, c: '#1d2126' })}
+    ${K.w('M86 82 V44 H270 V62')}${K.w('M92 82 V52 H254 V62')}${K.r(240, 62, 104, 48, '#fbfcfd', { r: 6, k: '#4d5561', w: 2.2 })}${K.t(292, 81, 'joulemeter', { b: 1, s: 13, c: '#1d2126' })}${K.r(256, 86, 72, 18, '#d8ecd0', { r: 3 })}${K.t(292, 100, '18 000 J', { b: 1, s: 13, c: '#1c2a1c' })}
+    ${K.w('M278 110 V146')}${K.w('M308 110 V146')}${sup(246, 146)}
+    ${K.lab(84, 100, 'heater', 20, 100)}${K.lab(160, 184, 'thermometer', 256, 222)}${K.lab(212, 262, 'insulation', 256, 262)}`,
+  `${K.h(190, 'Readings to take')}
+    ${cube(56, 66, 44)}${K.bal(30, 118, 100, '1.00 kg')}${K.t(80, 172, 'mass of block, m', { s: 14 })}
+    ${K.thermo(236, 48, 88, .32)}${K.thermo(318, 48, 88, .68)}${K.t(248, 112, '20 °C', { a: 'start', s: 14 })}${K.t(330, 84, '40 °C', { a: 'start', s: 14 })}${K.ar(258, 92, 304, 92, K.I2)}${K.t(286, 172, 'temperature rise, Δθ', { s: 14 })}
+    ${K.t(190, 212, 'c = ΔE ÷ (m Δθ)', { b: 1, s: 17 })}${K.t(190, 238, '18 000 ÷ (1.00 × 20) = 900 J/kg °C')}${K.t(190, 266, 'Example readings, for illustration', { s: 13.5, c: K.I2 })}`, 312, 'Specific heat capacity apparatus: insulated metal block with heater and thermometer, joulemeter and power supply'),
+  rp2: () => K.make(`${K.h(190, 'Set-up')}
+    ${K.r(93, 128, 174, 150, '#ecdba6')}${[...Array(20)].map((_, i) => K.c(106 + (i % 5) * 37, 144 + Math.floor(i / 5) * 37, 10, '#e0cb8c')).join('')}${K.beaker(90, 96, 180, 184)}
+    ${K.r(133, 132, 94, 122, '#eaf2f9')}${K.beaker(132, 126, 96, 128, 92, 'rgba(90,160,235,.6)')}${K.r(120, 114, 120, 11, '#b07f45', { r: 3, k: '#7c5729', w: 1 })}${K.thermo(180, 46, 180, .55)}
+    ${K.lab(184, 66, 'thermometer', 214, 62)}${K.lab(234, 119, ['cardboard', 'lid'], 290, 100)}${K.lab(214, 200, 'hot water', 290, 158)}${K.lab(250, 218, ['insulating', 'material'], 290, 208)}${K.lab(269, 262, ['large', 'beaker'], 290, 262)}${K.lab(133, 176, ['small', 'beaker'], 76, 176, 'end')}`,
+  `${K.h(200, 'Comparing materials')}${K.ax(64, 46, 290, 212, 'time (minutes)', 'temperature (°C)')}
+    ${K.p('M64 74 Q160 112 346 134', 'none', '#2b8a4b', 3)}${K.p('M64 74 Q130 172 346 214', 'none', K.RED, 3)}
+    ${K.t(226, 80, 'better insulator:', { a: 'start' })}${K.t(226, 98, 'smaller drop', { a: 'start' })}${K.t(98, 214, 'worse insulator:', { a: 'start' })}${K.t(98, 232, 'bigger drop', { a: 'start' })}${K.t(200, 306, 'Start each test at the same temperature', { s: 14, c: K.I2 })}`, 316, 'Thermal insulation apparatus: small beaker of hot water inside a large beaker packed with insulation, lid and thermometer'),
+  rp3: () => K.make(`${K.h(190, 'Part 1: length of a wire')}
+    ${K.w('M40 170 V74 H130 M142 74 H233 M267 74 H330 V126 L246 164')}${K.cell(136, 74)}${K.m(250, 74, 'A')}
+    <line x1="40" x2="336" y1="170" y2="170" stroke="#b87333" stroke-width="3.4"/>${K.rulerH(32, 178, 316, 10, i => i * 10, { h: 26 })}${K.t(262, 226, 'metre ruler (cm)', { s: 14 })}
+    ${K.p('M238 158 h16 l-5 16 h-6 z', '#c8352a', '#8f1f18', 1)}${K.w('M40 170 H18 V252 H121 M155 252 H362 V146 H262 L250 164')}${K.m(138, 252, 'V')}
+    ${K.t(136, 46, 'battery', { s: 14 })}${K.t(250, 46, 'ammeter', { s: 14 })}${K.lab(120, 170, 'resistance wire', 118, 134, 'middle')}${K.lab(241, 166, ['crocodile clip'], 222, 126, 'middle')}${K.t(138, 290, 'voltmeter across the length tested', { s: 14 })}`,
+  `${K.h(190, 'Part 2: resistors')}
+    ${K.w('M30 160 V74 H89 M101 74 H160 V160 H138 M104 160 H86')}${K.w('M30 160 H40')}${K.w('M86 160 H104')}${K.cell(95, 74)}${K.res(63, 160)}${K.res(127, 160)}${K.t(95, 196, 'In series: total', { s: 14 })}${K.t(95, 214, 'resistance increases', { s: 14 })}
+    ${K.w('M220 144 V74 H279 M291 74 H350 V144 M220 144 H350 M220 144 V182 H350 V144')}${K.cell(285, 74)}${K.res(285, 144)}${K.res(285, 182)}${K.t(285, 214, 'In parallel: total', { s: 14 })}${K.t(285, 232, 'resistance decreases', { s: 14 })}
+    ${K.t(190, 266, 'R = V ÷ I', { b: 1, s: 17 })}${K.t(190, 290, 'Use an ammeter and voltmeter as in part 1', { s: 14, c: K.I2 })}`, 306, 'Resistance circuits: a wire on a metre ruler with ammeter and voltmeter, and resistors in series and in parallel'),
+  rp4: () => K.make(`${K.h(190, 'Circuit')}
+    ${K.w('M36 240 V70 H112 M124 70 H203 M237 70 H280 V140 M280 192 V240 H187 M131 240 H36')}${K.cell(118, 70)}${K.m(220, 70, 'A')}${K.res(159, 240, 56)}${K.p('M130 260 L190 219', 'none', K.INK, 2.4)}<polygon points="196,215 184.500,217.500 189.500,225" fill="${K.INK}"/>
+    ${K.r(258, 140, 44, 52, 'var(--panel)', { r: 6, k: K.INK, w: 2.4, x: ' stroke-dasharray="6 4"' })}${K.t(280, 173, '?', { b: 1, s: 20 })}${K.w('M280 120 H344 V149 M344 183 V212 H280')}${K.m(344, 166, 'V')}
+    ${K.t(118, 42, 'power supply', { s: 14 })}${K.t(220, 42, 'ammeter', { s: 14 })}${K.t(344, 110, 'voltmeter', { s: 14 })}${K.t(159, 284, 'variable resistor changes the pd', { s: 14 })}${K.lab(258, 166, ['component:', 'resistor, filament', 'lamp or diode'], 152, 150, 'middle')}`,
+  `${K.h(190, 'Results')}
+    ${[[70, 'Resistor', 'M22 158 L118 62'], [190, 'Filament lamp', 'M142 146 C158 142 176 132 190 110 S222 78 238 74'], [310, 'Diode', 'M262 110 H326 C340 110 343 96 350 60']].map(([x, n, d]) => `<path d="M${x - 50} 110 H${x + 50} M${x} 56 V164" stroke="${K.I2}" stroke-width="1.6"/>${K.p(d, 'none', 'var(--elec)', 3)}${K.t(x, 188, n, { b: 1, s: 14 })}${K.t(x + 7, 64, 'I', { a: 'start', s: 13 })}${K.t(x + 48, 126, 'V', { a: 'end', s: 13 })}`).join('')}
+    ${K.t(70, 208, 'straight line', { s: 13 })}${K.t(190, 208, 'gets less steep', { s: 13 })}${K.t(310, 208, 'one way only', { s: 13 })}
+    ${K.t(190, 250, 'Reverse the supply connections', { s: 14, c: K.I2 })}${K.t(190, 268, 'to get the negative readings', { s: 14, c: K.I2 })}`, 300, 'I–V characteristics circuit: power supply, variable resistor, ammeter, component with voltmeter across it'),
+  rp5: () => K.make(`${K.h(190, 'Regular solid')}
+    ${cube(150, 96, 80)}${K.ar(150, 192, 230, 192, K.INK, 1.8, 1)}${K.t(190, 210, 'length', { s: 14 })}${K.ar(138, 176, 138, 96, K.INK, 1.8, 1)}${K.t(130, 141, 'height', { s: 14, a: 'end' })}${K.ar(236, 188, 252, 174, K.INK, 1.8)}${K.t(256, 188, 'width', { s: 14, a: 'start' })}
+    ${K.rulerH(60, 40, 260, 20, i => i, { h: 24 })}${K.t(330, 57, 'cm', { a: 'start', s: 13 })}
+    ${K.t(190, 246, 'volume = length × width × height', { b: 1, s: 14.5 })}${K.t(190, 270, 'Use a ruler or Vernier callipers', { s: 14, c: K.I2 })}${K.t(190, 300, 'Find the mass with a balance', { s: 14, c: K.I2 })}`,
+  `${K.h(190, 'Irregular solid')}
+    <path d="M90 44 V178" stroke="${K.I2}" stroke-width="1.8"/>${K.p('M41 129 H149 V249 Q149 259 141 259 H49 Q41 259 41 251 Z', 'rgba(90,160,235,.5)')}${K.p('M40 100 V252 Q40 260 48 260 H142 Q150 260 150 252 V142 L206 160 V152 L150 128 V100', 'none', K.I2, 2.6)}${K.p('M150 131 L205 154 V158 L150 139 Z', 'rgba(90,160,235,.5)')}
+    ${K.p('M90 178 Q112 176 116 196 Q118 218 96 222 Q70 224 66 204 Q66 184 90 178 Z', '#8d7355', '#5c4830', 1.6)}${K.p('M206 160 Q214 168 214 200', 'none', '#4f93dd', 3)}
+    ${K.p('M196 190 V292 H236 V190', 'none', K.I2, 2.4)}${K.r(197.500, 246, 37, 44, 'rgba(90,160,235,.5)')}${K.r(186, 291, 60, 6, 'url(#gm§)', { r: 2 })}${[...Array(8)].map((_, i) => `<line x1="196" x2="${i % 2 ? 203 : 208}" y1="${204 + i * 11}" y2="${204 + i * 11}" stroke="${K.I2}" stroke-width="1.2"/>`).join('')}
+    ${K.lab(90, 62, 'object lowered on a thread', 116, 62)}${K.lab(168, 137, ['spout: fill the can', 'to here first'], 210, 104)}${K.lab(234, 262, ['volume of water', '= volume of', 'object'], 262, 238)}${K.t(92, 284, 'displacement', { s: 14 })}${K.t(92, 301, '(eureka) can', { s: 14 })}`, 314, 'Density apparatus: regular solid measured with a ruler; irregular solid in a displacement can with a measuring cylinder'),
+  }; })(RK));
 
 /* ---- sims_core.js ---- */
 /* ===== simulation helpers ===== */
@@ -12868,40 +13014,100 @@ const G = {
   beaker: (x, y, w, h, liq = 0, col = 'rgba(80,150,230,.3)') => `${liq ? `<rect x="${x + 2}" y="${y + h - liq}" width="${w - 4}" height="${liq - 2}" fill="${col}"/>` : ''}<path d="M${x} ${y} V${y + h} H${x + w} V${y}" fill="none" stroke="var(--ink2)" stroke-width="3"/>`,
   tube: (x, y, w, h, liq = 0, col = 'rgba(80,150,230,.3)') => `${liq ? `<path d="M${x + 2} ${y + h - liq} V${y + h - w / 2} A${w / 2 - 2} ${w / 2 - 2} 0 0 0 ${x + w - 2} ${y + h - w / 2} V${y + h - liq} Z" fill="${col}"/>` : ''}<path d="M${x} ${y} V${y + h - w / 2} A${w / 2} ${w / 2} 0 0 0 ${x + w} ${y + h - w / 2} V${y}" fill="none" stroke="var(--ink2)" stroke-width="2.5"/>`,
 };
-const RPDIAG = {
-  rpRT: () => wrapSvg(`
-    <rect x="80" y="250" width="420" height="20" fill="#c9a46a"/><rect x="100" y="270" width="16" height="60" fill="#a5814d"/><rect x="460" y="270" width="16" height="60" fill="#a5814d"/>
-    <path d="M150 248 Q240 240 300 232" stroke="#d7a77d" stroke-width="34" stroke-linecap="round" fill="none"/>
-    <path d="M300 214 Q326 200 338 214 M300 252 Q326 262 338 248" stroke="#c58f62" stroke-width="12" stroke-linecap="round" fill="none"/>
-    <rect x="322" y="40" width="22" height="240" fill="#f4e7b0" stroke="var(--ink2)" stroke-width="2"/>${[...Array(12)].map((_, i) => `<line x1="322" y1="${280 - i * 20}" x2="${i % 5 === 0 ? 336 : 330}" y2="${280 - i * 20}" stroke="var(--ink2)" stroke-width="1.5"/>`).join('')}
-    <text x="350" y="232" font-size="13" fill="var(--ink2)">0</text>
-    <path d="M330 30 Q350 10 372 26" stroke="#d7a77d" stroke-width="14" stroke-linecap="round" fill="none"/>
-    ${D.lab(333, 140, 'ruler held vertically; zero level with the top of the thumb', 400, 120)}${D.lab(360, 22, 'partner drops the ruler without warning', 400, 60)}${D.lab(220, 245, 'forearm resting on the table edge', 20, 190, 'start')}${D.lab(330, 215, 'catch: read the distance at the top of the thumb', 400, 200)}
-    <rect x="520" y="230" width="220" height="100" rx="10" fill="var(--panel)" stroke="var(--ink2)" stroke-width="2"/>${D.t(630, 254, 'Shorter distance =', { b: 1, s: 14 })}${D.t(630, 274, 'faster reaction', { s: 14 })}${D.t(630, 300, 'Convert distance → time', { s: 13 })}${D.t(630, 318, 'with a conversion table', { s: 13 })}`, 340, 'Reaction time: the ruler drop test'),
-  rpPR: () => wrapSvg(`
-    ${D.t(130, 26, 'Darkness', { b: 1 })}${D.t(380, 26, 'Light from above', { b: 1 })}${D.t(630, 26, 'Light from one side', { b: 1 })}
-    ${[130, 380, 630].map((cx, k) => `<rect x="${cx - 90}" y="60" width="180" height="230" fill="${k === 0 ? '#3b3b3b' : 'none'}" stroke="var(--ink2)" stroke-width="2.5"/><ellipse cx="${cx}" cy="270" rx="70" ry="10" fill="#e8e8e8" stroke="var(--ink2)" stroke-width="2"/><rect x="${cx - 60}" y="258" width="120" height="10" fill="#fff" stroke="#ccc"/>
-      ${[-40, -15, 10, 35].map(d => k === 0 ? `<path d="M${cx + d} 258 V150" stroke="#e9e18a" stroke-width="4"/><circle cx="${cx + d}" cy="148" r="5" fill="#f2ec9a"/>` : k === 1 ? `<path d="M${cx + d} 258 V195" stroke="#3d8b40" stroke-width="4"/><ellipse cx="${cx + d}" cy="190" rx="9" ry="5" fill="#3d8b40"/>` : `<path d="M${cx + d} 258 Q${cx + d} 215 ${cx + d + 26} 195" stroke="#3d8b40" fill="none" stroke-width="4"/><ellipse cx="${cx + d + 30}" cy="193" rx="9" ry="5" fill="#3d8b40"/>`).join('')}`).join('')}
-    <rect x="718" y="130" width="10" height="70" fill="#fff" stroke="var(--ink2)" stroke-width="1.5"/>${[0, 1, 2].map(i => `<line x1="760" y1="${145 + i * 20}" x2="732" y2="${145 + i * 20}" stroke="#f2a900" stroke-width="2.5"/>`).join('')}
-    <circle cx="380" cy="72" r="10" fill="#ffcc33"/>
-    ${D.lab(130, 150, 'tall, pale, thin seedlings', 60, 320, 'start')}${D.lab(380, 262, 'cress seeds on damp cotton wool', 300, 320, 'start')}${D.lab(700, 195, 'slit in the box', 560, 320, 'start')}`, 340, 'Plant responses: seedlings grown in different light'),
-  rpFI: () => wrapSvg(`
-    <rect x="40" y="40" width="380" height="270" fill="#a9cf8a" stroke="var(--ink2)" stroke-width="2"/>
-    <line x1="40" y1="310" x2="420" y2="310" stroke="#c2620a" stroke-width="5"/><line x1="40" y1="40" x2="40" y2="310" stroke="#c2620a" stroke-width="5"/>
-    ${[[90, 90], [230, 150], [320, 80], [150, 230], [350, 240]].map(([a, b]) => `<rect x="${a}" y="${b}" width="40" height="40" fill="none" stroke="#c0392b" stroke-width="3"/>`).join('')}
-    ${[...Array(40)].map((_, i) => `<circle cx="${50 + (i * 97) % 360}" cy="${50 + (i * 53) % 250}" r="3" fill="#fff"/>`).join('')}
-    ${D.lab(240, 310, 'tape measures at right angles', 260, 334)}${D.lab(130, 110, 'quadrat at random coordinates', 180, 26)}
-    <rect x="460" y="40" width="280" height="270" fill="none" stroke="var(--ink2)" stroke-width="2"/>${D.t(600, 30, 'Transect', { b: 1 })}
-    <rect x="460" y="40" width="40" height="270" fill="#4f7a35"/><line x1="500" y1="175" x2="740" y2="175" stroke="#c2620a" stroke-width="4" stroke-dasharray="8 5"/>
-    ${[0, 1, 2, 3, 4].map(i => `<rect x="${510 + i * 46}" y="157" width="34" height="34" fill="none" stroke="#c0392b" stroke-width="3"/>`).join('')}
-    ${D.lab(480, 100, 'hedge (shade)', 520, 80)}${D.lab(600, 191, 'quadrats at regular intervals', 560, 260)}${D.t(600, 290, 'measure light at each quadrat', { s: 13, c: 'ink2' })}`, 345, 'Field investigations: random quadrats and a transect'),
-  rpDE: () => wrapSvg(`
-    ${G.beaker(160, 120, 300, 170, 120, 'rgba(80,150,230,.25)')}
-    ${G.tube(230, 70, 40, 200, 90, 'rgba(240,150,190,.6)')}${G.tube(350, 70, 40, 200, 60, 'rgba(240,230,170,.7)')}
-    <rect x="474" y="40" width="10" height="230" rx="5" fill="#eef1f5" stroke="var(--ink2)" stroke-width="1.5"/><rect x="476" y="160" width="6" height="110" fill="#c0392b"/><circle cx="479" cy="270" r="8" fill="#c0392b"/>
-    ${D.lab(250, 230, 'milk + sodium carbonate + phenolphthalein (pink)', 40, 330, 'start')}${D.lab(370, 240, 'lipase solution', 520, 300)}${D.lab(300, 180, 'water bath at a set temperature', 520, 210)}${D.lab(479, 120, 'thermometer', 520, 110)}
-    <rect x="560" y="20" width="180" height="70" rx="10" fill="var(--panel)" stroke="var(--ink2)" stroke-width="2"/>${D.t(650, 44, 'Time until pink', { s: 14, b: 1 })}${D.t(650, 64, '→ colourless', { s: 14, b: 1 })}${D.t(650, 82, 'rate = 1000 ÷ time', { s: 13 })}`, 340, 'Decay: rate of pH change of milk'),
-};
+const RPDIAG = {};
+/* ===== Practical apparatus drawings (one shared kit; two 380-wide halves: side by side on PC and paper, stacked on phones) ===== */
+const RK = (() => {
+  const INK = 'var(--ink)', I2 = 'var(--ink2)', WAT = 'rgba(90,160,235,.38)', RED = '#d23b2e';
+  let mc; const tw = (s, z, b) => { mc = mc || document.createElement('canvas').getContext('2d'); mc.font = `${b ? 700 : 400} ${z}px "Open Sans", Arial, sans-serif`; return mc.measureText(s).width; };
+  const defs = `<defs><linearGradient id="gm§"><stop offset="0" stop-color="#8a929d"/><stop offset=".4" stop-color="#d3d9e0"/><stop offset="1" stop-color="#7b838e"/></linearGradient><linearGradient id="gk§"><stop offset="0" stop-color="#3c434d"/><stop offset=".4" stop-color="#727c89"/><stop offset="1" stop-color="#343a43"/></linearGradient><linearGradient id="gw§" x2="0" y2="1"><stop offset="0" stop-color="#ddb67f"/><stop offset="1" stop-color="#b4854c"/></linearGradient><linearGradient id="gb§" x2="0" y2="1"><stop offset="0" stop-color="#b9c2cc"/><stop offset="1" stop-color="#8f99a5"/></linearGradient><linearGradient id="gc§" x2="0" y2="1"><stop offset="0" stop-color="#5a6473"/><stop offset="1" stop-color="#3b4350"/></linearGradient><linearGradient id="gf§" x2="0" y2="1"><stop offset="0" stop-color="#4b7ff0" stop-opacity=".25"/><stop offset="1" stop-color="#3d74ea" stop-opacity=".95"/></linearGradient><linearGradient id="gg§" x2="0" y2="1"><stop offset="0" stop-color="#a5cf86"/><stop offset="1" stop-color="#86b867"/></linearGradient><radialGradient id="gl§"><stop offset="0" stop-color="#fff6c9"/><stop offset="1" stop-color="#f5c842"/></radialGradient></defs>`;
+  const K = {
+    INK, I2, WAT, RED,
+    t: (x, y, s, o = {}) => `<text x="${x}" y="${y}" font-size="${o.s || 14.5}"${o.b ? ' font-weight="700"' : ''} fill="${o.c || INK}" text-anchor="${o.a || 'middle'}"${o.r ? ` transform="rotate(${o.r} ${x} ${y})"` : ''}>${s}</text>`,
+    h: (x, s) => K.t(x, 22, s, { b: 1, s: 16 }),
+    // label: text block with a leader line that always starts at the edge of the text, never through it
+    lab: (px, py, s, x, y, a = 'start', o = {}) => {
+      const L = Array.isArray(s) ? s : [s], z = o.s || 14.5, lh = z + 3, w = Math.max(...L.map(q => tw(q, z, o.b))), x0 = a === 'start' ? x : a === 'end' ? x - w : x - w / 2, x1 = x0 + w, h = lh * L.length, y0 = y - h / 2, y1 = y + h / 2;
+      let sx, sy; if (px < x0 - 4) { sx = x0 - 5; sy = y; } else if (px > x1 + 4) { sx = x1 + 5; sy = y; } else { sx = Math.max(x0 + 8, Math.min(x1 - 8, px)); sy = py < y ? y0 - 2 : y1 + 3; }
+      const c = o.c || INK, lc = o.lc || I2;
+      return `<line class="ld" x1="${px}" y1="${py}" x2="${sx.toFixed(1)}" y2="${sy.toFixed(1)}" stroke="${lc}" stroke-width="1.4"/><circle cx="${px}" cy="${py}" r="2.8" fill="${lc}"/>` + L.map((q, i) => K.t(x, +(y0 + lh * i + z * .98).toFixed(1), q, { a, s: z, c, b: o.b })).join('');
+    },
+    r: (x, y, w, h, f, o = {}) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${o.r || 0}" fill="${f}"${o.k ? ` stroke="${o.k}" stroke-width="${o.w || 1.5}"` : ''}${o.x || ''}/>`,
+    c: (x, y, r, f, k, w = 1.5) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"${k ? ` stroke="${k}" stroke-width="${w}"` : ''}/>`,
+    p: (d, f, k, w = 2, x = '') => `<path d="${d}" fill="${f || 'none'}"${k ? ` stroke="${k}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"` : ''}${x}/>`,
+    w: (d, c = INK) => K.p(d, 'none', c, 2.6),
+    beaker: (x, y, w, h, liq = 0, col = WAT) => `${liq ? `<path d="M${x + 1} ${y + h - liq} V${y + h - 8} Q${x + 1} ${y + h - 1} ${x + 9} ${y + h - 1} H${x + w - 9} Q${x + w - 1} ${y + h - 1} ${x + w - 1} ${y + h - 8} V${y + h - liq} Z" fill="${col}"/><line x1="${x + 2}" x2="${x + w - 2}" y1="${y + h - liq}" y2="${y + h - liq}" stroke="#fff" stroke-opacity=".7" stroke-width="1.5"/>` : ''}<path d="M${x - 5} ${y - 2} Q${x} ${y} ${x} ${y + 6} V${y + h - 8} Q${x} ${y + h} ${x + 8} ${y + h} H${x + w - 8} Q${x + w} ${y + h} ${x + w} ${y + h - 8} V${y + 6} Q${x + w} ${y} ${x + w + 5} ${y - 2}" fill="none" stroke="${I2}" stroke-width="2.4" stroke-linecap="round"/>`,
+    tube: (x, y, w, h, liq = 0, col = WAT) => { const R = w / 2, B = y + h - R, T = y + h - liq; return `<path d="M${x} ${y} V${B} A${R} ${R} 0 0 0 ${x + w} ${B} V${y} Z" fill="rgba(225,238,250,.25)"/>${liq ? `<path d="M${x + 1} ${T} V${B} A${R - 1} ${R - 1} 0 0 0 ${x + w - 1} ${B} V${T} Z" fill="${col}"/>` : ''}<path d="M${x - 3} ${y} H${x} V${B} A${R} ${R} 0 0 0 ${x + w} ${B} V${y} H${x + w + 3}" fill="none" stroke="${I2}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M${x + w * .22} ${y + 10} V${B - 4}" stroke="#fff" stroke-opacity=".55" stroke-width="2.4" stroke-linecap="round"/>`; },
+    conical: (cx, y, w, h, liq = 0, col = WAT) => { const n = w * .15, S = y + h * .3, B = y + h, hw = t => n + (w / 2 - n) * (t - S) / (B - S), T = B - liq; return `${liq ? `<path d="M${cx - hw(T) + 1} ${T} L${cx - w / 2 + 2} ${B - 1} H${cx + w / 2 - 2} L${cx + hw(T) - 1} ${T} Z" fill="${col}"/>` : ''}<path d="M${cx - n - 4} ${y} H${cx - n} V${S} L${cx - w / 2} ${B - 5} Q${cx - w / 2 - 1} ${B} ${cx - w / 2 + 5} ${B} H${cx + w / 2 - 5} Q${cx + w / 2 + 1} ${B} ${cx + w / 2} ${B - 5} L${cx + n} ${S} V${y} H${cx + n + 4}" fill="none" stroke="${I2}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>`; },
+    burner: (cx, y, h, f = 34) => `${K.p(`M${cx - 6} ${y} Q${cx - 11} ${y - f * .45} ${cx} ${y - f} Q${cx + 11} ${y - f * .45} ${cx + 6} ${y} Z`, 'url(#gf§)')}${K.p(`M${cx - 3} ${y} Q${cx - 5} ${y - f * .25} ${cx} ${y - f * .5} Q${cx + 5} ${y - f * .25} ${cx + 3} ${y} Z`, '#bfe0ff')}${K.r(cx - 7, y, 14, h - 8, 'url(#gm§)', { r: 1, k: '#5d6570', w: 1 })}${K.r(cx - 9, y + h - 22, 18, 9, '#c79a3a', { r: 2 })}${K.c(cx, y + h - 17.5, 2.4, '#4a3a14')}${K.p(`M${cx - 22} ${y + h} Q${cx - 20} ${y + h - 9} ${cx} ${y + h - 9} Q${cx + 20} ${y + h - 9} ${cx + 22} ${y + h} Z`, 'url(#gk§)')}`,
+    tripod: (cx, y, w, h) => `${K.p(`M${cx - w / 2 + 6} ${y + 4} L${cx - w / 2 - 3} ${y + h} M${cx + w / 2 - 6} ${y + 4} L${cx + w / 2 + 3} ${y + h}`, 'none', '#6d7580', 4)}${K.r(cx - w / 2, y, w, 4.5, '#6d7580', { r: 2 })}${K.r(cx - w / 2 + 6, y - 3, w - 12, 3, '#b9bec5')}`,
+    thermo: (x, y, h, f = .5) => `${K.r(x - 4, y, 8, h, '#f4f7fa', { r: 4, k: I2, w: 1.3 })}${K.r(x - 1.7, y + h * (1 - f), 3.4, h * f, RED)}${K.c(x, y + h, 6.5, RED, I2, 1)}`,
+    watch: (x, y, r) => `${K.r(x - 4, y - r - 9, 8, 9, 'url(#gm§)', { r: 1 })}${K.c(x, y, r, '#fbfcfd', '#4d5561', 3.5)}${[...Array(12)].map((_, i) => { const a = i * Math.PI / 6; return `<line x1="${(x + Math.sin(a) * (r - 5)).toFixed(1)}" y1="${(y - Math.cos(a) * (r - 5)).toFixed(1)}" x2="${(x + Math.sin(a) * (r - 8)).toFixed(1)}" y2="${(y - Math.cos(a) * (r - 8)).toFixed(1)}" stroke="#4d5561" stroke-width="1.3"/>`; }).join('')}${K.p(`M${x} ${y} L${x + r * .4} ${y - r * .45}`, 'none', RED, 2)}${K.c(x, y, 2.2, '#4d5561')}`,
+    stand: (x, y0, y1, bx, bw) => `${K.r(bx, y1, bw, 10, 'url(#gc§)', { r: 3 })}${K.r(x - 4, y0, 8, y1 - y0, 'url(#gm§)', { r: 2 })}`,
+    bal: (x, y, w, s) => `${K.r(x + w * .1, y - 7, w * .8, 6, 'url(#gm§)', { r: 3 })}${K.p(`M${x + 6} ${y} H${x + w - 6} L${x + w} ${y + 28} H${x} Z`, 'url(#gc§)')}${K.r(x + w / 2 - 36, y + 6, 72, 17, '#d8ecd0', { r: 3 })}${K.t(x + w / 2, y + 19.5, s, { b: 1, s: 13, c: '#1c2a1c' })}`,
+    rulerH: (x, y, w, n, f, o = {}) => `${K.r(x, y, w, o.h || 22, '#f5e4b3', { r: 2, k: '#a08c4f', w: 1.2 })}${[...Array(n + 1)].map((_, i) => { const X = x + 8 + i * (w - 16) / n, m = i % (o.m || 5) === 0; return `<line x1="${X}" x2="${X}" y1="${y}" y2="${y + (m ? 9 : 5)}" stroke="#5b4d22" stroke-width="1.2"/>${m && f ? K.t(X, y + 19, f(i), { s: 11, c: '#3c3315' }) : ''}`; }).join('')}`,
+    rulerV: (x, y, w, h, n, f, o = {}) => `${K.r(x, y, w, h, '#f5e4b3', { r: 2, k: '#a08c4f', w: 1.2 })}${[...Array(n + 1)].map((_, i) => { const Y = y + h - i * h / n, m = i % (o.m || 5) === 0; return `${i % n ? `<line x1="${x}" x2="${x + (m ? 9 : 5)}" y1="${Y}" y2="${Y}" stroke="#5b4d22" stroke-width="1.2"/>` : ''}${m && f ? K.t(x + w - 2, i === 0 ? Y - 2 : i === n ? Y + 10 : Y + 4, f(i), { s: 10.5, c: '#3c3315', a: 'end' }) : ''}`; }).join('')}`,
+    ar: (a, b, c, d, col = INK, w = 2, both) => { const L = Math.hypot(c - a, d - b), u = (c - a) / L, v = (d - b) / L, s = 9, q = 4.5, hd = (X, Y, m) => `<polygon points="${X.toFixed(1)},${Y.toFixed(1)} ${(X - m * u * s - v * q).toFixed(1)},${(Y - m * v * s + u * q).toFixed(1)} ${(X - m * u * s + v * q).toFixed(1)},${(Y - m * v * s - u * q).toFixed(1)}" fill="${col}"/>`; return `<line x1="${both ? a + u * s : a}" y1="${both ? b + v * s : b}" x2="${c - u * s}" y2="${d - v * s}" stroke="${col}" stroke-width="${w}"/>${hd(c, d, 1)}${both ? hd(a, b, -1) : ''}`; },
+    ax: (x, y, w, h, xl, yl, off = 14) => `<path d="M${x} ${y} V${y + h} H${x + w}" fill="none" stroke="${I2}" stroke-width="1.8"/>${K.t(x + w / 2, y + h + 24, xl, { s: 14 })}${K.t(x - off, y + h / 2, yl, { s: 14, r: -90 })}`,
+    m: (x, y, l, r = 17) => `${K.c(x, y, r, 'var(--panel)', INK, 2.6)}${K.t(x, y + 6, l, { b: 1, s: 17 })}`,
+    cell: (x, y) => `<line x1="${x - 5}" x2="${x - 5}" y1="${y - 17}" y2="${y + 17}" stroke="${INK}" stroke-width="2.6"/><line x1="${x + 5}" x2="${x + 5}" y1="${y - 9}" y2="${y + 9}" stroke="${INK}" stroke-width="5"/>`,
+    res: (x, y, w = 46) => K.r(x - w / 2, y - 9, w, 18, 'var(--panel)', { k: INK, w: 2.6 }),
+    box: (x, y, w, h, L) => `${K.r(x, y, w, h, 'var(--panel)', { r: 8, k: I2, w: 1.5 })}${L.map((q, i) => K.t(x + w / 2, y + 20 + i * 18, q[0] === '*' ? q.slice(1) : q, { b: q[0] === '*', s: 14 })).join('')}`,
+    bub: a => a.map(([x, y, r]) => K.c(x, y, r, 'rgba(255,255,255,.75)', I2, 1.1)).join(''),
+    // a limb: thick rounded stroke with an outline
+    limb: (d, w, c, o = '#00000040') => K.p(d, 'none', o, w + 2.4) + K.p(d, 'none', c, w),
+  };
+  K.make = (A, B, h, lbl) => {
+    const one = (vb, inner, cls, id) => `<svg class="${cls}" viewBox="${vb}" role="img" aria-label="${lbl}">${(defs + inner).replaceAll('§', id)}</svg>`, bh = typeof h === 'number' ? [h, h] : h, H = Math.max(...bh);
+    return `<div class="stage rpfig" style="margin-bottom:14px">${one(`0 0 780 ${H}`, `<g>${A}</g><g transform="translate(400 0)">${B}</g>`, 'rpw', 'w')}${one(`-4 0 388 ${bh[0] + bh[1] + 14}`, `<g>${A}</g><line x1="20" x2="360" y1="${bh[0] + 4}" y2="${bh[0] + 4}" stroke="var(--line)" stroke-width="1.5"/><g transform="translate(0 ${bh[0] + 14})">${B}</g>`, 'rps', 's')}</div>`;
+  };
+  return K;
+})();
+{ const st = document.createElement('style'); st.textContent = '.rpfig .rps{display:none!important}.rpfig svg{min-width:0!important;max-width:1000px;margin:0 auto}@media (max-width:600px){.rpfig .rpw{display:none!important}.rpfig .rps{display:block!important}}'; document.head.appendChild(st); }
+
+Object.assign(RPDIAG, (K => {
+  const S1 = '#8a5a3c', S1d = '#754a30', S2 = '#e0b48f', S2d = '#cb9b76';
+  const arm = over => `${K.r(6, 258, 166, 12, 'url(#gw§)', { r: 2 })}${K.r(22, 270, 12, 44, '#a5784a')}${K.r(140, 270, 12, 44, '#a5784a')}
+    ${K.limb('M8 240 H62', 30, '#2f6f73')}${K.limb('M74 241 L168 241', 21, S1)}${K.limb('M176 240 H186', 27, S1)}${K.limb('M186 251 Q214 262 252 252', 10, S1d)}${K.limb('M186 243 Q212 252 254 241', 10, S1d)}`;
+  const thumb = x => K.limb(`M186 233 Q204 226 ${x} 232`, 11, S1);
+  const cress = (x, y, h, c, lean = 0) => `${K.p(`M${x} ${y} ${lean ? `C${x} ${y - h * .55} ${x + 6} ${y - h * .85} ${x + lean} ${y - h}` : `V${y - h}`}`, 'none', c, 3.6)}<ellipse cx="${x + lean - 5}" cy="${y - h - 2}" rx="7" ry="4" fill="${c}" transform="rotate(${lean ? 45 : 20} ${x + lean - 5} ${y - h - 2})"/><ellipse cx="${x + lean + 5}" cy="${y - h - 2}" rx="7" ry="4" fill="${c}" transform="rotate(${lean ? 65 : -20} ${x + lean + 5} ${y - h - 2})"/>`;
+  const dish = (cx, y, w) => `${K.r(cx - w / 2 + 5, y - 9, w - 10, 10, '#fbfcfd', { r: 4, k: '#c4c9cf', w: 1 })}${K.p(`M${cx - w / 2} ${y - 7} V${y + 5} H${cx + w / 2} V${y - 7}`, 'rgba(200,220,235,.35)', '#7b838e', 2)}`;
+  const daisy = (x, y) => `${[0, 1, 2, 3, 4].map(i => K.c((x + Math.cos(i * 1.257) * 3).toFixed(1), (y + Math.sin(i * 1.257) * 3).toFixed(1), 2, '#fff')).join('')}${K.c(x, y, 1.8, '#f0b81e')}`;
+  return {
+  rpRT: () => K.make(`${K.h(190, 'Before the drop')}
+    ${K.limb('M300 34 Q270 40 248 50', 15, S2)}${arm()}${K.rulerV(215, 50, 30, 176, 30, i => i, { m: 10 })}${K.limb('M250 52 Q238 58 224 60', 10, S2d)}${K.limb('M252 44 H262', 14, S2)}${thumb(206)}
+    <line x1="196" x2="262" y1="226" y2="226" stroke="${K.RED}" stroke-width="1.8" stroke-dasharray="4 3"/>
+    ${K.lab(262, 226, ['zero level', 'with the top', 'of the thumb'], 280, 226)}${K.lab(244, 100, ['partner holds', 'the ruler, then', 'drops it without', 'warning'], 264, 110)}${K.lab(100, 232, ['forearm resting', 'on the table'], 92, 180, 'middle')}`,
+  `${K.h(190, 'After the catch')}
+    ${arm()}${K.rulerV(215, 118, 30, 176, 30, i => i, { m: 10 })}${thumb(226)}
+    <line x1="196" x2="262" y1="226" y2="226" stroke="${K.RED}" stroke-width="1.8" stroke-dasharray="4 3"/>
+    ${K.lab(262, 226, ['read the', 'distance at', 'the top of', 'the thumb'], 280, 226)}${K.ar(256, 60, 256, 104, K.I2)}${K.t(266, 86, 'ruler falls', { a: 'start', s: 14, c: K.I2 })}
+    ${K.box(10, 44, 186, 88, ['*Shorter distance =', '*faster reaction', 'Use a conversion table', 'to find the time'])}`, 324, 'Reaction time: the ruler drop test'),
+  rpPR: () => K.make(`${K.h(95, 'Darkness')}${K.h(285, 'Light from above')}
+    ${K.r(18, 44, 154, 206, '#33363c', { r: 2, k: '#8a929d', w: 2.4 })}${dish(95, 236, 126)}${[-40, -14, 12, 38].map(d => cress(95 + d, 228, 124, '#ece58f')).join('')}
+    ${K.p('M208 44 V250 H362 V44', 'none', '#8a929d', 2.4)}${[245, 285, 325].map(x => K.ar(x, 40, x, 78, '#e8a200', 2.4)).join('')}${dish(285, 236, 126)}${[-40, -14, 12, 38].map(d => cress(285 + d, 228, 66, '#4c9a45')).join('')}
+    ${K.t(95, 274, 'tall, pale and thin')}${K.t(285, 274, 'shorter, green')}${K.t(285, 292, 'and upright')}`,
+  `${K.h(190, 'Light from one side')}
+    ${K.p('M232 104 V44 H30 V250 H232 V152', 'none', '#8a929d', 2.8)}${[112, 128, 144].map(y => K.ar(296, y, 240, y, '#e8a200', 2.4)).join('')}
+    ${dish(128, 236, 150)}${[-50, -20, 10, 40].map(d => cress(128 + d, 228, 66, '#4c9a45', 26)).join('')}
+    ${K.lab(232, 104, 'slit in the box', 258, 74)}${K.lab(196, 172, ['shoots bend', 'towards the light'], 252, 190)}${K.lab(170, 233, ['cress on damp', 'cotton wool'], 252, 244)}
+    ${K.t(190, 288, 'Measure the angle of bending with a protractor', { s: 14, c: K.I2 })}`, 305, 'Plant responses: seedlings grown in different light'),
+  rpFI: () => K.make(`${K.h(190, 'Random quadrats')}
+    ${K.r(44, 66, 306, 192, 'url(#gg§)', { r: 2 })}${[...Array(46)].map((_, i) => daisy(+(56 + ((i * .7549 + .31) % 1) * 284).toFixed(1), +(76 + ((i * .5698 + .17) % 1) * 172).toFixed(1))).join('')}
+    ${K.r(32, 58, 10, 212, '#f2c230', { k: '#a5801a', w: 1 })}${K.r(32, 260, 318, 10, '#f2c230', { k: '#a5801a', w: 1 })}${[...Array(10)].map((_, i) => `<path d="M${64 + i * 29} 260 v5 M32 ${240 - i * 18} h5" stroke="#5b4d22" stroke-width="1.2"/>`).join('')}
+    ${[[84, 92], [210, 132], [298, 84], [130, 200], [262, 206]].map(([a, b]) => K.r(a, b, 36, 36, 'rgba(255,255,255,.18)', { k: '#c0281c', w: 3 })).join('')}
+    ${K.lab(228, 132, 'quadrats at random coordinates', 200, 46, 'middle')}${K.lab(200, 266, 'tape measures at right angles', 196, 292, 'middle')}`,
+  `${K.h(190, 'Transect')}
+    ${K.r(20, 66, 340, 192, 'url(#gg§)', { r: 2 })}${K.p('M20 66 V258 H66 q8 -14 0 -26 q9 -12 0 -26 q9 -14 0 -28 q9 -12 0 -26 q8 -14 0 -30 q8 -14 0 -30 V66 Z', '#3f6e2c')}${K.p('M66 66 L130 66 V258 H66 Z', '#1f3a16', null, 0, ' opacity=".25"')}
+    ${[...Array(40)].map((_, i) => { const u = (i * .7549 + .4) % 1; return daisy(+(100 + Math.sqrt(u) * 250).toFixed(1), +(76 + ((i * .5698 + .3) % 1) * 172).toFixed(1)); }).join('')}
+    ${K.r(70, 159, 288, 8, '#f2c230', { k: '#a5801a', w: 1 })}${[0, 1, 2, 3, 4].map(i => K.r(82 + i * 56, 145, 36, 36, 'rgba(255,255,255,.18)', { k: '#c0281c', w: 3 })).join('')}
+    ${K.lab(44, 80, 'hedge (shade)', 64, 46, 'middle')}${K.lab(214, 145, 'quadrats at regular intervals', 250, 46, 'middle')}${K.t(190, 296, 'Measure the light intensity at each quadrat', { s: 14, c: K.I2 })}`, 312, 'Field investigations: random quadrats and a transect'),
+  rpDE: () => K.make(`${K.h(150, 'Warm the milk and lipase')}
+    ${K.beaker(18, 110, 226, 150, 116, 'rgba(90,160,235,.28)')}${K.tube(48, 60, 38, 186, 88, '#f0a3c4')}${K.tube(124, 60, 38, 186, 56, '#e9e0a4')}${K.thermo(212, 48, 180, .5)}
+    ${K.lab(214, 92, 'thermometer', 262, 78)}${K.lab(232, 160, ['water bath', 'at a set', 'temperature'], 262, 152)}${K.lab(67, 226, ['milk, sodium carbonate,', 'phenolphthalein (pink)'], 86, 294, 'middle')}${K.lab(143, 232, ['lipase', 'solution'], 214, 294, 'middle')}`,
+  `${K.h(190, 'Mix, then time the change')}
+    ${K.tube(52, 56, 42, 180, 104, '#f0a3c4')}${K.tube(286, 56, 42, 180, 104, '#fbfaf4')}${K.watch(190, 108, 34)}${K.ar(120, 176, 260, 176, K.I2, 2.4)}
+    ${K.t(73, 258, 'pink')}${K.t(307, 258, 'no longer pink')}${K.t(190, 200, 'time this', { s: 14, c: K.I2 })}${K.t(190, 290, 'Rate = 1000 ÷ time', { b: 1, s: 17 })}`, 318, 'Decay: rate of pH change of milk'),
+  }; })(RK));
 
 /* ---- sims_core.js ---- */
 /* ===== simulation helpers ===== */
@@ -16613,45 +16819,99 @@ const G = {
   conical: (x, y, s = 1, liq = 0, col = 'rgba(80,150,230,.3)') => `${liq ? `<path d="M${x - 46 * s + liq * .4} ${y + 80 * s - liq} L${x - 50 * s} ${y + 80 * s} H${x + 50 * s} L${x + 46 * s - liq * .4} ${y + 80 * s - liq} Z" fill="${col}"/>` : ''}<path d="M${x - 12 * s} ${y} V${y + 25 * s} L${x - 50 * s} ${y + 80 * s} H${x + 50 * s} L${x + 12 * s} ${y + 25 * s} V${y}" fill="none" stroke="var(--ink2)" stroke-width="3"/>`,
   tube: (x, y, w, h, liq = 0, col = 'rgba(80,150,230,.3)') => `${liq ? `<path d="M${x + 2} ${y + h - liq} V${y + h - w / 2} A${w / 2 - 2} ${w / 2 - 2} 0 0 0 ${x + w - 2} ${y + h - w / 2} V${y + h - liq} Z" fill="${col}"/>` : ''}<path d="M${x} ${y} V${y + h - w / 2} A${w / 2} ${w / 2} 0 0 0 ${x + w} ${y + h - w / 2} V${y}" fill="none" stroke="var(--ink2)" stroke-width="2.5"/>`,
 };
-const RPDIAG = {
-  rp5: () => wrapSvg(`
-    ${D.t(190, 26, 'Method 1: volume of gas', { b: 1 })}${D.t(570, 26, 'Method 2: disappearing cross', { b: 1 })}
-    <line x1="380" y1="40" x2="380" y2="330" stroke="var(--line)" stroke-width="2" stroke-dasharray="6 6"/>
-    ${G.conical(90, 130, 1, 30, 'rgba(80,150,230,.3)')}<rect x="78" y="120" width="24" height="14" fill="#333"/>
-    <path d="M90 120 V90 H180" fill="none" stroke="var(--ink2)" stroke-width="3"/>
-    <rect x="180" y="76" width="130" height="28" fill="rgba(200,220,255,.4)" stroke="var(--ink2)" stroke-width="2.5"/>${[0, 1, 2, 3, 4, 5].map(i => `<line x1="${190 + i * 20}" y1="76" x2="${190 + i * 20}" y2="84" stroke="var(--ink2)" stroke-width="1.5"/>`).join('')}<rect x="250" y="72" width="6" height="36" fill="#555"/><rect x="256" y="88" width="70" height="5" fill="#555"/>
-    <rect x="70" y="200" width="30" height="4" fill="#9aa1aa"/>
-    ${D.lab(240, 104, 'gas syringe', 240, 140)}${D.lab(85, 202, 'magnesium ribbon', 160, 245)}${D.lab(120, 190, 'hydrochloric acid', 160, 215)}
-    ${D.t(190, 290, 'Record the volume of gas', { s: 13, c: 'ink2' })}${D.t(190, 308, 'every 10 seconds.', { s: 13, c: 'ink2' })}
-    <rect x="500" y="240" width="140" height="70" fill="#fff" stroke="var(--ink2)" stroke-width="1.5"/><path d="M548 275 L592 275 M570 253 L570 297" stroke="#111" stroke-width="7"/>
-    ${G.conical(570, 150, 1, 40, 'rgba(240,230,190,.7)')}
-    <path d="M570 60 V130" stroke="var(--ink2)" stroke-width="2" stroke-dasharray="4 4"/><circle cx="570" cy="54" r="7" fill="none" stroke="var(--ink2)" stroke-width="2"/>
-    ${D.lab(575, 56, 'look down', 610, 56)}${D.lab(605, 220, 'thiosulfate + acid', 650, 180)}${D.lab(510, 290, 'cross on paper', 490, 225, 'end')}
-    ${D.t(570, 332, 'Time until the cross disappears.', { s: 13, c: 'ink2' })}${D.t(190, 332, 'Repeat with different acid concentrations.', { s: 13, c: 'ink2' })}`, 350, 'Rates of reaction: gas syringe and disappearing cross methods'),
-  rp6: () => wrapSvg(`
-    ${G.beaker(230, 40, 300, 280, 40, 'rgba(80,150,230,.3)')}<rect x="215" y="30" width="330" height="10" fill="#9aa1aa"/>
-    <rect x="270" y="38" width="220" height="262" fill="#fffdf3" stroke="var(--ink2)" stroke-width="2"/>
-    <rect x="271" y="200" width="218" height="99" fill="rgba(80,150,230,.15)"/>
-    <line x1="270" y1="250" x2="490" y2="250" stroke="#555" stroke-width="1.5"/><line x1="270" y1="200" x2="490" y2="200" stroke="var(--elec)" stroke-width="1.5" stroke-dasharray="6 4"/>
-    ${[[310, ['#d6336c', '#1d5fb4'], [230, 215]], [370, ['#d6336c'], [230]], [430, ['#2b9348'], [222]]].map(([cx, cols, ys]) => cols.map((c, k) => `<ellipse cx="${cx}" cy="${ys[k]}" rx="9" ry="7" fill="${c}" opacity=".85"/>`).join('') + `<circle cx="${cx}" cy="250" r="3" fill="#777"/>`).join('')}
-    ${D.lab(490, 250, 'pencil start line', 560, 260)}${D.lab(490, 200, 'solvent front', 560, 200)}${D.lab(500, 295, 'solvent level below the line', 560, 300)}${D.lab(275, 120, 'chromatography paper', 180, 110, 'end')}${D.lab(545, 35, 'lid (stops solvent evaporating)', 560, 60)}
-    ${D.t(380, 335, 'Rf = distance moved by substance ÷ distance moved by solvent', { s: 15, b: 1 })}`, 350, 'Paper chromatography apparatus'),
-  rp7: () => wrapSvg(`
-    ${D.t(140, 26, 'Flame test', { b: 1 })}${D.t(390, 26, 'Sodium hydroxide', { b: 1 })}${D.t(640, 26, 'Anion tests', { b: 1 })}
-    ${G.flame(140, 210)}<path d="M128 210 Q140 140 152 210 Z" fill="#d0103a" opacity=".7"/><line x1="220" y1="110" x2="150" y2="170" stroke="#9aa1aa" stroke-width="3"/><circle cx="150" cy="170" r="5" fill="none" stroke="#9aa1aa" stroke-width="2"/>
-    ${D.lab(200, 128, 'clean nichrome wire loop', 210, 80)}${D.lab(132, 195, 'blue (roaring) flame', 20, 130, 'start')}${D.t(140, 300, 'Bunsen burner', { s: 13, c: 'ink2' })}
-    ${G.tube(370, 90, 40, 170, 80, 'rgba(80,150,230,.3)')}${[0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => `<circle cx="${378 + (i * 13) % 26}" cy="${240 - (i * 11) % 40}" r="4" fill="#3b7dd8"/>`).join('')}<path d="M390 50 V82" stroke="var(--ink2)" stroke-width="3"/><circle cx="390" cy="86" r="3" fill="rgba(80,150,230,.9)"/>
-    ${D.lab(390, 60, 'add a few drops of NaOH(aq)', 420, 60)}${D.lab(400, 230, 'coloured precipitate', 430, 300)}
-    ${G.tube(620, 90, 40, 170, 80, 'rgba(80,150,230,.3)')}${[0, 1, 2, 3, 4, 5, 6, 7].map(i => `<circle cx="${628 + (i * 13) % 26}" cy="${242 - (i * 11) % 36}" r="4" fill="#f4f4f4" stroke="#aaa"/>`).join('')}
-    ${D.t(640, 290, 'halides: HNO₃ then AgNO₃', { s: 13 })}${D.t(640, 308, 'sulfates: HCl then BaCl₂', { s: 13 })}${D.t(640, 326, 'carbonates: acid → CO₂', { s: 13 })}`, 350, 'Tests for ions apparatus'),
-  rp8: () => wrapSvg(`
-    ${G.conical(120, 120, 1, 40, 'rgba(80,150,230,.3)')}<rect x="108" y="110" width="24" height="14" fill="#333"/>${G.tripod(120, 200, 110)}<rect x="62" y="196" width="116" height="5" fill="#bbb"/>${G.flame(120, 226)}
-    <line x1="132" y1="110" x2="132" y2="70" stroke="var(--ink2)" stroke-width="3"/><path d="M132 70 L430 150" stroke="var(--ink2)" stroke-width="18" stroke-linecap="round" opacity=".35"/><path d="M132 70 L430 150" stroke="var(--ink2)" stroke-width="3"/>
-    ${G.tube(420, 150, 40, 140, 40, 'rgba(80,150,230,.3)')}${G.beaker(395, 200, 90, 100, 70, 'rgba(160,200,255,.35)')}
-    ${D.lab(100, 185, 'salty water sample', 30, 300, 'start')}${D.lab(260, 100, 'condenser / delivery tube (cold water around it)', 260, 50)}${D.lab(440, 270, 'distilled water collects', 500, 260)}${D.lab(470, 230, 'ice-water bath', 500, 220)}
-    <rect x="560" y="60" width="160" height="110" rx="10" fill="var(--panel)" stroke="var(--ink2)" stroke-width="2"/>
-    ${D.t(640, 84, 'Before distilling:', { b: 1, s: 14 })}${D.t(640, 106, 'test the pH (pH meter or', { s: 13 })}${D.t(640, 124, 'universal indicator)', { s: 13 })}${D.t(640, 146, 'evaporate a known mass', { s: 13 })}${D.t(640, 164, 'to find dissolved solids', { s: 13 })}`, 330, 'Analysis and purification of water: distillation'),
-};
+const RPDIAG = {};
+/* ===== Practical apparatus drawings (one shared kit; two 380-wide halves: side by side on PC and paper, stacked on phones) ===== */
+const RK = (() => {
+  const INK = 'var(--ink)', I2 = 'var(--ink2)', WAT = 'rgba(90,160,235,.38)', RED = '#d23b2e';
+  let mc; const tw = (s, z, b) => { mc = mc || document.createElement('canvas').getContext('2d'); mc.font = `${b ? 700 : 400} ${z}px "Open Sans", Arial, sans-serif`; return mc.measureText(s).width; };
+  const defs = `<defs><linearGradient id="gm§"><stop offset="0" stop-color="#8a929d"/><stop offset=".4" stop-color="#d3d9e0"/><stop offset="1" stop-color="#7b838e"/></linearGradient><linearGradient id="gk§"><stop offset="0" stop-color="#3c434d"/><stop offset=".4" stop-color="#727c89"/><stop offset="1" stop-color="#343a43"/></linearGradient><linearGradient id="gw§" x2="0" y2="1"><stop offset="0" stop-color="#ddb67f"/><stop offset="1" stop-color="#b4854c"/></linearGradient><linearGradient id="gb§" x2="0" y2="1"><stop offset="0" stop-color="#b9c2cc"/><stop offset="1" stop-color="#8f99a5"/></linearGradient><linearGradient id="gc§" x2="0" y2="1"><stop offset="0" stop-color="#5a6473"/><stop offset="1" stop-color="#3b4350"/></linearGradient><linearGradient id="gf§" x2="0" y2="1"><stop offset="0" stop-color="#4b7ff0" stop-opacity=".25"/><stop offset="1" stop-color="#3d74ea" stop-opacity=".95"/></linearGradient><linearGradient id="gg§" x2="0" y2="1"><stop offset="0" stop-color="#a5cf86"/><stop offset="1" stop-color="#86b867"/></linearGradient><radialGradient id="gl§"><stop offset="0" stop-color="#fff6c9"/><stop offset="1" stop-color="#f5c842"/></radialGradient></defs>`;
+  const K = {
+    INK, I2, WAT, RED,
+    t: (x, y, s, o = {}) => `<text x="${x}" y="${y}" font-size="${o.s || 14.5}"${o.b ? ' font-weight="700"' : ''} fill="${o.c || INK}" text-anchor="${o.a || 'middle'}"${o.r ? ` transform="rotate(${o.r} ${x} ${y})"` : ''}>${s}</text>`,
+    h: (x, s) => K.t(x, 22, s, { b: 1, s: 16 }),
+    // label: text block with a leader line that always starts at the edge of the text, never through it
+    lab: (px, py, s, x, y, a = 'start', o = {}) => {
+      const L = Array.isArray(s) ? s : [s], z = o.s || 14.5, lh = z + 3, w = Math.max(...L.map(q => tw(q, z, o.b))), x0 = a === 'start' ? x : a === 'end' ? x - w : x - w / 2, x1 = x0 + w, h = lh * L.length, y0 = y - h / 2, y1 = y + h / 2;
+      let sx, sy; if (px < x0 - 4) { sx = x0 - 5; sy = y; } else if (px > x1 + 4) { sx = x1 + 5; sy = y; } else { sx = Math.max(x0 + 8, Math.min(x1 - 8, px)); sy = py < y ? y0 - 2 : y1 + 3; }
+      const c = o.c || INK, lc = o.lc || I2;
+      return `<line class="ld" x1="${px}" y1="${py}" x2="${sx.toFixed(1)}" y2="${sy.toFixed(1)}" stroke="${lc}" stroke-width="1.4"/><circle cx="${px}" cy="${py}" r="2.8" fill="${lc}"/>` + L.map((q, i) => K.t(x, +(y0 + lh * i + z * .98).toFixed(1), q, { a, s: z, c, b: o.b })).join('');
+    },
+    r: (x, y, w, h, f, o = {}) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${o.r || 0}" fill="${f}"${o.k ? ` stroke="${o.k}" stroke-width="${o.w || 1.5}"` : ''}${o.x || ''}/>`,
+    c: (x, y, r, f, k, w = 1.5) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"${k ? ` stroke="${k}" stroke-width="${w}"` : ''}/>`,
+    p: (d, f, k, w = 2, x = '') => `<path d="${d}" fill="${f || 'none'}"${k ? ` stroke="${k}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"` : ''}${x}/>`,
+    w: (d, c = INK) => K.p(d, 'none', c, 2.6),
+    beaker: (x, y, w, h, liq = 0, col = WAT) => `${liq ? `<path d="M${x + 1} ${y + h - liq} V${y + h - 8} Q${x + 1} ${y + h - 1} ${x + 9} ${y + h - 1} H${x + w - 9} Q${x + w - 1} ${y + h - 1} ${x + w - 1} ${y + h - 8} V${y + h - liq} Z" fill="${col}"/><line x1="${x + 2}" x2="${x + w - 2}" y1="${y + h - liq}" y2="${y + h - liq}" stroke="#fff" stroke-opacity=".7" stroke-width="1.5"/>` : ''}<path d="M${x - 5} ${y - 2} Q${x} ${y} ${x} ${y + 6} V${y + h - 8} Q${x} ${y + h} ${x + 8} ${y + h} H${x + w - 8} Q${x + w} ${y + h} ${x + w} ${y + h - 8} V${y + 6} Q${x + w} ${y} ${x + w + 5} ${y - 2}" fill="none" stroke="${I2}" stroke-width="2.4" stroke-linecap="round"/>`,
+    tube: (x, y, w, h, liq = 0, col = WAT) => { const R = w / 2, B = y + h - R, T = y + h - liq; return `<path d="M${x} ${y} V${B} A${R} ${R} 0 0 0 ${x + w} ${B} V${y} Z" fill="rgba(225,238,250,.25)"/>${liq ? `<path d="M${x + 1} ${T} V${B} A${R - 1} ${R - 1} 0 0 0 ${x + w - 1} ${B} V${T} Z" fill="${col}"/>` : ''}<path d="M${x - 3} ${y} H${x} V${B} A${R} ${R} 0 0 0 ${x + w} ${B} V${y} H${x + w + 3}" fill="none" stroke="${I2}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M${x + w * .22} ${y + 10} V${B - 4}" stroke="#fff" stroke-opacity=".55" stroke-width="2.4" stroke-linecap="round"/>`; },
+    conical: (cx, y, w, h, liq = 0, col = WAT) => { const n = w * .15, S = y + h * .3, B = y + h, hw = t => n + (w / 2 - n) * (t - S) / (B - S), T = B - liq; return `${liq ? `<path d="M${cx - hw(T) + 1} ${T} L${cx - w / 2 + 2} ${B - 1} H${cx + w / 2 - 2} L${cx + hw(T) - 1} ${T} Z" fill="${col}"/>` : ''}<path d="M${cx - n - 4} ${y} H${cx - n} V${S} L${cx - w / 2} ${B - 5} Q${cx - w / 2 - 1} ${B} ${cx - w / 2 + 5} ${B} H${cx + w / 2 - 5} Q${cx + w / 2 + 1} ${B} ${cx + w / 2} ${B - 5} L${cx + n} ${S} V${y} H${cx + n + 4}" fill="none" stroke="${I2}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>`; },
+    burner: (cx, y, h, f = 34) => `${K.p(`M${cx - 6} ${y} Q${cx - 11} ${y - f * .45} ${cx} ${y - f} Q${cx + 11} ${y - f * .45} ${cx + 6} ${y} Z`, 'url(#gf§)')}${K.p(`M${cx - 3} ${y} Q${cx - 5} ${y - f * .25} ${cx} ${y - f * .5} Q${cx + 5} ${y - f * .25} ${cx + 3} ${y} Z`, '#bfe0ff')}${K.r(cx - 7, y, 14, h - 8, 'url(#gm§)', { r: 1, k: '#5d6570', w: 1 })}${K.r(cx - 9, y + h - 22, 18, 9, '#c79a3a', { r: 2 })}${K.c(cx, y + h - 17.5, 2.4, '#4a3a14')}${K.p(`M${cx - 22} ${y + h} Q${cx - 20} ${y + h - 9} ${cx} ${y + h - 9} Q${cx + 20} ${y + h - 9} ${cx + 22} ${y + h} Z`, 'url(#gk§)')}`,
+    tripod: (cx, y, w, h) => `${K.p(`M${cx - w / 2 + 6} ${y + 4} L${cx - w / 2 - 3} ${y + h} M${cx + w / 2 - 6} ${y + 4} L${cx + w / 2 + 3} ${y + h}`, 'none', '#6d7580', 4)}${K.r(cx - w / 2, y, w, 4.5, '#6d7580', { r: 2 })}${K.r(cx - w / 2 + 6, y - 3, w - 12, 3, '#b9bec5')}`,
+    thermo: (x, y, h, f = .5) => `${K.r(x - 4, y, 8, h, '#f4f7fa', { r: 4, k: I2, w: 1.3 })}${K.r(x - 1.7, y + h * (1 - f), 3.4, h * f, RED)}${K.c(x, y + h, 6.5, RED, I2, 1)}`,
+    watch: (x, y, r) => `${K.r(x - 4, y - r - 9, 8, 9, 'url(#gm§)', { r: 1 })}${K.c(x, y, r, '#fbfcfd', '#4d5561', 3.5)}${[...Array(12)].map((_, i) => { const a = i * Math.PI / 6; return `<line x1="${(x + Math.sin(a) * (r - 5)).toFixed(1)}" y1="${(y - Math.cos(a) * (r - 5)).toFixed(1)}" x2="${(x + Math.sin(a) * (r - 8)).toFixed(1)}" y2="${(y - Math.cos(a) * (r - 8)).toFixed(1)}" stroke="#4d5561" stroke-width="1.3"/>`; }).join('')}${K.p(`M${x} ${y} L${x + r * .4} ${y - r * .45}`, 'none', RED, 2)}${K.c(x, y, 2.2, '#4d5561')}`,
+    stand: (x, y0, y1, bx, bw) => `${K.r(bx, y1, bw, 10, 'url(#gc§)', { r: 3 })}${K.r(x - 4, y0, 8, y1 - y0, 'url(#gm§)', { r: 2 })}`,
+    bal: (x, y, w, s) => `${K.r(x + w * .1, y - 7, w * .8, 6, 'url(#gm§)', { r: 3 })}${K.p(`M${x + 6} ${y} H${x + w - 6} L${x + w} ${y + 28} H${x} Z`, 'url(#gc§)')}${K.r(x + w / 2 - 36, y + 6, 72, 17, '#d8ecd0', { r: 3 })}${K.t(x + w / 2, y + 19.5, s, { b: 1, s: 13, c: '#1c2a1c' })}`,
+    rulerH: (x, y, w, n, f, o = {}) => `${K.r(x, y, w, o.h || 22, '#f5e4b3', { r: 2, k: '#a08c4f', w: 1.2 })}${[...Array(n + 1)].map((_, i) => { const X = x + 8 + i * (w - 16) / n, m = i % (o.m || 5) === 0; return `<line x1="${X}" x2="${X}" y1="${y}" y2="${y + (m ? 9 : 5)}" stroke="#5b4d22" stroke-width="1.2"/>${m && f ? K.t(X, y + 19, f(i), { s: 11, c: '#3c3315' }) : ''}`; }).join('')}`,
+    rulerV: (x, y, w, h, n, f, o = {}) => `${K.r(x, y, w, h, '#f5e4b3', { r: 2, k: '#a08c4f', w: 1.2 })}${[...Array(n + 1)].map((_, i) => { const Y = y + h - i * h / n, m = i % (o.m || 5) === 0; return `${i % n ? `<line x1="${x}" x2="${x + (m ? 9 : 5)}" y1="${Y}" y2="${Y}" stroke="#5b4d22" stroke-width="1.2"/>` : ''}${m && f ? K.t(x + w - 2, i === 0 ? Y - 2 : i === n ? Y + 10 : Y + 4, f(i), { s: 10.5, c: '#3c3315', a: 'end' }) : ''}`; }).join('')}`,
+    ar: (a, b, c, d, col = INK, w = 2, both) => { const L = Math.hypot(c - a, d - b), u = (c - a) / L, v = (d - b) / L, s = 9, q = 4.5, hd = (X, Y, m) => `<polygon points="${X.toFixed(1)},${Y.toFixed(1)} ${(X - m * u * s - v * q).toFixed(1)},${(Y - m * v * s + u * q).toFixed(1)} ${(X - m * u * s + v * q).toFixed(1)},${(Y - m * v * s - u * q).toFixed(1)}" fill="${col}"/>`; return `<line x1="${both ? a + u * s : a}" y1="${both ? b + v * s : b}" x2="${c - u * s}" y2="${d - v * s}" stroke="${col}" stroke-width="${w}"/>${hd(c, d, 1)}${both ? hd(a, b, -1) : ''}`; },
+    ax: (x, y, w, h, xl, yl, off = 14) => `<path d="M${x} ${y} V${y + h} H${x + w}" fill="none" stroke="${I2}" stroke-width="1.8"/>${K.t(x + w / 2, y + h + 24, xl, { s: 14 })}${K.t(x - off, y + h / 2, yl, { s: 14, r: -90 })}`,
+    m: (x, y, l, r = 17) => `${K.c(x, y, r, 'var(--panel)', INK, 2.6)}${K.t(x, y + 6, l, { b: 1, s: 17 })}`,
+    cell: (x, y) => `<line x1="${x - 5}" x2="${x - 5}" y1="${y - 17}" y2="${y + 17}" stroke="${INK}" stroke-width="2.6"/><line x1="${x + 5}" x2="${x + 5}" y1="${y - 9}" y2="${y + 9}" stroke="${INK}" stroke-width="5"/>`,
+    res: (x, y, w = 46) => K.r(x - w / 2, y - 9, w, 18, 'var(--panel)', { k: INK, w: 2.6 }),
+    box: (x, y, w, h, L) => `${K.r(x, y, w, h, 'var(--panel)', { r: 8, k: I2, w: 1.5 })}${L.map((q, i) => K.t(x + w / 2, y + 20 + i * 18, q[0] === '*' ? q.slice(1) : q, { b: q[0] === '*', s: 14 })).join('')}`,
+    bub: a => a.map(([x, y, r]) => K.c(x, y, r, 'rgba(255,255,255,.75)', I2, 1.1)).join(''),
+    // a limb: thick rounded stroke with an outline
+    limb: (d, w, c, o = '#00000040') => K.p(d, 'none', o, w + 2.4) + K.p(d, 'none', c, w),
+  };
+  K.make = (A, B, h, lbl) => {
+    const one = (vb, inner, cls, id) => `<svg class="${cls}" viewBox="${vb}" role="img" aria-label="${lbl}">${(defs + inner).replaceAll('§', id)}</svg>`, bh = typeof h === 'number' ? [h, h] : h, H = Math.max(...bh);
+    return `<div class="stage rpfig" style="margin-bottom:14px">${one(`0 0 780 ${H}`, `<g>${A}</g><g transform="translate(400 0)">${B}</g>`, 'rpw', 'w')}${one(`-4 0 388 ${bh[0] + bh[1] + 14}`, `<g>${A}</g><line x1="20" x2="360" y1="${bh[0] + 4}" y2="${bh[0] + 4}" stroke="var(--line)" stroke-width="1.5"/><g transform="translate(0 ${bh[0] + 14})">${B}</g>`, 'rps', 's')}</div>`;
+  };
+  return K;
+})();
+{ const st = document.createElement('style'); st.textContent = '.rpfig .rps{display:none!important}.rpfig svg{min-width:0!important;max-width:1000px;margin:0 auto}@media (max-width:600px){.rpfig .rpw{display:none!important}.rpfig .rps{display:block!important}}'; document.head.appendChild(st); }
+
+Object.assign(RPDIAG, (K => {
+  const basin = (cx, y, w, liq) => `${K.p(`M${cx - w / 2 + 6} ${y + 8} Q${cx} ${y + w * .56} ${cx + w / 2 - 6} ${y + 8} Z`, liq)}${K.p(`M${cx - w / 2} ${y} Q${cx} ${y + w * .72} ${cx + w / 2} ${y}`, 'rgba(255,255,255,.18)', K.I2, 2.6)}`;
+  const ppt = (cx, y, n, c, k) => [...Array(n)].map((_, i) => K.c(cx - 13 + (i * 11) % 27, y - (i * 7) % 26, 3.6, c, k, .8)).join('');
+  return {
+  rp5: () => K.make(`${K.h(190, 'Method 1: volume of gas')}
+    ${K.conical(92, 122, 116, 126, 46)}${K.r(66, 239, 38, 4, '#8a929d', { r: 1 })}${K.bub([[76, 230, 3], [88, 222, 3], [98, 232, 3], [84, 210, 2.6]])}${K.p('M77 128 L74 110 H110 L107 128 Z', '#3b3f46')}${K.p('M92 124 V76 H180', 'none', K.I2, 5)}${K.p('M92 124 V76 H180', 'none', '#eaf2f9', 1.8)}
+    ${K.r(180, 62, 130, 28, 'rgba(225,238,250,.35)', { r: 3, k: K.I2, w: 2.2 })}${[...Array(11)].map((_, i) => `<line x1="${190 + i * 11}" x2="${190 + i * 11}" y1="62" y2="${i % 5 ? 68 : 73}" stroke="${K.I2}" stroke-width="1.2"/>`).join('')}${K.r(244, 64, 8, 24, '#3b4350')}${K.r(252, 72, 92, 7, 'url(#gm§)')}${K.r(342, 62, 6, 28, 'url(#gm§)', { r: 2 })}
+    ${K.lab(248, 90, 'gas syringe', 262, 122, 'middle')}${K.lab(136, 218, 'hydrochloric acid', 180, 196)}${K.lab(100, 241, 'magnesium ribbon', 180, 230)}
+    ${K.t(190, 278, 'Record the volume of gas every 10 seconds.', { s: 14, c: K.I2 })}${K.t(190, 297, 'Repeat with different acid concentrations.', { s: 14, c: K.I2 })}`,
+  `${K.h(190, 'Method 2: disappearing cross')}
+    ${K.p('M40 262 L64 238 H226 L250 262 Z', '#fff', '#9aa1aa', 1.6)}${K.p('M112 260 L178 241 M118 241 L172 260', 'none', '#111', 6)}${K.conical(145, 122, 122, 126, 60, 'rgba(238,224,150,.6)')}
+    ${K.p('M124 46 Q145 30 166 46 Q145 60 124 46 Z', '#fff', '#4d5561', 1.8)}${K.c(145, 46, 6.500, '#3b2a1a')}${K.ar(145, 62, 145, 114, K.I2, 1.8)}
+    ${K.lab(168, 46, 'look down from above', 194, 48)}${K.lab(184, 210, ['sodium thiosulfate', '+ hydrochloric acid'], 232, 172)}${K.lab(226, 254, ['black cross', 'on paper'], 276, 236)}
+    ${K.t(190, 288, 'Time how long the cross takes to disappear.', { s: 14, c: K.I2 })}`, 312, 'Rates of reaction: gas syringe and disappearing cross methods'),
+  rp6: () => K.make(`${K.h(136, 'Running the chromatogram')}
+    ${K.beaker(26, 66, 208, 230, 34)}${K.r(16, 55, 228, 8, 'rgba(170,190,205,.9)', { r: 3, k: '#7b838e', w: 1.2 })}
+    ${K.r(68, 64, 124, 216, '#fffdf3', { k: '#b8ad8b', w: 1.6 })}${K.r(69, 128, 122, 151, 'rgba(90,160,235,.2)')}<line x1="68" x2="192" y1="128" y2="128" stroke="#2f6fc4" stroke-width="1.6" stroke-dasharray="6 4"/><line x1="68" x2="192" y1="244" y2="244" stroke="#555" stroke-width="1.6"/>
+    ${[[96, [['#d6336c', 214], ['#1d5fb4', 158]]], [130, [['#d6336c', 214]]], [164, [['#2b9348', 184]]]].map(([x, a]) => a.map(([c, y]) => `<ellipse cx="${x}" cy="${y}" rx="8" ry="6.5" fill="${c}" opacity=".88"/>`).join('') + K.c(x, 244, 2.8, '#777')).join('')}
+    ${K.lab(236, 59, ['lid stops solvent', 'evaporating'], 262, 60, 'start', { s: 14 })}${K.lab(184, 100, ['chromatography', 'paper'], 262, 104, 'start', { s: 14 })}${K.lab(192, 128, 'solvent front', 262, 146, 'start', { s: 14 })}${K.lab(192, 244, ['start line', 'in pencil'], 262, 222, 'start', { s: 14 })}${K.lab(214, 272, ['solvent below', 'the line'], 262, 276, 'start', { s: 14 })}`,
+  `${K.t(190, 22, 'Calculating the R<tspan font-size="11" dy="4">f</tspan><tspan dy="-4"> value</tspan>', { b: 1, s: 16 })}
+    ${K.r(130, 40, 96, 176, '#fffdf3', { k: '#b8ad8b', w: 1.6 })}<line x1="130" x2="226" y1="62" y2="62" stroke="#2f6fc4" stroke-width="1.6" stroke-dasharray="6 4"/><line x1="130" x2="226" y1="194" y2="194" stroke="#555" stroke-width="1.6"/><ellipse cx="178" cy="114" rx="11" ry="9" fill="#1d5fb4"/><circle cx="178" cy="194" r="3" fill="#777"/>
+    <path d="M118 114 H178" stroke="${K.I2}" stroke-width="1" stroke-dasharray="3 3"/>${K.ar(118, 194, 118, 114, K.RED, 2, 1)}${K.ar(238, 194, 238, 62, 'var(--elec)', 2, 1)}
+    ${K.t(108, 142, 'distance', { a: 'end' })}${K.t(108, 160, 'moved by', { a: 'end' })}${K.t(108, 178, 'substance', { a: 'end' })}${K.t(248, 114, 'distance', { a: 'start' })}${K.t(248, 132, 'moved by', { a: 'start' })}${K.t(248, 150, 'solvent', { a: 'start' })}
+    ${K.t(104, 266, 'R<tspan font-size="11" dy="4">f</tspan><tspan dy="-4"> =</tspan>', { b: 1, s: 16, a: 'end' })}${K.t(232, 254, 'distance moved by substance', { b: 1, s: 15 })}<line x1="114" x2="350" y1="262" y2="262" stroke="${K.INK}" stroke-width="1.8"/>${K.t(232, 281, 'distance moved by solvent', { b: 1, s: 15 })}`, 312, 'Paper chromatography apparatus'),
+  rp7: () => K.make(`${K.h(88, 'Flame test')}${K.h(276, 'Sodium hydroxide')}
+    ${K.burner(70, 180, 92, 74)}${K.p('M74 158 Q86 132 82 104 Q72 120 69 140 Z', '#e0244e', null, 0, ' opacity=".85"')}${K.p('M80 152 L130 106', 'none', '#7b838e', 2.4)}${K.c(77, 155, 4.5, 'none', '#7b838e', 2)}${K.limb('M130 106 L152 86', 7, '#b98a50')}
+    ${K.lab(81, 118, ['colour from', 'the metal ion'], 74, 64, 'middle')}${K.lab(110, 125, ['clean', 'nichrome', 'wire loop'], 118, 168)}${K.lab(64, 164, ['blue', 'flame'], 44, 212, 'end')}
+    ${K.tube(254, 92, 40, 168, 86)}${ppt(274, 246, 22, '#2f74d8', '#1d55a8')}${K.p('M271 46 V74 L274 84 L277 74 V46 Z', 'rgba(225,238,250,.6)', K.I2, 1.6)}${K.p('M268 48 Q262 34 274 32 Q286 34 280 48 Z', '#c8352a')}${K.c(274, 92, 2.6, '#6fb0f0')}
+    ${K.lab(278, 66, ['sodium', 'hydroxide', 'solution'], 302, 70)}${K.lab(286, 236, ['blue', 'precipitate'], 304, 210)}${K.t(276, 286, 'Shown: copper(II) ions', { s: 13, c: K.I2 })}${K.t(78, 298, 'Shown: lithium ions', { s: 13, c: K.I2 })}`,
+  `${K.h(190, 'Tests for negative ions')}
+    ${[[66, 'Halides', ['dilute nitric acid,', 'then silver nitrate'], ['white, cream or', 'yellow precipitate'], 1], [190, 'Sulfates', ['dilute HCl, then', 'barium chloride'], ['white', 'precipitate'], 1], [314, 'Carbonates', ['dilute acid'], ['fizzes: CO₂ turns', 'limewater milky'], 0]].map(([x, n, a, r, p]) => `${K.t(x, 50, n, { b: 1 })}${a.map((q, i) => K.t(x, 70 + i * 17, q, { s: 13 })).join('')}${K.tube(x - 19, 102, 38, 144, 78)}${p ? ppt(x, 232, 22, '#fbfbf6', '#9aa1aa') : K.bub([[x - 8, 232, 4], [x + 6, 224, 3.5], [x - 4, 212, 4], [x + 9, 204, 3], [x - 9, 196, 3.5], [x + 3, 186, 4], [x - 6, 174, 3], [x + 8, 176, 3]])}${r.map((q, i) => K.t(x, 268 + i * 17, q, { s: 13 })).join('')}`).join('')}`, 312, 'Tests for ions apparatus'),
+  rp8: () => K.make(`${K.h(190, 'Distillation')}
+    ${K.conical(74, 104, 104, 106, 40)}${K.p('M61 110 L58 92 H90 L87 110 Z', '#3b3f46')}${K.thermo(70, 40, 92, .8)}${K.p('M82 98 V80 L112 88', 'none', K.I2, 5)}${K.p('M82 98 V80 L112 88', 'none', '#eaf2f9', 1.8)}
+    ${K.p('M112 88 L322 182', 'none', K.I2, 21)}${K.p('M112 88 L322 182', 'none', '#cfe4f7', 17)}${K.p('M100 83 L334 187', 'none', K.I2, 5)}${K.p('M100 83 L334 187', 'none', '#f7fbff', 2)}${K.p('M150 93 V72', 'none', '#9cc5ea', 6)}${K.p('M286 180 V204', 'none', '#9cc5ea', 6)}
+    ${K.ar(150, 76, 150, 52, 'var(--elec)', 2)}${K.ar(286, 232, 286, 206, 'var(--elec)', 2)}${K.t(150, 46, 'warm water out', { a: 'start', s: 14 })}${K.t(282, 250, 'cold water in', { a: 'end', s: 14 })}
+    ${K.beaker(304, 210, 62, 74, 24)}${K.p('M335 194 v8 M335 212 v8', 'none', '#4f93dd', 3)}${K.tripod(74, 215, 96, 90)}${K.burner(74, 256, 50, 32)}
+    ${K.lab(65, 60, ['thermo-', 'meter'], 56, 54, 'end', { s: 13.5 })}${K.lab(220, 134, 'condenser', 262, 96)}${K.lab(100, 194, ['salty', 'water'], 146, 200)}${K.lab(334, 272, 'distilled water', 324, 302, 'middle')}`,
+  `${K.h(95, 'Test the pH')}${K.h(285, 'Dissolved solids')}
+    ${K.beaker(52, 128, 86, 104, 72)}${K.limb('M95 60 V150', 11, '#e9edf1', '#7b838e')}${K.r(90, 150, 10, 46, '#7bb661', { r: 2, k: '#4c7a38', w: 1 })}${K.r(74, 48, 42, 32, 'url(#gc§)', { r: 4 })}${K.r(79, 54, 32, 17, '#d8ecd0', { r: 2 })}${K.t(95, 67.500, '7.0', { b: 1, s: 12.5, c: '#1c2a1c' })}
+    ${K.t(95, 262, 'pH probe or', { s: 14 })}${K.t(95, 280, 'universal indicator', { s: 14 })}
+    ${basin(285, 104, 116, K.WAT)}${K.p('M262 92 q-6 -9 0 -18 q6 -9 0 -18 M285 92 q-6 -9 0 -18 q6 -9 0 -18 M308 92 q-6 -9 0 -18 q6 -9 0 -18', 'none', '#9fb4c6', 2)}${K.tripod(285, 148, 92, 88)}${K.burner(285, 188, 48, 30)}
+    ${K.t(285, 262, 'Evaporate the water,', { s: 14 })}${K.t(285, 280, 'then weigh the solid left', { s: 14 })}`, 320, 'Analysis and purification of water: distillation'),
+  }; })(RK));
 
 /* ---- sims_core.js ---- */
 /* ===== simulation helpers ===== */
@@ -20690,54 +20950,122 @@ const D = {
   thermo: (x, y, h) => `<rect x="${x - 4}" y="${y}" width="8" height="${h}" rx="4" fill="#eef1f5" stroke="var(--ink2)" stroke-width="1.5"/><rect x="${x - 2}" y="${y + h * 0.45}" width="4" height="${h * 0.55}" fill="#c0392b"/><circle cx="${x}" cy="${y + h}" r="7" fill="#c0392b"/>`,
 };
 const wrapSvg = (inner, h = 330, lbl = '') => `<div class="stage" style="margin-bottom:14px"><svg viewBox="0 0 760 ${h}" role="img" aria-label="${lbl}">${inner}</svg></div>`;
-const RPDIAG = {
-  rp6: () => wrapSvg(`
-    <rect x="60" y="300" width="260" height="14" rx="3" fill="#6b5a3a"/><rect x="100" y="40" width="12" height="262" fill="#7d8590"/><rect x="100" y="40" width="160" height="10" fill="#7d8590"/>
-    <polyline points="230,50 230,62 218,70 242,78 218,86 242,94 218,102 242,110 218,118 242,126 218,134 242,142 230,150 230,160" fill="none" stroke="var(--forces)" stroke-width="3" stroke-linejoin="round"/>
-    <line x1="230" y1="150" x2="290" y2="150" stroke="var(--bad)" stroke-width="2.5"/>
-    <rect x="216" y="160" width="28" height="10" fill="#555"/><rect x="214" y="170" width="32" height="12" rx="2" fill="#8f949b"/><rect x="214" y="184" width="32" height="12" rx="2" fill="#8f949b"/>
-    <rect x="290" y="50" width="34" height="240" fill="#f3e6b8" stroke="#a08c4f"/>${[...Array(12)].map((_, i) => `<line x1="290" y1="${60 + i * 20}" x2="302" y2="${60 + i * 20}" stroke="#555"/>`).join('')}
-    <rect x="150" y="296" width="60" height="16" fill="#333"/>
-    ${D.lab(300, 120, 'vertical metre ruler', 420, 90)}${D.lab(236, 100, 'spring', 420, 130)}${D.lab(270, 150, 'pointer (splint)', 420, 170)}${D.lab(240, 188, 'slotted masses (100 g)', 420, 210)}${D.lab(106, 140, 'clamp stand', 20, 90, 'start')}${D.lab(180, 304, 'heavy weight / G-clamp', 420, 290)}
-    ${D.t(560, 40, 'Read the pointer at eye level', { s: 14, c: 'ink2' })}`, 330, 'Force and extension apparatus'),
-  rp7: () => wrapSvg(`
-    <rect x="40" y="170" width="520" height="10" fill="var(--ink2)"/><circle cx="572" cy="172" r="12" fill="none" stroke="var(--ink)" stroke-width="3"/>
-    <rect x="110" y="134" width="90" height="32" rx="6" fill="var(--forces)"/><circle cx="128" cy="168" r="7" fill="#333"/><circle cx="182" cy="168" r="7" fill="#333"/><rect x="140" y="120" width="30" height="14" fill="#555"/>
-    <line x1="200" y1="150" x2="570" y2="160" stroke="var(--ink)" stroke-width="2"/><line x1="584" y1="172" x2="584" y2="260" stroke="var(--ink)" stroke-width="2"/>
-    <rect x="572" y="260" width="24" height="12" fill="#555"/><rect x="570" y="272" width="28" height="10" rx="2" fill="#8f949b"/><rect x="570" y="284" width="28" height="10" rx="2" fill="#8f949b"/>
-    <rect x="270" y="90" width="8" height="80" fill="var(--waves)"/><rect x="440" y="90" width="8" height="80" fill="var(--waves)"/>
-    <rect x="320" y="20" width="90" height="40" rx="6" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/>${D.t(365, 45, 'data logger', { s: 13, b: 1 })}
-    <path d="M274 90 C 274 60, 320 50, 320 40" fill="none" stroke="var(--ink2)" stroke-width="1.5"/><path d="M444 90 C 444 60, 410 50, 410 40" fill="none" stroke="var(--ink2)" stroke-width="1.5"/>
-    <rect x="530" y="160" width="14" height="18" fill="#c0392b"/>
-    ${D.lab(155, 145, 'trolley', 110, 220)}${D.lab(274, 120, 'light gate 1', 230, 250)}${D.lab(444, 120, 'light gate 2', 400, 250)}${D.lab(584, 288, 'hanging masses (accelerating force)', 600, 320, 'end')}${D.lab(572, 172, 'pulley', 700, 120, 'end')}${D.lab(537, 168, 'buffer', 620, 210)}${D.lab(80, 175, 'runway (slightly tilted to compensate for friction)', 40, 300, 'start')}`, 330, 'Acceleration apparatus'),
-  rp8: () => wrapSvg(`
-    <rect x="60" y="150" width="300" height="60" rx="4" fill="rgba(40,120,210,.3)" stroke="var(--ink2)" stroke-width="2"/>
-    ${[...Array(8)].map((_, i) => `<line x1="${110 + i * 30}" y1="152" x2="${110 + i * 30}" y2="208" stroke="var(--waves)" stroke-width="3"/>`).join('')}
-    <rect x="72" y="140" width="20" height="80" fill="#8f949b"/><rect x="60" y="100" width="44" height="30" rx="4" fill="#555"/>
-    <circle cx="210" cy="50" r="16" fill="#ffe082" stroke="var(--ink)"/><line x1="210" y1="66" x2="210" y2="140" stroke="#ffe08288" stroke-width="10"/>
-    <rect x="60" y="240" width="300" height="50" fill="#fff" stroke="var(--ink2)"/>${[...Array(8)].map((_, i) => `<line x1="${110 + i * 30}" y1="242" x2="${110 + i * 30}" y2="288" stroke="#90a4ae" stroke-width="3"/>`).join('')}
-    ${D.lab(200, 180, 'ripple tank (water ~1 cm deep)', 40, 320, 'start')}${D.lab(82, 215, 'dipper', 8, 234, 'start')}${D.lab(80, 110, 'motor', 20, 70, 'start')}${D.lab(222, 50, 'lamp', 300, 40)}${D.lab(300, 265, 'shadows on white paper', 300, 320)}
-    <line x1="420" y1="200" x2="700" y2="200" stroke="var(--ink)" stroke-width="2"/><rect x="400" y="190" width="40" height="30" rx="4" fill="#555"/><circle cx="710" cy="200" r="10" fill="none" stroke="var(--ink)" stroke-width="2.5"/><line x1="720" y1="200" x2="720" y2="270" stroke="var(--ink)" stroke-width="2"/><rect x="710" y="270" width="20" height="24" fill="#8f949b"/>
-    <path d="M440 200 Q 485 160 530 200 Q 575 240 620 200 Q 660 160 700 200" fill="none" stroke="var(--waves)" stroke-width="3"/><rect x="690" y="196" width="10" height="20" fill="#b07a3c"/>
-    ${D.lab(420, 205, 'vibration generator', 470, 260)}${D.lab(720, 280, 'masses (tension)', 600, 310)}${D.lab(695, 210, 'wooden bridge', 640, 140)}${D.t(560, 120, 'Waves on a string', { b: 1 })}`, 330, 'Waves apparatus'),
-  rp9: () => wrapSvg(`
-    <rect x="40" y="40" width="680" height="270" fill="#fff" stroke="var(--ink2)"/>
-    <rect x="300" y="160" width="200" height="110" fill="rgba(120,170,200,.35)" stroke="var(--ink)" stroke-width="2"/>
-    <line x1="360" y1="60" x2="360" y2="300" stroke="var(--ink2)" stroke-width="1.5" stroke-dasharray="6 5"/>
-    <rect x="120" y="70" width="70" height="36" rx="4" fill="#555" transform="rotate(35 155 88)"/>
-    <line x1="200" y1="110" x2="360" y2="160" stroke="#e53935" stroke-width="3"/><line x1="360" y1="160" x2="410" y2="270" stroke="#e53935" stroke-width="3"/><line x1="410" y1="270" x2="470" y2="300" stroke="#e53935" stroke-width="3"/>
-    <text x="250" y="132" font-size="16" fill="var(--ink)">×</text><text x="300" y="148" font-size="16" fill="var(--ink)">×</text><text x="430" y="290" font-size="16" fill="var(--ink)">×</text>
-    ${D.lab(170, 82, 'ray box (single slit)', 236, 62, 'start')}${D.lab(360, 90, 'normal', 420, 70)}${D.lab(480, 220, 'glass block', 560, 200)}${D.lab(255, 128, 'crosses mark the ray', 520, 120)}${D.lab(60, 300, 'white A3 paper', 560, 280)}${D.t(330, 190, 'i', { b: 1 })}${D.t(372, 205, 'r', { b: 1 })}`, 330, 'Light apparatus'),
-  rp10: () => wrapSvg(`
-    <rect x="200" y="100" width="160" height="160" fill="#1d2330"/><polygon points="200,100 260,60 420,60 360,100" fill="#c8ccd2"/><polygon points="360,100 420,60 420,220 360,260" fill="#e8eaee"/>
-    ${D.t(280, 185, 'matt black', { c: 'canvas-bg', b: 1 })}${D.t(392, 150, 'shiny', { s: 12 })}
-    <rect x="270" y="40" width="20" height="24" fill="#888"/>
-    <rect x="80" y="160" width="60" height="40" rx="6" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/><rect x="140" y="172" width="30" height="16" fill="#555"/>${D.t(110, 185, 'IR', { b: 1 })}
-    <line x1="170" y1="180" x2="200" y2="180" stroke="var(--bad)" stroke-width="2" stroke-dasharray="4 3"/>
-    <rect x="160" y="270" width="320" height="16" fill="#6b5a3a"/>
-    <line x1="140" y1="215" x2="200" y2="215" stroke="var(--ink)" stroke-width="1.5"/>${D.t(130, 234, 'fixed distance', { s: 12 })}
-    ${D.lab(280, 50, 'lid (hot water inside)', 470, 40)}${D.lab(300, 230, 'Leslie cube: four different faces', 470, 230)}${D.lab(110, 165, 'infrared detector', 40, 120, 'start')}${D.lab(320, 278, 'heatproof mat', 520, 300)}`, 330, 'Leslie cube apparatus'),
-};
+const RPDIAG = {};
+/* ===== Practical apparatus drawings (one shared kit; two 380-wide halves: side by side on PC and paper, stacked on phones) ===== */
+const RK = (() => {
+  const INK = 'var(--ink)', I2 = 'var(--ink2)', WAT = 'rgba(90,160,235,.38)', RED = '#d23b2e';
+  let mc; const tw = (s, z, b) => { mc = mc || document.createElement('canvas').getContext('2d'); mc.font = `${b ? 700 : 400} ${z}px "Open Sans", Arial, sans-serif`; return mc.measureText(s).width; };
+  const defs = `<defs><linearGradient id="gm§"><stop offset="0" stop-color="#8a929d"/><stop offset=".4" stop-color="#d3d9e0"/><stop offset="1" stop-color="#7b838e"/></linearGradient><linearGradient id="gk§"><stop offset="0" stop-color="#3c434d"/><stop offset=".4" stop-color="#727c89"/><stop offset="1" stop-color="#343a43"/></linearGradient><linearGradient id="gw§" x2="0" y2="1"><stop offset="0" stop-color="#ddb67f"/><stop offset="1" stop-color="#b4854c"/></linearGradient><linearGradient id="gb§" x2="0" y2="1"><stop offset="0" stop-color="#b9c2cc"/><stop offset="1" stop-color="#8f99a5"/></linearGradient><linearGradient id="gc§" x2="0" y2="1"><stop offset="0" stop-color="#5a6473"/><stop offset="1" stop-color="#3b4350"/></linearGradient><linearGradient id="gf§" x2="0" y2="1"><stop offset="0" stop-color="#4b7ff0" stop-opacity=".25"/><stop offset="1" stop-color="#3d74ea" stop-opacity=".95"/></linearGradient><linearGradient id="gg§" x2="0" y2="1"><stop offset="0" stop-color="#a5cf86"/><stop offset="1" stop-color="#86b867"/></linearGradient><radialGradient id="gl§"><stop offset="0" stop-color="#fff6c9"/><stop offset="1" stop-color="#f5c842"/></radialGradient></defs>`;
+  const K = {
+    INK, I2, WAT, RED,
+    t: (x, y, s, o = {}) => `<text x="${x}" y="${y}" font-size="${o.s || 14.5}"${o.b ? ' font-weight="700"' : ''} fill="${o.c || INK}" text-anchor="${o.a || 'middle'}"${o.r ? ` transform="rotate(${o.r} ${x} ${y})"` : ''}>${s}</text>`,
+    h: (x, s) => K.t(x, 22, s, { b: 1, s: 16 }),
+    // label: text block with a leader line that always starts at the edge of the text, never through it
+    lab: (px, py, s, x, y, a = 'start', o = {}) => {
+      const L = Array.isArray(s) ? s : [s], z = o.s || 14.5, lh = z + 3, w = Math.max(...L.map(q => tw(q, z, o.b))), x0 = a === 'start' ? x : a === 'end' ? x - w : x - w / 2, x1 = x0 + w, h = lh * L.length, y0 = y - h / 2, y1 = y + h / 2;
+      let sx, sy; if (px < x0 - 4) { sx = x0 - 5; sy = y; } else if (px > x1 + 4) { sx = x1 + 5; sy = y; } else { sx = Math.max(x0 + 8, Math.min(x1 - 8, px)); sy = py < y ? y0 - 2 : y1 + 3; }
+      const c = o.c || INK, lc = o.lc || I2;
+      return `<line class="ld" x1="${px}" y1="${py}" x2="${sx.toFixed(1)}" y2="${sy.toFixed(1)}" stroke="${lc}" stroke-width="1.4"/><circle cx="${px}" cy="${py}" r="2.8" fill="${lc}"/>` + L.map((q, i) => K.t(x, +(y0 + lh * i + z * .98).toFixed(1), q, { a, s: z, c, b: o.b })).join('');
+    },
+    r: (x, y, w, h, f, o = {}) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${o.r || 0}" fill="${f}"${o.k ? ` stroke="${o.k}" stroke-width="${o.w || 1.5}"` : ''}${o.x || ''}/>`,
+    c: (x, y, r, f, k, w = 1.5) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"${k ? ` stroke="${k}" stroke-width="${w}"` : ''}/>`,
+    p: (d, f, k, w = 2, x = '') => `<path d="${d}" fill="${f || 'none'}"${k ? ` stroke="${k}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"` : ''}${x}/>`,
+    w: (d, c = INK) => K.p(d, 'none', c, 2.6),
+    beaker: (x, y, w, h, liq = 0, col = WAT) => `${liq ? `<path d="M${x + 1} ${y + h - liq} V${y + h - 8} Q${x + 1} ${y + h - 1} ${x + 9} ${y + h - 1} H${x + w - 9} Q${x + w - 1} ${y + h - 1} ${x + w - 1} ${y + h - 8} V${y + h - liq} Z" fill="${col}"/><line x1="${x + 2}" x2="${x + w - 2}" y1="${y + h - liq}" y2="${y + h - liq}" stroke="#fff" stroke-opacity=".7" stroke-width="1.5"/>` : ''}<path d="M${x - 5} ${y - 2} Q${x} ${y} ${x} ${y + 6} V${y + h - 8} Q${x} ${y + h} ${x + 8} ${y + h} H${x + w - 8} Q${x + w} ${y + h} ${x + w} ${y + h - 8} V${y + 6} Q${x + w} ${y} ${x + w + 5} ${y - 2}" fill="none" stroke="${I2}" stroke-width="2.4" stroke-linecap="round"/>`,
+    tube: (x, y, w, h, liq = 0, col = WAT) => { const R = w / 2, B = y + h - R, T = y + h - liq; return `<path d="M${x} ${y} V${B} A${R} ${R} 0 0 0 ${x + w} ${B} V${y} Z" fill="rgba(225,238,250,.25)"/>${liq ? `<path d="M${x + 1} ${T} V${B} A${R - 1} ${R - 1} 0 0 0 ${x + w - 1} ${B} V${T} Z" fill="${col}"/>` : ''}<path d="M${x - 3} ${y} H${x} V${B} A${R} ${R} 0 0 0 ${x + w} ${B} V${y} H${x + w + 3}" fill="none" stroke="${I2}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M${x + w * .22} ${y + 10} V${B - 4}" stroke="#fff" stroke-opacity=".55" stroke-width="2.4" stroke-linecap="round"/>`; },
+    conical: (cx, y, w, h, liq = 0, col = WAT) => { const n = w * .15, S = y + h * .3, B = y + h, hw = t => n + (w / 2 - n) * (t - S) / (B - S), T = B - liq; return `${liq ? `<path d="M${cx - hw(T) + 1} ${T} L${cx - w / 2 + 2} ${B - 1} H${cx + w / 2 - 2} L${cx + hw(T) - 1} ${T} Z" fill="${col}"/>` : ''}<path d="M${cx - n - 4} ${y} H${cx - n} V${S} L${cx - w / 2} ${B - 5} Q${cx - w / 2 - 1} ${B} ${cx - w / 2 + 5} ${B} H${cx + w / 2 - 5} Q${cx + w / 2 + 1} ${B} ${cx + w / 2} ${B - 5} L${cx + n} ${S} V${y} H${cx + n + 4}" fill="none" stroke="${I2}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>`; },
+    burner: (cx, y, h, f = 34) => `${K.p(`M${cx - 6} ${y} Q${cx - 11} ${y - f * .45} ${cx} ${y - f} Q${cx + 11} ${y - f * .45} ${cx + 6} ${y} Z`, 'url(#gf§)')}${K.p(`M${cx - 3} ${y} Q${cx - 5} ${y - f * .25} ${cx} ${y - f * .5} Q${cx + 5} ${y - f * .25} ${cx + 3} ${y} Z`, '#bfe0ff')}${K.r(cx - 7, y, 14, h - 8, 'url(#gm§)', { r: 1, k: '#5d6570', w: 1 })}${K.r(cx - 9, y + h - 22, 18, 9, '#c79a3a', { r: 2 })}${K.c(cx, y + h - 17.5, 2.4, '#4a3a14')}${K.p(`M${cx - 22} ${y + h} Q${cx - 20} ${y + h - 9} ${cx} ${y + h - 9} Q${cx + 20} ${y + h - 9} ${cx + 22} ${y + h} Z`, 'url(#gk§)')}`,
+    tripod: (cx, y, w, h) => `${K.p(`M${cx - w / 2 + 6} ${y + 4} L${cx - w / 2 - 3} ${y + h} M${cx + w / 2 - 6} ${y + 4} L${cx + w / 2 + 3} ${y + h}`, 'none', '#6d7580', 4)}${K.r(cx - w / 2, y, w, 4.5, '#6d7580', { r: 2 })}${K.r(cx - w / 2 + 6, y - 3, w - 12, 3, '#b9bec5')}`,
+    thermo: (x, y, h, f = .5) => `${K.r(x - 4, y, 8, h, '#f4f7fa', { r: 4, k: I2, w: 1.3 })}${K.r(x - 1.7, y + h * (1 - f), 3.4, h * f, RED)}${K.c(x, y + h, 6.5, RED, I2, 1)}`,
+    watch: (x, y, r) => `${K.r(x - 4, y - r - 9, 8, 9, 'url(#gm§)', { r: 1 })}${K.c(x, y, r, '#fbfcfd', '#4d5561', 3.5)}${[...Array(12)].map((_, i) => { const a = i * Math.PI / 6; return `<line x1="${(x + Math.sin(a) * (r - 5)).toFixed(1)}" y1="${(y - Math.cos(a) * (r - 5)).toFixed(1)}" x2="${(x + Math.sin(a) * (r - 8)).toFixed(1)}" y2="${(y - Math.cos(a) * (r - 8)).toFixed(1)}" stroke="#4d5561" stroke-width="1.3"/>`; }).join('')}${K.p(`M${x} ${y} L${x + r * .4} ${y - r * .45}`, 'none', RED, 2)}${K.c(x, y, 2.2, '#4d5561')}`,
+    stand: (x, y0, y1, bx, bw) => `${K.r(bx, y1, bw, 10, 'url(#gc§)', { r: 3 })}${K.r(x - 4, y0, 8, y1 - y0, 'url(#gm§)', { r: 2 })}`,
+    bal: (x, y, w, s) => `${K.r(x + w * .1, y - 7, w * .8, 6, 'url(#gm§)', { r: 3 })}${K.p(`M${x + 6} ${y} H${x + w - 6} L${x + w} ${y + 28} H${x} Z`, 'url(#gc§)')}${K.r(x + w / 2 - 36, y + 6, 72, 17, '#d8ecd0', { r: 3 })}${K.t(x + w / 2, y + 19.5, s, { b: 1, s: 13, c: '#1c2a1c' })}`,
+    rulerH: (x, y, w, n, f, o = {}) => `${K.r(x, y, w, o.h || 22, '#f5e4b3', { r: 2, k: '#a08c4f', w: 1.2 })}${[...Array(n + 1)].map((_, i) => { const X = x + 8 + i * (w - 16) / n, m = i % (o.m || 5) === 0; return `<line x1="${X}" x2="${X}" y1="${y}" y2="${y + (m ? 9 : 5)}" stroke="#5b4d22" stroke-width="1.2"/>${m && f ? K.t(X, y + 19, f(i), { s: 11, c: '#3c3315' }) : ''}`; }).join('')}`,
+    rulerV: (x, y, w, h, n, f, o = {}) => `${K.r(x, y, w, h, '#f5e4b3', { r: 2, k: '#a08c4f', w: 1.2 })}${[...Array(n + 1)].map((_, i) => { const Y = y + h - i * h / n, m = i % (o.m || 5) === 0; return `${i % n ? `<line x1="${x}" x2="${x + (m ? 9 : 5)}" y1="${Y}" y2="${Y}" stroke="#5b4d22" stroke-width="1.2"/>` : ''}${m && f ? K.t(x + w - 2, i === 0 ? Y - 2 : i === n ? Y + 10 : Y + 4, f(i), { s: 10.5, c: '#3c3315', a: 'end' }) : ''}`; }).join('')}`,
+    ar: (a, b, c, d, col = INK, w = 2, both) => { const L = Math.hypot(c - a, d - b), u = (c - a) / L, v = (d - b) / L, s = 9, q = 4.5, hd = (X, Y, m) => `<polygon points="${X.toFixed(1)},${Y.toFixed(1)} ${(X - m * u * s - v * q).toFixed(1)},${(Y - m * v * s + u * q).toFixed(1)} ${(X - m * u * s + v * q).toFixed(1)},${(Y - m * v * s - u * q).toFixed(1)}" fill="${col}"/>`; return `<line x1="${both ? a + u * s : a}" y1="${both ? b + v * s : b}" x2="${c - u * s}" y2="${d - v * s}" stroke="${col}" stroke-width="${w}"/>${hd(c, d, 1)}${both ? hd(a, b, -1) : ''}`; },
+    ax: (x, y, w, h, xl, yl, off = 14) => `<path d="M${x} ${y} V${y + h} H${x + w}" fill="none" stroke="${I2}" stroke-width="1.8"/>${K.t(x + w / 2, y + h + 24, xl, { s: 14 })}${K.t(x - off, y + h / 2, yl, { s: 14, r: -90 })}`,
+    m: (x, y, l, r = 17) => `${K.c(x, y, r, 'var(--panel)', INK, 2.6)}${K.t(x, y + 6, l, { b: 1, s: 17 })}`,
+    cell: (x, y) => `<line x1="${x - 5}" x2="${x - 5}" y1="${y - 17}" y2="${y + 17}" stroke="${INK}" stroke-width="2.6"/><line x1="${x + 5}" x2="${x + 5}" y1="${y - 9}" y2="${y + 9}" stroke="${INK}" stroke-width="5"/>`,
+    res: (x, y, w = 46) => K.r(x - w / 2, y - 9, w, 18, 'var(--panel)', { k: INK, w: 2.6 }),
+    box: (x, y, w, h, L) => `${K.r(x, y, w, h, 'var(--panel)', { r: 8, k: I2, w: 1.5 })}${L.map((q, i) => K.t(x + w / 2, y + 20 + i * 18, q[0] === '*' ? q.slice(1) : q, { b: q[0] === '*', s: 14 })).join('')}`,
+    bub: a => a.map(([x, y, r]) => K.c(x, y, r, 'rgba(255,255,255,.75)', I2, 1.1)).join(''),
+    // a limb: thick rounded stroke with an outline
+    limb: (d, w, c, o = '#00000040') => K.p(d, 'none', o, w + 2.4) + K.p(d, 'none', c, w),
+  };
+  K.make = (A, B, h, lbl) => {
+    const one = (vb, inner, cls, id) => `<svg class="${cls}" viewBox="${vb}" role="img" aria-label="${lbl}">${(defs + inner).replaceAll('§', id)}</svg>`, bh = typeof h === 'number' ? [h, h] : h, H = Math.max(...bh);
+    return `<div class="stage rpfig" style="margin-bottom:14px">${one(`0 0 780 ${H}`, `<g>${A}</g><g transform="translate(400 0)">${B}</g>`, 'rpw', 'w')}${one(`-4 0 388 ${bh[0] + bh[1] + 14}`, `<g>${A}</g><line x1="20" x2="360" y1="${bh[0] + 4}" y2="${bh[0] + 4}" stroke="var(--line)" stroke-width="1.5"/><g transform="translate(0 ${bh[0] + 14})">${B}</g>`, 'rps', 's')}</div>`;
+  };
+  return K;
+})();
+{ const st = document.createElement('style'); st.textContent = '.rpfig .rps{display:none!important}.rpfig svg{min-width:0!important;max-width:1000px;margin:0 auto}@media (max-width:600px){.rpfig .rpw{display:none!important}.rpfig .rps{display:block!important}}'; document.head.appendChild(st); }
+
+Object.assign(RPDIAG, (K => {
+  const mass = (x, y, n) => `${K.p(`M${x} ${y} V${y + 6}`, 'none', '#5d6570', 2.4)}${K.r(x - 11, y + 6, 22, 9, 'url(#gk§)', { r: 2 })}${[...Array(n)].map((_, i) => K.r(x - 15, y + 16 + i * 11, 30, 9.5, 'url(#gm§)', { r: 2, k: '#5d6570', w: 1 })).join('')}`;
+  const PI = '#22262b', PL = '#5d6570';
+  return {
+  rp6: () => K.make(`${K.h(190, 'Set-up')}
+    ${K.r(16, 292, 230, 12, 'url(#gw§)', { r: 2 })}${K.stand(56, 40, 282, 30, 110)}${K.r(52, 52, 92, 8, 'url(#gm§)', { r: 2 })}${K.r(48, 47, 16, 18, 'url(#gk§)', { r: 3 })}${K.r(100, 262, 34, 20, 'url(#gc§)', { r: 3 })}
+    ${K.p('M136 60 V70 ' + [...Array(9)].map((_, i) => `L${i % 2 ? 148 : 124} ${76 + i * 9}`).join(' ') + ' L136 156 V166', 'none', '#5d6570', 2.8)}${mass(136, 166, 2)}
+    ${K.rulerV(184, 48, 30, 234, 20, null, { m: 5 })}${K.p('M138 160 H186', 'none', K.RED, 3)}
+    ${K.lab(206, 80, ['vertical', 'metre ruler'], 250, 74)}${K.lab(148, 112, 'spring', 250, 122)}${K.lab(170, 160, 'pointer (splint)', 250, 160)}${K.lab(150, 192, ['slotted masses', '(100 g each)'], 250, 206)}${K.lab(130, 272, ['heavy weight', 'or G-clamp'], 250, 266)}${K.lab(56, 176, ['clamp', 'stand'], 48, 212, 'end', { s: 13.5 })}`,
+  `${K.h(200, 'Graph of the results')}${K.ax(64, 46, 290, 216, 'extension (m)', 'force (N)')}
+    ${K.p('M64 262 L262 100 Q300 72 344 66', 'none', 'var(--forces)', 3)}${K.lab(262, 100, ['limit of', 'proportionality'], 262, 160)}${K.t(84, 104, 'gradient =', { a: 'start' })}${K.t(84, 122, 'spring constant, k', { a: 'start', b: 1 })}
+    ${K.t(200, 308, 'Read the pointer at eye level', { s: 14, c: K.I2 })}`, 318, 'Force and extension apparatus'),
+  rp7: () => K.make(`${K.h(190, 'Set-up')}
+    <g transform="rotate(2.2 330 190)">${K.r(8, 190, 314, 8, 'url(#gm§)', { r: 2 })}${[[146, 1], [250, 2]].map(([x]) => `${K.r(x - 5, 118, 10, 72, 'url(#gc§)', { r: 2 })}${K.c(x, 142, 3.4, '#ff5a4d')}`).join('')}
+    ${K.p('M100 172 H320', 'none', K.INK, 1.8)}${K.r(30, 160, 70, 22, '#c4622b', { r: 5, k: '#8a3f17', w: 1.2 })}${K.c(46, 184, 6.5, '#2b3038')}${K.c(84, 184, 6.5, '#2b3038')}${K.r(48, 132, 34, 28, '#f4f6f8', { k: '#4d5561', w: 1.6 })}${K.r(300, 178, 10, 12, '#c8352a', { r: 2 })}</g>
+    ${K.r(14, 189, 22, 58, 'url(#gw§)', { r: 2 })}${K.r(296, 200, 30, 48, 'url(#gw§)', { r: 2 })}${K.r(4, 247, 326, 9, 'url(#gw§)', { r: 2 })}${K.c(332, 184, 12, '#eef1f5', '#4d5561', 3)}${K.c(332, 184, 2.4, '#4d5561')}${K.p('M344 184 V214', 'none', K.INK, 1.8)}${mass(344, 212, 2)}
+    ${K.r(158, 42, 88, 28, 'url(#gc§)', { r: 5 })}${K.t(202, 61, 'data logger', { b: 1, c: '#fff', s: 13 })}${K.p('M149 112 C149 84 170 90 176 70 M253 116 C253 84 232 90 228 70', 'none', K.I2, 1.8)}
+    ${K.lab(58, 134, 'card', 40, 96, 'middle')}${K.lab(80, 164, 'trolley', 84, 222, 'middle')}${K.lab(142, 132, ['light', 'gate 1'], 122, 100, 'end', { s: 14 })}${K.lab(258, 134, ['light', 'gate 2'], 272, 102, 'start', { s: 14 })}${K.lab(304, 184, 'buffer', 252, 222, 'middle')}${K.lab(332, 176, 'pulley', 340, 136, 'middle')}${K.lab(344, 246, ['hanging masses:', 'the accelerating force'], 376, 284, 'end', { s: 14 })}${K.lab(172, 198, ['runway tilted slightly to', 'compensate for friction'], 96, 284, 'middle', { s: 14 })}`,
+  `${K.h(200, 'Graph of the results')}${K.ax(64, 46, 290, 200, 'force (N)', 'acceleration (m/s²)')}
+    ${K.p('M64 246 L334 76', 'none', 'var(--forces)', 3)}${[[118, 210], [172, 180], [226, 141], [280, 112], [328, 78]].map(([x, y]) => K.p(`M${x - 4} ${y - 4} l8 8 m0 -8 l-8 8`, 'none', K.INK, 1.8)).join('')}${K.t(84, 78, 'acceleration ∝ force', { a: 'start', b: 1 })}
+    ${K.t(200, 296, 'Move masses from the trolley to the hanger', { s: 14, c: K.I2 })}${K.t(200, 314, 'so the total mass stays the same', { s: 14, c: K.I2 })}`, 326, 'Acceleration apparatus'),
+  rp8: () => K.make(`${K.h(190, 'Ripple tank')}
+    ${K.p('M178 62 L74 226 H296 L200 62 Z', '#ffe58a', null, 0, ' opacity=".35"')}${K.r(172, 38, 34, 14, 'url(#gc§)', { r: 3 })}${K.c(189, 56, 12, 'url(#gl§)', '#c99a1c')}
+    ${K.p('M50 118 V152 H318 V118', 'none', K.I2, 2.6)}${K.p('M51 134 ' + [...Array(8)].map((_, i) => `q8 -7 16.600 0 t16.600 0`).join(' ') + ' V151 H51 Z', 'rgba(70,145,230,.6)')}${K.p('M60 153 V240 M308 153 V240', 'none', '#8a929d', 5)}
+    ${K.r(62, 84, 30, 20, 'url(#gc§)', { r: 3 })}${K.r(74, 104, 6, 32, 'url(#gm§)', { r: 1 })}${K.p('M40 262 L62 230 H306 L328 262 Z', '#fff', '#9aa1aa', 1.6)}${[...Array(7)].map((_, i) => { const u = (i + 1) / 8; return K.p(`M${62 + u * 244} 232 L${40 + u * 288} 260`, 'none', '#6f8296', 4); }).join('')}
+    ${K.lab(202, 56, 'lamp', 232, 54)}${K.lab(66, 92, 'motor', 46, 66, 'middle')}${K.lab(74, 118, 'dipper', 44, 112, 'end', { s: 13.5 })}${K.lab(290, 142, ['water', '1 cm deep'], 302, 96, 'start', { s: 14 })}${K.lab(206, 248, 'shadows of the waves on white paper', 190, 288, 'middle')}`,
+  `${K.h(190, 'Waves on a string')}
+    ${K.r(8, 176, 330, 9, 'url(#gw§)', { r: 2 })}${K.r(18, 134, 50, 42, 'url(#gc§)', { r: 5 })}${K.r(66, 128, 7, 14, 'url(#gm§)', { r: 2 })}
+    ${K.p('M72 130 C98 78 124 78 150 130 S202 182 228 130 S280 78 306 130', 'none', 'var(--waves)', 3)}${K.p('M72 130 C98 182 124 182 150 130 S202 78 228 130 S280 182 306 130', 'none', 'var(--waves)', 1.8, ' stroke-dasharray="4 5" opacity=".6"')}
+    ${K.p('M300 176 L306 131 L312 176 Z', '#b98a50', '#7c5729', 1)}${K.p('M306 130 H340 M352 142 V206', 'none', K.INK, 2)}${K.c(340, 142, 12, '#eef1f5', '#4d5561', 3)}${K.p('M340 142 L336 180', 'none', '#6d7580', 4)}${mass(352, 204, 2)}
+    ${K.ar(72, 66, 228, 66, K.INK, 1.8, 1)}${K.t(150, 58, 'one wavelength', { s: 14 })}
+    ${K.lab(44, 170, ['vibration', 'generator'], 52, 216, 'middle')}${K.lab(306, 160, ['wooden', 'bridge'], 262, 216, 'middle')}${K.lab(352, 238, ['masses keep', 'the string tight'], 326, 276, 'middle', { s: 14 })}${K.lab(340, 131, 'pulley', 346, 92, 'middle')}
+    ${K.t(130, 274, 'wave speed = f λ', { b: 1, s: 16 })}`, 306, 'Waves apparatus: ripple tank and waves on a string'),
+  rp9: () => { // white paper: fixed dark ink so labels stay readable in dark mode
+    const o = { c: PI, lc: PL, s: 14 }, T = (x, y, s, q = {}) => K.t(x, y, s, { c: PI, s: 14, ...q }), D = Math.PI / 180;
+    const box = (x, y, a) => `<g transform="translate(${x} ${y}) rotate(${a})">${K.r(-50, -13, 48, 26, 'url(#gc§)', { r: 4 })}${K.r(-4, -3, 5, 6, '#ffe58a')}</g>`;
+    const arc = (x, y, r, a0, a1) => K.p(`M${(x + r * Math.sin(a0 * D)).toFixed(1)} ${(y - r * Math.cos(a0 * D)).toFixed(1)} A${r} ${r} 0 0 1 ${(x + r * Math.sin(a1 * D)).toFixed(1)} ${(y - r * Math.cos(a1 * D)).toFixed(1)}`, 'none', PI, 1.6);
+    const x = (X, Y) => K.p(`M${X - 4} ${Y - 4} l8 8 m0 -8 l-8 8`, 'none', PI, 1.7), RY = '#e0322a';
+    const mid = (a, b, c, d, f) => K.ar(a, b, a + (c - a) * f, b + (d - b) * f, RY, 2.6) + `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${RY}" stroke-width="2.6"/>`;
+    // reflection: i = r = 45 at (190,240). refraction: i = 50, r = asin(sin50/1.5) = 30.7, block 96 deep
+    const L = 160, s45 = Math.SQRT1_2, ix = 160, iy = 146, i = 50 * D, r = Math.asin(Math.sin(i) / 1.5), ex = ix + 96 * Math.tan(r), ey = iy + 96, q = 118, z = 66;
+    return K.make(`${K.r(2, 0, 376, 316, '#fff', { r: 4, k: '#c4c9cf' })}${T(190, 22, 'Reflection', { b: 1, s: 16 })}
+      ${K.r(90, 240, 200, 9, '#a9c7de', { k: '#5d7f99', w: 1.2 })}${[...Array(16)].map((_, k) => `<line x1="${100 + k * 12}" x2="${93 + k * 12}" y1="249" y2="257" stroke="#5d7f99" stroke-width="1.2"/>`).join('')}
+      <line x1="190" x2="190" y1="76" y2="240" stroke="${PL}" stroke-width="1.6" stroke-dasharray="6 5"/>
+      ${mid(190 - L * s45, 240 - L * s45, 190, 240, .5)}${mid(190, 240, 190 + L * s45, 240 - L * s45, .6)}${box(190 - L * s45, 240 - L * s45, 45)}
+      ${arc(190, 240, 48, -45, 0)}${arc(190, 240, 48, 0, 45)}${T(169, 182, 'i', { b: 1, s: 16 })}${T(211, 182, 'r', { b: 1, s: 16 })}
+      ${K.lab(190, 92, 'normal (90° to the mirror)', 190, 62, 'middle', o)}${K.lab(64, 104, 'ray box', 46, 74, 'middle', o)}${K.lab(272, 245, 'plane mirror', 306, 276, 'middle', o)}${T(190, 304, 'angle of incidence (i) = angle of reflection (r)', { b: 1 })}`,
+    `${K.r(2, 0, 376, 316, '#fff', { r: 4, k: '#c4c9cf' })}${T(190, 22, 'Refraction', { b: 1, s: 16 })}
+      ${K.r(84, iy, 210, 96, 'rgba(130,185,215,.4)', { k: '#3f6f8d', w: 2 })}<line x1="${ix}" x2="${ix}" y1="62" y2="224" stroke="${PL}" stroke-width="1.6" stroke-dasharray="6 5"/>
+      ${mid(ix - q * Math.sin(i), iy - q * Math.cos(i), ix, iy, .45)}${mid(ix, iy, ex, ey, .62)}${mid(ex, ey, ex + z * Math.sin(i), ey + z * Math.cos(i), .97)}${box(ix - q * Math.sin(i), iy - q * Math.cos(i), 40)}
+      ${x(ix - 34 * Math.sin(i), iy - 34 * Math.cos(i))}${x(ix - 84 * Math.sin(i), iy - 84 * Math.cos(i))}${x(ex + 30 * Math.sin(i), ey + 30 * Math.cos(i))}
+      ${arc(ix, iy, 52, -50, 0)}${K.p(`M${ix} ${iy + 46} A46 46 0 0 0 ${(ix + 46 * Math.sin(r)).toFixed(1)} ${(iy + 46 * Math.cos(r)).toFixed(1)}`, 'none', PI, 1.6)}${T(143, 86, 'i', { b: 1, s: 16 })}${T(174, 212, 'r', { b: 1, s: 16 })}
+      ${K.lab(ix, 74, 'normal', 192, 66, 'start', o)}${K.lab(276, 226, 'glass block', 322, 266, 'middle', o)}${K.lab(ix - 34 * Math.sin(i), iy - 34 * Math.cos(i), ['crosses mark', 'the ray'], 226, 108, 'start', o)}
+      ${T(190, 304, 'Bends towards the normal going in, away coming out', { s: 13.5 })}`, 316, 'Light apparatus: reflection from a mirror and refraction in a glass block'); },
+  rp10: () => K.make(`${K.h(190, 'Leslie cube')}
+    ${K.r(112, 256, 226, 13, '#b9b2a4', { r: 3, k: '#7d776b', w: 1 })}
+    ${K.p('M150 118 H262 V256 H150 Z', '#1f2329', '#0f1215', 1.4)}${K.p('M150 118 L186 90 H298 L262 118 Z', '#c3cad2', '#7b838e', 1.2)}${K.p('M262 118 L298 90 V228 L262 256 Z', '#eceff2', '#7b838e', 1.2)}
+    <ellipse cx="224" cy="104" rx="17" ry="5.5" fill="#59616c"/>${K.r(212, 88, 24, 14, 'url(#gk§)', { r: 3 })}${K.p('M224 84 q-6 -8 0 -16 q6 -8 0 -16', 'none', '#9fb4c6', 2)}
+    ${K.t(206, 192, 'matt black', { b: 1, c: '#fff', s: 14 })}
+    ${K.r(14, 168, 62, 34, 'url(#gc§)', { r: 5 })}${K.r(20, 174, 34, 20, '#d8ecd0', { r: 2 })}${K.t(37, 189, 'IR', { b: 1, s: 13, c: '#1c2a1c' })}${K.r(76, 176, 12, 18, 'url(#gm§)', { r: 2 })}${[178, 185, 192].map(y => K.ar(146, y, 96, y, K.RED, 1.8)).join('')}
+    ${K.ar(90, 222, 150, 222, K.INK, 1.6, 1)}<path d="M89 196 V230" stroke="${K.I2}" stroke-width="1" stroke-dasharray="3 3"/>${K.t(116, 242, 'fixed distance', { s: 13, a: 'end' })}
+    ${K.lab(232, 94, ['lid (hot', 'water inside)'], 262, 58)}${K.lab(46, 170, ['infrared', 'detector'], 50, 132, 'middle')}${K.lab(280, 200, ['shiny', 'silver'], 320, 178)}${K.lab(300, 263, 'heatproof mat', 292, 292, 'middle')}`,
+  `${K.h(200, 'Typical pattern')}<path d="M132 40 V240 H364" fill="none" stroke="${K.I2}" stroke-width="1.8"/>
+    ${[['matt black', 210, '#1f2329', '#8a929d'], ['shiny black', 180, '#4a525e', '#8a929d'], ['matt white', 160, '#f3f1ea', '#8a929d'], ['shiny silver', 46, 'url(#gm§)', '#7b838e']].map(([n, w, c, k], j) => `${K.t(124, 70 + j * 48, n, { a: 'end' })}${K.r(133, 50 + j * 48, w, 30, c, { k, w: 1.3 })}`).join('')}
+    ${K.t(248, 264, 'infrared radiated', { s: 14 })}${K.t(200, 292, 'Matt black is the best emitter and absorber', { s: 14, c: K.I2 })}`, 308, 'Leslie cube apparatus and pattern of results'),
+  }; })(RK));
 
 /* ---- sims_core.js ---- */
 /* ===== simulation helpers ===== */
@@ -23523,7 +23851,7 @@ function pageHome() {
       <p class="kicker">Keep track</p><h2>Your revision</h2>
       <div class="tools" style="margin-top:18px">
         <button class="card tool star" data-hv="rps"><span class="ic" aria-hidden="true">${ic('flask', 30)}</span><span><em class="worth">At least 15% of your marks</em><b>Required practicals</b><span>Every practical in one place: CIDER walkthroughs, quizzes and one-page sheets.</span></span></button>
-        <button class="card tool" data-hv="anims"><span class="ic" aria-hidden="true">${ic('play', 28)}</span><span><b>Animations</b><span>Every animation in one place: ${animCount()} topics across Biology, Chemistry and Physics.</span></span></button>
+        <button class="card tool animcard" data-hv="anims"><svg class="awave" viewBox="0 0 1200 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8 q15 -12 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/></svg><span class="ic" aria-hidden="true"><svg class="atom" width="46" height="46" viewBox="-25 -25 50 50"><g transform="rotate(0)"><ellipse rx="21" ry="8"/><g class="ax" style="animation-delay:0s"><circle class="ay" style="animation-delay:-0.6s" r="3.1"/></g></g><g transform="rotate(60)"><ellipse rx="21" ry="8"/><g class="ax" style="animation-delay:-0.8s"><circle class="ay" style="animation-delay:-1.4s" r="3.1"/></g></g><g transform="rotate(120)"><ellipse rx="21" ry="8"/><g class="ax" style="animation-delay:-1.6s"><circle class="ay" style="animation-delay:-2.2s" r="3.1"/></g></g><path class="tri" d="M-4.5 -6.5 L7 0 L-4.5 6.5 Z"/></svg></span><span><b>Animations</b><span>Every animation in one place: ${animCount()} topics across Biology, Chemistry and Physics.</span></span></button>
         <button class="card tool" data-hv="conf"><span class="ic" aria-hidden="true">${ic('gauge', 28)}</span><span><b>My confidence</b><span>Your red, amber and green ratings for every subtopic, and your 5 weakest areas.</span></span></button>
         <button class="card tool" data-hv="badges"><span class="ic" aria-hidden="true">${ic('medal', 28)}</span><span><b>Badge cabinet</b><span>${Object.keys(H.badges).length} of ${BADGES.length} badges earned. Your best streak: ${H.best || 0} days.</span></span></button>
         <button class="card tool" data-hv="sparx"><span class="ic" aria-hidden="true">${ic('target', 28)}</span><span><b>Sparx Science</b><span>Log-in help and the Sparx code for every topic, for exam practice.</span></span></button>
@@ -24433,7 +24761,7 @@ checkLevels(); levReady = true;
   document.addEventListener('visibilitychange', () => { note(false); });
   /* offline saving + update notice */
   let reloading = false, REG = null;
-  const NEWS = [{"id": 1, "notes": ["Heart, circuit and electrolysis animations now fit your phone", "New full screen button for those animations", "Updates now list what’s changed"]}, {"id": 2, "notes": ["Every animation now fits your phone, with no swiping", "Full screen button on every animation", "On a computer, controls now sit beside the picture", "Mains animation corrected: 50 Hz means 50 full cycles a second"]}, {"id": 3, "notes": ["New animations: DNA, weight and vectors, waste water and metals", "Practical animations added: density, wire resistance and ripple tank", "New lung close-up, and radioactive tracers you can watch", "All animations now on one page, linked from Home"]}, {"id": 4, "notes": ["New for separate sciences: ultrasound, seismic waves and hearing", "New: alkenes, alcohols, carboxylic acids and esters", "New: condensation polymers and natural polymers", "Glycine polymer formula corrected in the key facts"]}, {"id": 5, "notes": ["Ten animations redrawn, including the reflex arc, skydiver and blood glucose", "Labels no longer overlap on ten more", "Skin animation corrected: blood vessels widen or narrow, they do not move", "Lamp and diode graphs corrected: they no longer level off"]}], NEWSID = Math.max(...NEWS.map(x => x.id));
+  const NEWS = [{"id": 1, "notes": ["Heart, circuit and electrolysis animations now fit your phone", "New full screen button for those animations", "Updates now list what’s changed"]}, {"id": 2, "notes": ["Every animation now fits your phone, with no swiping", "Full screen button on every animation", "On a computer, controls now sit beside the picture", "Mains animation corrected: 50 Hz means 50 full cycles a second"]}, {"id": 3, "notes": ["New animations: DNA, weight and vectors, waste water and metals", "Practical animations added: density, wire resistance and ripple tank", "New lung close-up, and radioactive tracers you can watch", "All animations now on one page, linked from Home"]}, {"id": 4, "notes": ["New for separate sciences: ultrasound, seismic waves and hearing", "New: alkenes, alcohols, carboxylic acids and esters", "New: condensation polymers and natural polymers", "Glycine polymer formula corrected in the key facts"]}, {"id": 5, "notes": ["Ten animations redrawn, including the reflex arc, skydiver and blood glucose", "Labels no longer overlap on ten more", "Skin animation corrected: blood vessels widen or narrow, they do not move", "Lamp and diode graphs corrected: they no longer level off"]}, {"id": 6, "notes": ["All 28 required practical drawings redrawn, on screen and on the printed sheets", "Drawings now fit phone screens", "Refraction, flame test and other practical diagrams corrected", "Electrolysis method corrected: how to collect the gases", "The Animations button on Home now moves"]}], NEWSID = Math.max(...NEWS.map(x => x.id));
   /* updated without seeing the list (for example by closing and reopening the app): show it once */
   if (!Object.keys(H.days || {}).length && !H.news) { H.news = NEWSID; saveH(); }
   else if ((H.news || 0) < NEWSID) setTimeout(() => {

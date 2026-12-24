@@ -42,5 +42,15 @@
    "Skin animation corrected: blood vessels widen or narrow, they do not move",
    "Lamp and diode graphs corrected: they no longer level off"
   ]
+ },
+ {
+  "id": 6,
+  "notes": [
+   "All 28 required practical drawings redrawn, on screen and on the printed sheets",
+   "Drawings now fit phone screens",
+   "Refraction, flame test and other practical diagrams corrected",
+   "Electrolysis method corrected: how to collect the gases",
+   "The Animations button on Home now moves"
+  ]
  }
 ]
