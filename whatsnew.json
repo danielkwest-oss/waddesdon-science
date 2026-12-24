@@ -33,5 +33,14 @@
    "New: condensation polymers and natural polymers",
    "Glycine polymer formula corrected in the key facts"
   ]
+ },
+ {
+  "id": 5,
+  "notes": [
+   "Ten animations redrawn, including the reflex arc, skydiver and blood glucose",
+   "Labels no longer overlap on ten more",
+   "Skin animation corrected: blood vessels widen or narrow, they do not move",
+   "Lamp and diode graphs corrected: they no longer level off"
+  ]
  }
 ]
