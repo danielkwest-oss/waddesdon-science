@@ -15,5 +15,14 @@
    "On a computer, controls now sit beside the picture",
    "Mains animation corrected: 50 Hz means 50 full cycles a second"
   ]
+ },
+ {
+  "id": 3,
+  "notes": [
+   "New animations: DNA, weight and vectors, waste water and metals",
+   "Practical animations added: density, wire resistance and ripple tank",
+   "New lung close-up, and radioactive tracers you can watch",
+   "All animations now on one page, linked from Home"
+  ]
  }
 ]
