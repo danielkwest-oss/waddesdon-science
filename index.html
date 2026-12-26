@@ -513,7 +513,7 @@ body.inapp #hub{display:none}
     <div><h4>Your progress</h4><p>Your progress, streak and badges are saved only in this browser on this device. Nothing is sent anywhere, and reminders are worked out on your own device. Using a different computer or browser starts a fresh record.</p></div>
     <div><h4>About this app</h4><p>Content follows the AQA specifications. This resource is not produced or endorsed by AQA. Links open third-party websites (YouTube, Cognito, Physics &amp; Maths Tutor, AQA).</p></div>
   </div>
-  <div class="bar"><div class="wrap2">© Waddesdon School Science Department · For Waddesdon students · Version 26 December 2026 · <button class="linkbtn" id="wopen">Show the welcome guide</button><span class="updwrap"> · <button class="linkbtn" id="updchk" type="button">Check for updates</button> <span id="updmsg" role="status"></span></span></div></div>
+  <div class="bar"><div class="wrap2">© Waddesdon School Science Department · For Waddesdon students<span id="appver"></span> · <button class="linkbtn" id="wopen">Show the welcome guide</button><span class="updwrap"> · <button class="linkbtn" id="updchk" type="button">Check for updates</button> <span id="updmsg" role="status"></span></span></div></div>
 </footer>
 </div>
 <dialog id="welcome" aria-labelledby="wh">
@@ -24827,6 +24827,14 @@ checkLevels(); levReady = true;
     b.hidden = false;
     $('#updttl').textContent = 'A new version of the revision app is ready.'; $('#updgo').textContent = 'Reload'; $('#updgo').onclick = () => { b.querySelector('#updgo').disabled = true; w.postMessage({ t: 'skipWaiting' }); };
   };
+  /* footer date: read from the version in sw.js that is running this page, so it can never be left behind */
+  const showVer = v => { const m = /^(\d{1,2})-([A-Za-z]+)-(\d{4})/.exec(v || ''), el = $('#appver'); if (m && el) el.textContent = ` · Version ${m[1]} ${m[2]} ${m[3]}`; };
+  const verFromFile = () => fetch('sw.js?t=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(t => showVer((/const VERSION = '([^']+)'/.exec(t) || [])[1])).catch(() => { });
+  if (navigator.serviceWorker.controller) {
+    const ch = new MessageChannel(), late = setTimeout(verFromFile, 2000);
+    ch.port1.onmessage = e => { clearTimeout(late); showVer(e.data); };
+    navigator.serviceWorker.controller.postMessage({ t: 'version' }, [ch.port2]);
+  } else verFromFile();
   navigator.serviceWorker.register('sw.js').then(reg => {
     REG = reg;
     if (reg.waiting && navigator.serviceWorker.controller) showUpdate(reg.waiting);
