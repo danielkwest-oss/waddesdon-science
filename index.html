@@ -24280,6 +24280,16 @@ function examPanel() {
 /* ---------- settings ---------- */
 let RCAP = 'file'; /* file | browser | ios | none | ok */
 const remOn = () => H.remind !== false;
+/* update alerts: on by default. Computers put a badge on the icon; Android shows its dot only with a notification */
+const updOn = () => H.upd !== false, updBadge = () => !!navigator.setAppBadge && !/Android/i.test(navigator.userAgent);
+function updStatus() {
+  const perm = window.Notification ? Notification.permission : 'denied';
+  if (RCAP !== 'ok') return { can: 0, t: { file: 'Update alerts only work in the installed app, not in this downloaded file.', browser: 'Update alerts only work once the app is installed. Use Chrome on an Android phone, or Chrome or Edge on a computer.', ios: 'iPhones and iPads don’t let this app do this. You’ll still see a message inside the app when a new version is ready.', none: 'This device or browser doesn’t support update alerts. You’ll still see a message inside the app.' }[RCAP] };
+  if (!updOn()) return { can: 1, t: 'Update alerts are off. You’ll still see a message inside the app.' };
+  if (updBadge() || perm === 'granted') return { can: 1, t: 'Update alerts are on.' };
+  if (perm === 'denied') return { can: 1, t: 'Update alerts are on here, but this device is blocking notifications for the app. To allow them, open the device’s settings, find this app and turn notifications on.' };
+  return { can: 1, ask: 1, t: 'Update alerts are on, but this device needs your permission first.' };
+}
 function remStatus() {
   const perm = window.Notification ? Notification.permission : 'denied';
   if (RCAP !== 'ok') return { can: 0, t: { file: 'Reminders only work in the installed app, not in this downloaded file.', browser: 'Reminders only work once the app is installed. Use Chrome on an Android phone or a computer.', ios: 'iPhones and iPads don’t let this app send reminders by itself. Set a repeating alarm or a Reminders entry instead.', none: 'This device or browser doesn’t support reminders from this app.' }[RCAP] };
@@ -24290,23 +24300,25 @@ function remStatus() {
 }
 const sw = (id, on, lab, dis) => `<button class="swt" role="switch" id="${id}" aria-checked="${on}" aria-label="${lab}" ${dis ? 'disabled' : ''}><i></i><span>${on ? 'On' : 'Off'}</span></button>`;
 function pageSettings() {
-  const r = remStatus(), seg = (k, a) => `<div class="seg" role="group">${a.map(([v, t]) => `<button data-set="${k}" data-v="${v}">${t}</button>`).join('')}</div>`;
+  const r = remStatus(), u = updStatus(), seg = (k, a) => `<div class="seg" role="group">${a.map(([v, t]) => `<button data-set="${k}" data-v="${v}">${t}</button>`).join('')}</div>`;
   return `<div class="wrap page"><nav class="crumbs" aria-label="Breadcrumb"><button data-hv="home">Home</button><span aria-hidden="true">›</span><span>Settings</span></nav>
     <h1>Settings</h1><p class="lead">These choices are saved only on this device.</p>
     <div class="card setl">
       <div class="setr"><div><b>Revision reminder</b><span>If you haven’t opened the app for more than 3 days, it sends one friendly reminder, between 8 am and 8 pm. It won’t send another until you’ve been back.</span><span class="sts" role="status" id="remst">${r.t}</span>${r.ask ? '<button class="btn sm" id="remask" type="button">Allow reminders</button>' : ''}</div>${sw('remsw', remOn() && !!r.can, 'Revision reminder', !r.can)}</div>
+      <div class="setr"><div><b>Update alerts</b><span>Puts a dot on the app’s icon when a new version is ready. On a phone, this comes with one silent notification. It clears when you open the app, and can take a day or more to appear.</span><span class="sts" role="status">${u.t}</span>${u.ask && !r.ask ? '<button class="btn sm" id="updask" type="button">Allow update alerts</button>' : ''}</div>${sw('updsw', updOn() && !!u.can, 'Update alerts', !u.can)}</div>
       <div class="setr"><div><b>GCSE exam countdown</b><span>Shows the summer 2027 exam dates on the home page. Turn it off if you’re not in Year 11.</span></div>${sw('cdsw', H.cd !== false, 'GCSE exam countdown')}</div>
       <div class="setr"><div><b>Course</b><span>Combined Science: Trilogy, or separate Biology, Chemistry and Physics.</span></div>${seg('qual', [['comb', 'Combined'], ['sep', 'Separate']])}</div>
       <div class="setr"><div><b>Tier</b><span>Not sure? Ask your science teacher.</span></div>${seg('tier', [['F', 'Foundation'], ['H', 'Higher']])}</div>
       <div class="setr"><div><b>Appearance</b><span>Light or dark background.</span></div>${seg('theme', [['light', 'Light'], ['dark', 'Dark']])}</div>
     </div><div style="height:30px"></div></div>`;
 }
-const remLine = () => { const r = remStatus(); return r.ask ? `<div class="card remline"><span>If you haven’t opened the app for more than 3 days, it can send you one reminder. Your device will ask if that’s OK.</span><span class="rlb"><button class="btn sm" id="remask" type="button">Allow reminders</button><button class="linkbtn dk" id="remno" type="button">No thanks</button></span></div>` : ''; };
+const remLine = () => { const r = remStatus(); return r.ask ? `<div class="card remline"><span>If you haven’t opened the app for more than 3 days, it can send you one reminder. It can also show a silent alert when a new version is ready. Your device will ask if that’s OK.</span><span class="rlb"><button class="btn sm" id="remask" type="button">Allow reminders</button><button class="linkbtn dk" id="remno" type="button">No thanks</button></span></div>` : ''; };
 let remSync = () => { };
 async function remAsk() { H.remAsk = 1; saveH(); try { await Notification.requestPermission(); } catch (e) { } await remSync(); if (view.v === 'home' || view.v === 'settings') render(); }
 document.addEventListener('click', e => {
   const t = e.target, keep = id => { const b = document.getElementById(id); if (b) b.focus(); };
-  if (t.closest('#remask')) { remAsk(); return; }
+  if (t.closest('#remask') || t.closest('#updask')) { remAsk(); return; }
+  if (t.closest('#updsw')) { H.upd = !updOn(); saveH(); if (updStatus().ask) remAsk(); else remSync(); render(); keep('updsw'); return; }
   if (t.closest('#remno')) { H.remind = false; saveH(); remSync(); render(); return; }
   if (t.closest('#cdsw')) { H.cd = H.cd === false; saveH(); render(); keep('cdsw'); return; }
   if (t.closest('#remsw')) { H.remind = !remOn(); saveH(); if (remStatus().ask) remAsk(); else remSync(); render(); keep('remsw'); return; }
@@ -24806,12 +24818,14 @@ checkLevels(); levReady = true;
   document.addEventListener('click', e => { if (e.target.closest('#iosclose')) { const d = $('#iosinstall'); try { d.close(); } catch (x) { d.removeAttribute('open'); } } });
   /* three-day reminder: this device keeps its own note of when the app was last open; the service worker checks it */
   RCAP = standalone() ? (ios ? 'ios' : 'none') : 'browser';
-  const note = async sent => { try { const c = await caches.open('wadd-remind'); await c.put('./remind-state', new Response(JSON.stringify({ on: remOn(), last: Date.now(), sent: !!sent }))); } catch (e) { } };
+  let pageVer = '';
+  const clearDot = async () => { try { if (navigator.clearAppBadge) await navigator.clearAppBadge(); const reg = await navigator.serviceWorker.getRegistration(); if (reg) (await reg.getNotifications({ tag: 'wadd-update' })).forEach(n => n.close()); } catch (e) { } };
+  const note = async sent => { try { const c = await caches.open('wadd-remind'); await c.put('./remind-state', new Response(JSON.stringify({ on: remOn(), last: Date.now(), sent: !!sent, upd: updOn(), ver: pageVer, told: false }))); } catch (e) { } };
   remSync = async () => {
     await note(false);
     try {
       const reg = await navigator.serviceWorker.ready; if (!standalone() || !window.Notification || !reg.periodicSync) return;
-      if (remOn() && Notification.permission === 'granted') await reg.periodicSync.register('wadd-remind', { minInterval: 12 * 36e5 });
+      if ((remOn() && Notification.permission === 'granted') || (updOn() && (updBadge() || Notification.permission === 'granted'))) await reg.periodicSync.register('wadd-remind', { minInterval: 12 * 36e5 });
       else await reg.periodicSync.unregister('wadd-remind');
     } catch (e) { }
   };
@@ -24823,10 +24837,11 @@ checkLevels(); levReady = true;
     remSync();
     try { (await reg.getNotifications({ tag: 'wadd-remind' })).forEach(n => n.close()); } catch (e) { }
   });
-  document.addEventListener('visibilitychange', () => { note(false); });
+  document.addEventListener('visibilitychange', () => { note(false); if (!document.hidden) clearDot(); });
+  clearDot();
   /* offline saving + update notice */
   let reloading = false, REG = null;
-  const NEWS = [{"id": 1, "notes": ["Heart, circuit and electrolysis animations now fit your phone", "New full screen button for those animations", "Updates now list what’s changed"]}, {"id": 2, "notes": ["Every animation now fits your phone, with no swiping", "Full screen button on every animation", "On a computer, controls now sit beside the picture", "Mains animation corrected: 50 Hz means 50 full cycles a second"]}, {"id": 3, "notes": ["New animations: DNA, weight and vectors, waste water and metals", "Practical animations added: density, wire resistance and ripple tank", "New lung close-up, and radioactive tracers you can watch", "All animations now on one page, linked from Home"]}, {"id": 4, "notes": ["New for separate sciences: ultrasound, seismic waves and hearing", "New: alkenes, alcohols, carboxylic acids and esters", "New: condensation polymers and natural polymers", "Glycine polymer formula corrected in the key facts"]}, {"id": 5, "notes": ["Ten animations redrawn, including the reflex arc, skydiver and blood glucose", "Labels no longer overlap on ten more", "Skin animation corrected: blood vessels widen or narrow, they do not move", "Lamp and diode graphs corrected: they no longer level off"]}, {"id": 6, "notes": ["All 28 required practical drawings redrawn, on screen and on the printed sheets", "Drawings now fit phone screens", "Refraction, flame test and other practical diagrams corrected", "Electrolysis method corrected: how to collect the gases", "The Animations button on Home now moves"]}, {"id": 7, "notes": ["Graphs: how to tell linear, directly proportional, inversely proportional and non-linear apart", "Six common graph mistakes and how to avoid them", "Separate sciences: Boyle’s law, using readings from a graph", "More graph practice questions"]}, {"id": 8, "notes": ["Chemistry is now yellow and Physics red, matching the flashcard apps", "Biology stays green"]}, {"id": 9, "notes": ["Electrolysis animation corrected: ions now stop at the electrode surface and never pass behind it", "Bromine now shows clearly as an orange solution", "Search results show symbols such as H⁺ properly"]}, {"id": 10, "notes": ["New prefix table, tera to pico, in Exam skills: Maths skills", "Prefix questions added to the maths quick practice", "Practical skills now also in Required practicals"]}], NEWSID = Math.max(...NEWS.map(x => x.id));
+  const NEWS = [{"id": 1, "notes": ["Heart, circuit and electrolysis animations now fit your phone", "New full screen button for those animations", "Updates now list what’s changed"]}, {"id": 2, "notes": ["Every animation now fits your phone, with no swiping", "Full screen button on every animation", "On a computer, controls now sit beside the picture", "Mains animation corrected: 50 Hz means 50 full cycles a second"]}, {"id": 3, "notes": ["New animations: DNA, weight and vectors, waste water and metals", "Practical animations added: density, wire resistance and ripple tank", "New lung close-up, and radioactive tracers you can watch", "All animations now on one page, linked from Home"]}, {"id": 4, "notes": ["New for separate sciences: ultrasound, seismic waves and hearing", "New: alkenes, alcohols, carboxylic acids and esters", "New: condensation polymers and natural polymers", "Glycine polymer formula corrected in the key facts"]}, {"id": 5, "notes": ["Ten animations redrawn, including the reflex arc, skydiver and blood glucose", "Labels no longer overlap on ten more", "Skin animation corrected: blood vessels widen or narrow, they do not move", "Lamp and diode graphs corrected: they no longer level off"]}, {"id": 6, "notes": ["All 28 required practical drawings redrawn, on screen and on the printed sheets", "Drawings now fit phone screens", "Refraction, flame test and other practical diagrams corrected", "Electrolysis method corrected: how to collect the gases", "The Animations button on Home now moves"]}, {"id": 7, "notes": ["Graphs: how to tell linear, directly proportional, inversely proportional and non-linear apart", "Six common graph mistakes and how to avoid them", "Separate sciences: Boyle’s law, using readings from a graph", "More graph practice questions"]}, {"id": 8, "notes": ["Chemistry is now yellow and Physics red, matching the flashcard apps", "Biology stays green"]}, {"id": 9, "notes": ["Electrolysis animation corrected: ions now stop at the electrode surface and never pass behind it", "Bromine now shows clearly as an orange solution", "Search results show symbols such as H⁺ properly"]}, {"id": 10, "notes": ["New prefix table, tera to pico, in Exam skills: Maths skills", "Prefix questions added to the maths quick practice", "Practical skills now also in Required practicals"]}, {"id": 11, "notes": ["The app’s icon can now show a dot when a new version is ready. Turn it off in Settings: Update alerts"]}], NEWSID = Math.max(...NEWS.map(x => x.id));
   /* updated without seeing the list (for example by closing and reopening the app): show it once */
   if (!Object.keys(H.days || {}).length && !H.news) { H.news = NEWSID; saveH(); }
   else if ((H.news || 0) < NEWSID) setTimeout(() => {
@@ -24839,11 +24854,11 @@ checkLevels(); levReady = true;
   const showUpdate = async w => {
     const b = $('#updbar'); if (!b) return; b.dataset.mode = 'new';
     try { const r = await fetch('whatsnew.json?t=' + Date.now(), { cache: 'no-store' }); const a = (await r.json()).filter(x => x.id > NEWSID); listNews(a); if (a.length) { H.news = Math.max(...a.map(x => x.id)); saveH(); } } catch (e) { $('#updwhat').hidden = true; }
-    b.hidden = false;
+    b.hidden = false; if (document.hidden && updOn() && updBadge() && standalone()) navigator.setAppBadge().catch(() => { });
     $('#updttl').textContent = 'A new version of the revision app is ready.'; $('#updgo').textContent = 'Reload'; $('#updgo').onclick = () => { b.querySelector('#updgo').disabled = true; w.postMessage({ t: 'skipWaiting' }); };
   };
   /* footer date: read from the version in sw.js that is running this page, so it can never be left behind */
-  const showVer = v => { const m = /^(\d{1,2})-([A-Za-z]+)-(\d{4})/.exec(v || ''), el = $('#appver'); if (m && el) el.textContent = ` · Version ${m[1]} ${m[2]} ${m[3]}`; };
+  const showVer = v => { pageVer = v || ''; note(false); const m = /^(\d{1,2})-([A-Za-z]+)-(\d{4})/.exec(v || ''), el = $('#appver'); if (m && el) el.textContent = ` · Version ${m[1]} ${m[2]} ${m[3]}`; };
   const verFromFile = () => fetch('sw.js?t=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(t => showVer((/const VERSION = '([^']+)'/.exec(t) || [])[1])).catch(() => { });
   if (navigator.serviceWorker.controller) {
     const ch = new MessageChannel(), late = setTimeout(verFromFile, 2000);

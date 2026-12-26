@@ -84,5 +84,11 @@
    "Prefix questions added to the maths quick practice",
    "Practical skills now also in Required practicals"
   ]
+ },
+ {
+  "id": 11,
+  "notes": [
+   "The app’s icon can now show a dot when a new version is ready. Turn it off in Settings: Update alerts"
+  ]
  }
 ]
