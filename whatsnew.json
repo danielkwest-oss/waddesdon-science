@@ -65,7 +65,30 @@
  {
   "id": 8,
   "notes": [
-   "Reflex arc redrawn: a realistic arm and hand, and a biceps that bulges as it contracts"
+   "Chemistry is now yellow and Physics red, matching the flashcard apps",
+   "Biology stays green"
+  ]
+ },
+ {
+  "id": 9,
+  "notes": [
+   "Electrolysis animation corrected: ions now stop at the electrode surface and never pass behind it",
+   "Bromine now shows clearly as an orange solution",
+   "Search results show symbols such as H⁺ properly"
+  ]
+ },
+ {
+  "id": 10,
+  "notes": [
+   "New prefix table, tera to pico, in Exam skills: Maths skills",
+   "Prefix questions added to the maths quick practice",
+   "Practical skills now also in Required practicals"
+  ]
+ },
+ {
+  "id": 11,
+  "notes": [
+   "The app’s icon can now show a dot when a new version is ready. Turn it off in Settings: Update alerts"
   ]
  }
 ]
