@@ -6261,27 +6261,37 @@ SIMS.electrolysis = (el) => {
   const x = mkCanvas(st, 760, 320); let k = 'pbbr', ions = [], dep = 0, bub = [], brom = 0;
   const set = v => {
     k = v; const e = E[k]; dep = 0; bub = []; ions = []; brom = 0;
-    const add = (s, q, sign, n) => { for (let i = 0; i < n; i++) ions.push({ s, q, sign, x: 230 + Math.random() * 300, y: 130 + Math.random() * 150 }); };
-    add(e.cat[0], e.cat[1], 1, 7); add(e.an[0], e.an[1], -1, Math.round(7 * e.cat[1] / e.an[1])); if (!e.m) { add('H', 1, 1, 4); add('OH', 1, -1, 4); }
+    const add = (s, q, sign, n) => { for (let i = 0; i < n; i++) ions.push({ s, q, sign, r: 11 + 2.4 * ionLab({ s, q, sign }).length, a: 1, x: 300 + Math.random() * 162, y: 130 + Math.random() * 150 }); };
+    const n = e.cat[1] > 1 ? 4 : e.cat[0] === 'H' ? 6 : 5; add(e.cat[0], e.cat[1], 1, n); add(e.an[0], e.an[1], -1, n * e.cat[1] / e.an[1]); if (!e.m) { add('H', 1, 1, 3); add('OH', 1, -1, 3); }
     $('#ec', el).innerHTML = e.cp; $('#ea', el).innerHTML = e.ap; $('#ew', el).innerHTML = e.why || 'Molten: the metal forms at the cathode and the non-metal at the anode.'; if ($('#eh', el)) $('#eh', el).innerHTML = `cathode: ${e.ch}<br>anode: ${e.ah}`;
   };
   $('#ee', el).onchange = ev => set(ev.target.value); set('pbbr'); if (!isH()) $$('.htonly', el).forEach(d => d.remove());
   return loop((dt, t) => {
     x.clearRect(0, 0, x.W, x.H); const e = E[k];
     x.fillStyle = e.m ? 'rgba(240,150,60,.25)' : (e.cat[0] === 'Cu' ? 'rgba(40,120,220,.3)' : 'rgba(80,150,230,.18)'); x.fillRect(182, 112, 396, 186); x.strokeStyle = cssv('--ink2'); x.lineWidth = 3; x.beginPath(); x.moveTo(180, 70); x.lineTo(180, 300); x.lineTo(580, 300); x.lineTo(580, 70); x.stroke();
-    if (brom) { x.fillStyle = `rgba(220,120,30,${.35 * brom})`; x.fillRect(430, 112, 148, 186); }
+    if (brom) { const gr = x.createLinearGradient(400, 0, 500, 0); gr.addColorStop(0, 'rgba(235,125,20,0)'); gr.addColorStop(1, `rgba(235,125,20,${.6 * brom})`); x.fillStyle = gr; x.fillRect(400, 112, 178, 186); }
     x.fillStyle = '#4a4f57'; x.fillRect(240, 40, 22, 220); x.fillRect(500, 40, 22, 220);
     line(x, 251, 40, 251, 20, cssv('--ink'), 3); line(x, 511, 40, 511, 20, cssv('--ink'), 3); line(x, 251, 20, 340, 20, cssv('--ink'), 3); line(x, 420, 20, 511, 20, cssv('--ink'), 3);
     line(x, 360, 14, 360, 26, cssv('--ink'), 3); line(x, 372, 8, 372, 32, cssv('--ink'), 3); line(x, 340, 20, 360, 20, cssv('--ink'), 3); line(x, 372, 20, 420, 20, cssv('--ink'), 3);
     txt(x, 'cathode (−)', 251, 290 + 25, { a: 'center', s: 14, b: 1 }); txt(x, 'anode (+)', 511, 290 + 25, { a: 'center', s: 14, b: 1 });
     if (!e.cg) { dep = Math.min(14, dep + dt * 1.2); x.fillStyle = e.cat[0] === 'Cu' ? '#c47a45' : '#9aa1aa'; x.fillRect(262, 260 - 140, dep * .6 + 2, 140); }
+    const eL = 262 + (e.cg ? 0 : dep * .6 + 2), eR = 500, cd = e.cg ? 'H' : e.cat[0], ad = e.an[0] === 'SO4' ? 'OH' : e.an[0];
+    const hold = o => { o.x = Math.max(eL + o.r, Math.min(eR - o.r, o.x)); o.y = Math.max(114 + o.r, Math.min(296 - o.r, o.y)); };
     ions.forEach(o => {
-      const tx = o.sign > 0 ? 268 : 494; o.x += (tx - o.x) * dt * .25 + (Math.random() - .5) * 30 * dt; o.y += (Math.random() - .5) * 30 * dt; o.y = Math.max(125, Math.min(285, o.y));
-      if (Math.abs(o.x - tx) < 8) { const cd = e.cg ? 'H' : e.cat[0], ad = e.an[0] === 'SO4' ? 'OH' : e.an[0]; const dis = o.sign > 0 ? o.s === cd : o.s === ad; if (dis) { if ((o.sign > 0 && e.cg) || (o.sign < 0 && e.ag)) bub.push([tx + (o.sign > 0 ? -2 : 2) + (Math.random() - .5) * 10, o.y, 0]); if (o.sign < 0 && !e.ag) brom = Math.min(1, brom + .02); o.x = o.sign > 0 ? 540 : 220; o.y = 130 + Math.random() * 150; } }
-      o.r = 11 + 2.4 * ionLab(o).length;
+      /* ions that are discharged travel to the electrode surface; the others gather near it but stay in the liquid */
+      const dis = o.sign > 0 ? o.s === cd : o.s === ad, gap = dis ? 0 : 34, tx = o.sign > 0 ? eL + o.r + gap : eR - o.r - gap;
+      o.a = Math.min(1, o.a + dt * 1.5);
+      o.x += Math.sign(tx - o.x) * Math.min(Math.abs(tx - o.x), (dis ? 26 : 12) * dt) + (Math.random() - .5) * 30 * dt; o.y += (Math.random() - .5) * 40 * dt; hold(o);
+      if (dis && Math.abs(o.x - tx) < 1.5) {
+        const sx = o.sign > 0 ? eL + 4 : eR - 4;
+        if (o.sign > 0 ? e.cg : e.ag) bub.push([sx, o.y, 0]); if (o.sign < 0 && !e.ag) brom = Math.min(1, brom + .02);
+        /* a fresh ion fades in from the middle of the electrolyte, never behind an electrode */
+        let best = null; for (let n = 0; n < 12; n++) { const X = (o.sign > 0 ? 340 : 372) + Math.random() * 50, Y = 132 + Math.random() * 146, d = Math.min(...ions.map(c => c === o ? 999 : Math.hypot(c.x - X, c.y - Y) - c.r - o.r)); if (!best || d > best[2]) best = [X, Y, d]; }
+        o.x = best[0]; o.y = best[1]; o.a = 0;
+      }
     });
-    for (let i = 0; i < ions.length; i++) for (let j = i + 1; j < ions.length; j++) { const a = ions[i], c = ions[j], dx = c.x - a.x, dy = c.y - a.y, d = Math.hypot(dx, dy) || 1, m = (a.r + c.r) * .92 - d; if (m > 0) { const ux = dx / d * m / 2, uy = dy / d * m / 2; a.x -= ux; a.y -= uy; c.x += ux; c.y += uy; a.y = Math.max(125, Math.min(285, a.y)); c.y = Math.max(125, Math.min(285, c.y)); } }
-    ions.forEach(o => { const col = o.sign > 0 ? cssv('--quant') : cssv('--elec'); const lb = ionLab(o); circ(x, o.x, o.y, o.r, col); txt(x, lb, o.x, o.y + 4, { a: 'center', s: 12, c: '#fff', b: 1 }); });
+    for (let n = 0; n < 6; n++) { for (let i = 0; i < ions.length; i++) for (let j = i + 1; j < ions.length; j++) { const a = ions[i], c = ions[j], dx = c.x - a.x, dy = c.y - a.y, d = Math.hypot(dx, dy) || 1, m = a.r + c.r + 1 - d; if (m > 0) { /* opposite ions that still have to pass each other slide by, up or down, so nothing jams at the wrong electrode */ const pass = a.sign !== c.sign && (a.sign > 0 ? dx < 6 : dx > -6), ux = pass ? 0 : dx / d * m / 2, uy = pass ? (dy < 0 ? -1 : 1) * m * .12 : dy / d * m / 2; a.x -= ux; a.y -= uy; c.x += ux; c.y += uy; } } ions.forEach(hold); }
+    ions.forEach(o => { const col = o.sign > 0 ? cssv('--quant') : cssv('--elec'); const lb = ionLab(o); x.globalAlpha = o.a; circ(x, o.x, o.y, o.r, col); txt(x, lb, o.x, o.y + 4, { a: 'center', s: 12, c: '#fff', b: 1 }); x.globalAlpha = 1; });
     for (let i = bub.length - 1; i >= 0; i--) { const b = bub[i]; b[1] -= 50 * dt; circ(x, b[0], b[1], 3, null, cssv('--ink2'), 1.2); if (b[1] < 115) bub.splice(i, 1); }
   });
 };
@@ -23954,7 +23964,7 @@ function buildSearch() {
   for (const a of APPS) {
     for (const t of a.topics) {
       SEARCH.push({ a, kind: 'topic', title: t.title, sub: `${SCI[a.sci]} Paper ${a.paper} · topic`, view: { name: 'topic', id: t.id }, text: t.title });
-      for (const s of t.subs) SEARCH.push({ a, kind: 'sub', s, t, title: s.title, sub: `${SCI[a.sci]} Paper ${a.paper} · ${t.title}`, view: { name: 'sub', id: s.id }, text: [s.title, s.summary, t.title, s.ref.c, s.ref.p].join(' ') });
+      for (const s of t.subs) SEARCH.push({ a, kind: 'sub', s, t, title: s.title, sub: `${SCI[a.sci]} Paper ${a.paper} · ${t.title}`, view: { name: 'sub', id: s.id }, text: [s.title, s.summary, t.title, s.ref.c, s.ref.p].join(' ').replace(/<[^>]+>/g, '') });
     }
     for (const r of a.rps) SEARCH.push({ a, kind: 'rp', r, title: r.title, sub: `${SCI[a.sci]} Paper ${a.paper} · required practical`, view: { name: 'rp', id: r.id }, text: r.title + ' required practical rp' });
     SEARCH.push({ a, kind: 'tool', title: `${SCI[a.sci]} Paper ${a.paper}: 6-mark questions`, sub: 'Extended answers with exemplars', view: { name: 'sixm' }, text: `${SCI[a.sci]} paper ${a.paper} 6 six mark questions extended` });
@@ -23983,7 +23993,7 @@ function bindSearch() {
     const hxHtml = hx.map(h => `<button class="card res spx" data-hv="${h[0]}"><span class="ref">Tool</span><span><b>${h[1]}</b><span class="m">Exam practice</span></span></button>`).join('');
     out.innerHTML = (hits.length || spx.length || hx.length) ? `<p class="sr">${hits.length + spx.length + hx.length} result${hits.length + spx.length + hx.length === 1 ? "" : "s"}</p>` + hxHtml + spxHtml + hits.map(({ x }) => `<button class="card res" data-open="${x.a.id}" data-view='${JSON.stringify(x.view)}'>
         <span class="ref">${x.kind === 'sub' ? esc(refOf(x.a, x.s)) : x.kind === 'rp' ? 'RP' : x.kind === 'topic' ? 'Topic' : 'Tool'}</span>
-        <span><b>${esc(x.title)}${x.kind === 'sub' && x.s.ht ? '<span class="pill ht">Higher</span>' : ''}${x.kind === 'sub' && x.s.po ? '<span class="pill po">Separate</span>' : ''}</b><span class="m">${esc(x.sub)}${x.kind === 'sub' ? ' · ' + esc(x.s.summary) : ''}</span></span></button>`).join('')
+        <span><b>${esc(x.title)}${x.kind === 'sub' && x.s.ht ? '<span class="pill ht">Higher</span>' : ''}${x.kind === 'sub' && x.s.po ? '<span class="pill po">Separate</span>' : ''}</b><span class="m">${esc(x.sub)}${x.kind === 'sub' ? ' · ' + x.s.summary : ''}</span></span></button>`).join('')
       : `<p class="lead" style="margin:6px 0">No matches for “${esc(q.value)}”. Try a shorter word, or check your Combined/Separate and tier settings.</p>`;
   };
 }

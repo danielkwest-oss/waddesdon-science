@@ -68,5 +68,13 @@
    "Chemistry is now yellow and Physics red, matching the flashcard apps",
    "Biology stays green"
   ]
+ },
+ {
+  "id": 9,
+  "notes": [
+   "Electrolysis animation corrected: ions now stop at the electrode surface and never pass behind it",
+   "Bromine now shows clearly as an orange solution",
+   "Search results show symbols such as H⁺ properly"
+  ]
  }
 ]
