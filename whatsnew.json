@@ -90,5 +90,11 @@
   "notes": [
    "The app’s icon can now show a dot when a new version is ready. Turn it off in Settings: Update alerts"
   ]
+ },
+ {
+  "id": 12,
+  "notes": [
+   "Reflex arc redrawn: a realistic arm and hand, and a biceps that bulges as it contracts"
+  ]
  }
 ]
