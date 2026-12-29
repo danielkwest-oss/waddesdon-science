@@ -303,6 +303,8 @@ h2{font-size:34px;line-height:1.15;margin:0 0 8px}
 @media (min-width:760px){.rpx-go{display:grid;grid-template-columns:minmax(300px,42%) 1fr}.rpx .tscn{aspect-ratio:auto;min-height:210px;height:100%;border-bottom:0;border-right:4px solid #C9A646}.rpx-t{padding:24px 28px 18px}.rpx-t h3{font-size:31px}.rpx-l{border-top:1px solid rgba(255,255,255,.22);padding:16px 20px}}
 @media print{.rpx .tscn{display:none}}
 
+@media (max-width:640px){#app .topicrow{grid-template-columns:minmax(0,1fr)!important}}
+
 .scard .in{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
 .scard .lab{font-size:12px;text-transform:uppercase;letter-spacing:.14em;font-weight:700;color:var(--ink2)}
 .scard h3{font-size:24px;margin:0}
@@ -542,6 +544,9 @@ body.inapp #hub{display:none}
 @media (max-width:640px){:root:not(.ax-big):not(.ax-sp) .exline>summary{display:grid;grid-template-columns:1fr auto;gap:0 12px}:root:not(.ax-big):not(.ax-sp) .exline .ext{grid-row:1/3}:root:not(.ax-big):not(.ax-sp) .exline .ext b{white-space:nowrap}:root:not(.ax-big):not(.ax-sp) .exline .exd{justify-content:flex-end}:root:not(.ax-big):not(.ax-sp) .exline .exm{border:0;padding:3px 0 0;text-align:right;text-decoration:underline!important;text-underline-offset:3px}}
 .lvt.xv-whole{--lv:#1F6E78;--lt:#E1F1F3;--lb:#1F6E78}[data-theme="dark"] .lvt.xv-whole{--lt:#0F3238;--lb:#6CC5D1}.xv-lines path{stroke-dasharray:32;animation:xvline 5s ease-in-out infinite}@media (min-width:901px){#exam>.tool:last-child:nth-child(odd){grid-column:1/-1}}
 .lvk{display:block;font-style:normal;font-weight:700;font-size:12.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--lb);margin-bottom:3px}.pktools{margin:22px 0 28px;grid-template-columns:1fr}.pkn{display:inline-grid;place-items:center;width:28px;height:28px;margin-right:9px;border-radius:50%;background:var(--navy);color:var(--panel);font-size:15px;vertical-align:2px}
+/* nothing may stick out past the screen: on a phone that widens every page, science pages too */
+#main,footer.ft,header.hd,.topbar{overflow-x:clip}.rpcol,.rpcol>*,.lx-fr>*,.tools>*,.sgrid>*,.lx-3>*{min-width:0}.rprow .btn{flex:none}.rpopen b,.lx-fr .ft b,.srow .tt{overflow-wrap:anywhere}@media (max-width:640px){.rprow .btn.sm{padding-left:10px;padding-right:10px}.lx-fr .lx-tag,.lx-fr .fs{white-space:normal}}
+#mrs{margin:22px 0 48px}
 .d5p{margin:0 0 20px;max-width:760px}.d5p [hidden]{display:none!important}.d5p .fbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 8px}.d5p .d5s{grid-template-columns:repeat(auto-fit,minmax(min(74px,100%),1fr))}.d5p .fbar button{min-height:44px;padding:6px 4px}@media (max-width:480px){.d5p .d5s{grid-template-columns:3fr 4fr 5fr 4fr;gap:6px}.d5p .d5s button{font-size:14px;padding:6px 2px}}.ax-big .d5p .d5s,.ax-sp .d5p .d5s{grid-template-columns:1fr 1fr}.d5l{display:flex;gap:14px;align-items:center;margin:0;min-height:44px}
 .scard{cursor:default}.scopen{display:flex;flex-direction:column;flex:1;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.scard .scn{aspect-ratio:36/15}.scard .in{padding:16px 20px 14px}.tpd{border-top:1px solid var(--line);padding:0 20px}.tpd>summary{padding:13px 0;cursor:pointer;font-weight:700;font-size:15px;color:var(--navy)}.tpd .tpr{padding-bottom:10px}.scard .tpl{width:100%;background:none;border:0;border-top:1px solid var(--line);font-family:inherit;text-align:left;cursor:pointer;min-height:42px;align-items:center}.scard .tpl:hover span{text-decoration:underline}.sgrid{align-items:start}
 #ppanel .pbanner{margin:0 0 20px;aspect-ratio:auto;height:150px}
@@ -571,6 +576,12 @@ body.inapp #axbtn,body:has(.wp-full) #axbtn{display:none}body:has(.wp-full){zoom
 :root.ax-big #simbox .stage{zoom:calc(1/var(--axz))}:root.ax-big .slreview .slrv{display:none}:root.ax-big .motiv .dots{flex-wrap:wrap}
 :root.ax-sp #simbox .stage,:root.ax-sp #simbox .stage *{letter-spacing:normal!important;word-spacing:normal!important;line-height:normal}
 :root.ax-big .d5{gap:6px;flex-wrap:wrap}:root.ax-big .d5 i{width:34px;height:34px}:root.ax-big .tdm{gap:6px}:root.ax-big .tdm button{padding:10px 2px;min-width:0}:root.ax-big .tdh{flex-wrap:wrap;gap:10px}:root.ax-big .tdh>div,:root.ax-big .lx-td{min-width:0}
+
+.nxb{position:sticky;bottom:0;z-index:15;background:var(--panel);margin:12px 0 0!important;padding:10px 0;box-shadow:0 -10px 12px -6px var(--panel)}.nxb .btn{min-height:50px;min-width:170px}:is(.lx-out,#fbk,#out):has(.nxb){display:contents}
+@media (max-width:900px){.nxb{flex-wrap:nowrap!important}.nxb .btn{flex:1;min-width:0;justify-content:center;text-align:center}#hub .nxb{bottom:calc(64px + env(safe-area-inset-bottom,0px))}}
+body:has(.nxb) #axbtn{font-size:0;gap:0;padding:0;width:48px;justify-content:center}body:has(#axbtn) .nxb{padding-left:58px}
+@media (max-width:900px){body:not(.inapp):has(#hub .nxb) #axbtn{bottom:calc(75px + env(safe-area-inset-bottom,0px))!important}body:not(.inapp):has(#hub .nxb) #fsexit{bottom:calc(150px + env(safe-area-inset-bottom,0px))!important}}
+body.inapp #toasts,body:not(.inapp):has(#hub .nxb) #toasts{top:calc(12px + env(safe-area-inset-top,0px));bottom:auto!important}
 </style>
 </head>
 <body>
@@ -1137,6 +1148,12 @@ body.inapp #axbtn,body:has(.wp-full) #axbtn{display:none}body:has(.wp-full){zoom
 :root.ax-big #simbox .stage{zoom:calc(1/var(--axz))}:root.ax-big .slreview .slrv{display:none}:root.ax-big .motiv .dots{flex-wrap:wrap}
 :root.ax-sp #simbox .stage,:root.ax-sp #simbox .stage *{letter-spacing:normal!important;word-spacing:normal!important;line-height:normal}
 :root.ax-big .d5{gap:6px;flex-wrap:wrap}:root.ax-big .d5 i{width:34px;height:34px}:root.ax-big .tdm{gap:6px}:root.ax-big .tdm button{padding:10px 2px;min-width:0}:root.ax-big .tdh{flex-wrap:wrap;gap:10px}:root.ax-big .tdh>div,:root.ax-big .lx-td{min-width:0}
+
+.nxb{position:sticky;bottom:0;z-index:15;background:var(--panel);margin:12px 0 0!important;padding:10px 0;box-shadow:0 -10px 12px -6px var(--panel)}.nxb .btn{min-height:50px;min-width:170px}:is(.lx-out,#fbk,#out):has(.nxb){display:contents}
+@media (max-width:900px){.nxb{flex-wrap:nowrap!important}.nxb .btn{flex:1;min-width:0;justify-content:center;text-align:center}#hub .nxb{bottom:calc(64px + env(safe-area-inset-bottom,0px))}}
+body:has(.nxb) #axbtn{font-size:0;gap:0;padding:0;width:48px;justify-content:center}body:has(#axbtn) .nxb{padding-left:58px}
+@media (max-width:900px){body:not(.inapp):has(#hub .nxb) #axbtn{bottom:calc(75px + env(safe-area-inset-bottom,0px))!important}body:not(.inapp):has(#hub .nxb) #fsexit{bottom:calc(150px + env(safe-area-inset-bottom,0px))!important}}
+body.inapp #toasts,body:not(.inapp):has(#hub .nxb) #toasts{top:calc(12px + env(safe-area-inset-top,0px));bottom:auto!important}
 .sc-wob{transform-origin:182px 110px;animation:scwob 7s ease-in-out infinite}.sc-drift{animation:scdrift 6s ease-in-out infinite}.sc-swim{animation:scswim 7s ease-in-out infinite}.sc-rung{animation:scrung 1.5s cubic-bezier(.37,0,.63,1) infinite alternate}.sc-bub{animation:scbub 3.6s linear infinite}.sc-spin{animation:scspin 16s linear infinite}.sc-ex{transform:translateX(var(--ax,40px));animation:scex 1.1s cubic-bezier(.37,0,.63,1) infinite alternate}.sc-ey{animation:scey 1.1s cubic-bezier(.37,0,.63,1) infinite alternate}.sc-flame{transform-origin:0 186px;animation:scflame .5s ease-in-out infinite alternate}.sc-steam{animation:scsteam 2.8s ease-out infinite}.sc-glow{opacity:.4;transform-box:fill-box;transform-origin:center;animation:scglow 2.6s ease-in-out infinite}.sc-elec{animation:scelec 1.1s linear infinite}.sc-zap{animation:sczap 2.6s ease-in-out infinite}.sc-field{animation:scfield 1.4s linear infinite}.sc-ox{transform:translateX(112px);animation:scox 3.6s cubic-bezier(.37,0,.63,1) infinite alternate}.sc-oy{animation:scoy 3.6s cubic-bezier(.37,0,.63,1) -1.8s infinite alternate}.sc-wave{animation:scwave 2.2s linear infinite}.sc-liq{animation:scliq 3s ease-in-out infinite}
 @keyframes scwob{0%,100%{transform:rotate(-3deg) scale(1,.97)}50%{transform:rotate(3deg) scale(.97,1.02)}}@keyframes scdrift{0%,100%{transform:translate(-3px,2px)}50%{transform:translate(4px,-4px)}}@keyframes scswim{0%,100%{transform:translate(-14px,5px) rotate(8deg)}50%{transform:translate(18px,-8px) rotate(-12deg)}}@keyframes scrung{from{transform:scaleY(1)}to{transform:scaleY(-1)}}@keyframes scbub{0%{transform:translateY(0);opacity:0}15%{opacity:.9}80%{opacity:.8}100%{transform:translateY(-44px);opacity:0}}@keyframes scex{from{transform:translateX(calc(var(--ax,40px)*-1))}to{transform:translateX(var(--ax,40px))}}@keyframes scey{from{transform:translateY(calc(var(--ay,14px)*-1))}to{transform:translateY(var(--ay,14px))}}@keyframes scflame{from{transform:scale(.94,.92)}to{transform:scale(1.05,1.06)}}@keyframes scsteam{0%{transform:translateY(10px);opacity:0}40%{opacity:.8}100%{transform:translateY(-12px);opacity:0}}@keyframes scglow{0%,100%{transform:scale(.92);opacity:.32}50%{transform:scale(1.08);opacity:.5}}@keyframes scelec{to{stroke-dashoffset:-27.1}}@keyframes sczap{0%,60%,100%{opacity:.35}70%,85%{opacity:1}}@keyframes sctw{0%,100%{opacity:.25}50%{opacity:1}}@keyframes scox{from{transform:translateX(-112px)}to{transform:translateX(112px)}}@keyframes scfield{to{stroke-dashoffset:-34}}@keyframes scoy{from{transform:translateY(-40px)}to{transform:translateY(40px)}}@keyframes scwave{to{transform:translateX(80px)}}@keyframes scliq{0%,100%{transform:translateX(-2px)}50%{transform:translateX(2px)}}
 .sc-tw{animation:sctw 3.4s ease-in-out infinite}.sc-beat{animation:scbeat 1.05s ease-in-out infinite}.sc-ecg{stroke-dasharray:30 70;animation:scecg 2.1s linear infinite}.sc-sway{transform-box:fill-box;transform-origin:50% 100%;animation:scsway 4s ease-in-out infinite}.sc-run{animation:scrun 2.7s linear infinite}.sc-hop{animation:schop 2.6s ease-in-out infinite}.sc-tilt{animation:sctilt 4.5s ease-in-out infinite}.sc-left{animation:scleft 3.3s linear infinite}.sc-right{animation:scright 3.3s linear infinite}.sc-path{offset-path:path("M62 88h54c34 0 34-52 62-52s32 90 70 90h56");offset-rotate:0deg;offset-distance:0%;animation:scpath 4.4s cubic-bezier(.4,0,.6,1) infinite}.sc-draw{stroke-dasharray:100;animation:scdraw 5s ease-out infinite}.sc-front{animation:scfront 6s ease-out infinite}.sc-rise{animation:scrise 6s ease-out infinite}.sc-drip{animation:scdrip 1.4s ease-in infinite}.sc-jig{animation:scjig .5s linear infinite}.sc-fly{animation:scfly 3.4s ease-in-out infinite alternate}.sc-out{animation:scout 3.6s linear infinite}.sc-road{animation:scroad .9s linear infinite}.sc-push{animation:scpush 1.4s ease-in-out infinite}.sc-comp{animation:sccomp 2.4s ease-in-out infinite}
@@ -1158,6 +1175,8 @@ body.inapp #axbtn,body:has(.wp-full) #axbtn{display:none}body:has(.wp-full){zoom
 .rpx :is(button):focus-visible{outline:3px solid #fff;outline-offset:-4px}
 @media (min-width:760px){.rpx-go{display:grid;grid-template-columns:minmax(300px,42%) 1fr}.rpx .tscn{aspect-ratio:auto;min-height:210px;height:100%;border-bottom:0;border-right:4px solid #C9A646}.rpx-t{padding:24px 28px 18px}.rpx-t h3{font-size:31px}.rpx-l{border-top:1px solid rgba(255,255,255,.22);padding:16px 20px}}
 @media print{.rpx .tscn{display:none}}
+
+@media (max-width:640px){#app .topicrow{grid-template-columns:minmax(0,1fr)!important}}
 </style>
 </head>
 <body>
@@ -3050,8 +3069,8 @@ function runQuiz(el, qs, opts) {
       $$('.opt', el).forEach((x, kk) => { x.disabled = true; if (q.o[kk].ok) x.classList.add('right'); });
       if (!ok) b.classList.add('wrong');
       $('#fbk', el).innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}"><b>${ok ? pick(['Correct.', 'Spot on.', 'Yes — well done.', 'That\'s right.']) : pick(['Not quite.', 'Not this time.', 'Close, but no.'])}</b>${q.why || ''}</div>
-        <div class="row" style="margin-top:12px"><button class="btn" id="nx">${i + 1 < qs.length ? 'Next question' : 'See my score'}</button></div>`;
-      $('#nx', el).onclick = () => { i++; show(); }; $('#nx', el).focus();
+        <div class="row nxb" style="margin-top:12px"><button class="btn" id="nx">${i + 1 < qs.length ? 'Next question' : 'See my score'}</button></div>`;
+      $('#nx', el).onclick = () => { i++; show(); if (i < qs.length) nxTop(el); }; nxShow(el);
     });
     if ($('#quit', el)) $('#quit', el).onclick = () => { qs = qs.slice(0, i); done(); };
   }
@@ -3143,8 +3162,8 @@ function calcWidget(el, eqIds, opts = {}) {
         <div class="wl"><span>Insert</span><span>${w.I}</span></div>
         <div class="wl"><span>Fine tune</span><span>${w.FT}</span></div>
         <div class="wl"><span>Answer</span><span><b>${w.A}</b></span></div></div></div>
-      <div class="row" style="margin-top:12px"><button class="btn" id="nq">Next question</button></div>`;
-    $('#nq', el).onclick = next;
+      <div class="row nxb" style="margin-top:12px"><button class="btn" id="nq">Next question</button></div>`;
+    $('#nq', el).onclick = () => { next(); nxTop(el); }; nxShow(el);
   }
   if (!eqIds.length) { el.innerHTML = '<p>No calculations for this setting.</p>'; return; }
   next();
@@ -3463,6 +3482,18 @@ const AX = (() => {
   window.addEventListener('pagehide', stop); if (synth) try { synth.getVoices(); } catch (e) { }
   return { init: (z, r) => { zoomSel = z; rootSel = r; }, apply, stop, can: !!synth, zoom: () => document.querySelector('.wp-full') ? 1 : ZN, words, textOf, blocks, reading: () => !!run };
 })();
+
+/* quizzes: after an answer, bring the explanation and the Next button on screen together, clear of the menu bar. Then go back to the top of the next question */
+const nxEdge = () => { const h = document.querySelector('header'), t = document.querySelector('#tabs'), s = h && /sticky|fixed/.test(getComputedStyle(h).position) ? Math.max(0, h.getBoundingClientRect().bottom) : 0, r = t && t.getBoundingClientRect(); let top = s, bot = window.innerHeight; if (r && r.height) { if (getComputedStyle(t).position === 'fixed') bot = r.top; else top = Math.max(top, r.height); } return [top, bot]; };
+const nxGo = d => { if (Math.abs(d) > 2) window.scrollBy({ top: d, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('calm') ? 'auto' : 'smooth' }); };
+window.nxShow = box => {
+  const row = box.querySelector('.nxb'); if (!row) return; const fb = row.previousElementSibling || row, b = row.querySelector('.btn');
+  try { row.style.paddingRight = window.parent !== window && window.parent.document.body.classList.contains('focusmode') ? '70px' : ''; } catch (e) { }
+  if (b) b.focus({ preventScroll: true });
+  const [top, bot] = nxEdge(), f = fb.getBoundingClientRect(), end = bot - row.offsetHeight * (row.getBoundingClientRect().height / (row.offsetHeight || 1)) - 10;
+  if (f.bottom > end) nxGo(Math.min(f.bottom - end, f.top - top - 10));
+};
+window.nxTop = box => { const c = box.querySelector('.card') || box, [top, bot] = nxEdge(), r = c.getBoundingClientRect(); if (r.top < top || r.bottom > bot) window.scrollBy(0, r.top - top - 10); };
 
   AX.init('body', '#app'); window.waddAX = AX;
   let LENT = H && H.settings && H.settings.lent ? H.settings : null;
@@ -5042,6 +5073,12 @@ body.inapp #axbtn,body:has(.wp-full) #axbtn{display:none}body:has(.wp-full){zoom
 :root.ax-big #simbox .stage{zoom:calc(1/var(--axz))}:root.ax-big .slreview .slrv{display:none}:root.ax-big .motiv .dots{flex-wrap:wrap}
 :root.ax-sp #simbox .stage,:root.ax-sp #simbox .stage *{letter-spacing:normal!important;word-spacing:normal!important;line-height:normal}
 :root.ax-big .d5{gap:6px;flex-wrap:wrap}:root.ax-big .d5 i{width:34px;height:34px}:root.ax-big .tdm{gap:6px}:root.ax-big .tdm button{padding:10px 2px;min-width:0}:root.ax-big .tdh{flex-wrap:wrap;gap:10px}:root.ax-big .tdh>div,:root.ax-big .lx-td{min-width:0}
+
+.nxb{position:sticky;bottom:0;z-index:15;background:var(--panel);margin:12px 0 0!important;padding:10px 0;box-shadow:0 -10px 12px -6px var(--panel)}.nxb .btn{min-height:50px;min-width:170px}:is(.lx-out,#fbk,#out):has(.nxb){display:contents}
+@media (max-width:900px){.nxb{flex-wrap:nowrap!important}.nxb .btn{flex:1;min-width:0;justify-content:center;text-align:center}#hub .nxb{bottom:calc(64px + env(safe-area-inset-bottom,0px))}}
+body:has(.nxb) #axbtn{font-size:0;gap:0;padding:0;width:48px;justify-content:center}body:has(#axbtn) .nxb{padding-left:58px}
+@media (max-width:900px){body:not(.inapp):has(#hub .nxb) #axbtn{bottom:calc(75px + env(safe-area-inset-bottom,0px))!important}body:not(.inapp):has(#hub .nxb) #fsexit{bottom:calc(150px + env(safe-area-inset-bottom,0px))!important}}
+body.inapp #toasts,body:not(.inapp):has(#hub .nxb) #toasts{top:calc(12px + env(safe-area-inset-top,0px));bottom:auto!important}
 .sc-wob{transform-origin:182px 110px;animation:scwob 7s ease-in-out infinite}.sc-drift{animation:scdrift 6s ease-in-out infinite}.sc-swim{animation:scswim 7s ease-in-out infinite}.sc-rung{animation:scrung 1.5s cubic-bezier(.37,0,.63,1) infinite alternate}.sc-bub{animation:scbub 3.6s linear infinite}.sc-spin{animation:scspin 16s linear infinite}.sc-ex{transform:translateX(var(--ax,40px));animation:scex 1.1s cubic-bezier(.37,0,.63,1) infinite alternate}.sc-ey{animation:scey 1.1s cubic-bezier(.37,0,.63,1) infinite alternate}.sc-flame{transform-origin:0 186px;animation:scflame .5s ease-in-out infinite alternate}.sc-steam{animation:scsteam 2.8s ease-out infinite}.sc-glow{opacity:.4;transform-box:fill-box;transform-origin:center;animation:scglow 2.6s ease-in-out infinite}.sc-elec{animation:scelec 1.1s linear infinite}.sc-zap{animation:sczap 2.6s ease-in-out infinite}.sc-field{animation:scfield 1.4s linear infinite}.sc-ox{transform:translateX(112px);animation:scox 3.6s cubic-bezier(.37,0,.63,1) infinite alternate}.sc-oy{animation:scoy 3.6s cubic-bezier(.37,0,.63,1) -1.8s infinite alternate}.sc-wave{animation:scwave 2.2s linear infinite}.sc-liq{animation:scliq 3s ease-in-out infinite}
 @keyframes scwob{0%,100%{transform:rotate(-3deg) scale(1,.97)}50%{transform:rotate(3deg) scale(.97,1.02)}}@keyframes scdrift{0%,100%{transform:translate(-3px,2px)}50%{transform:translate(4px,-4px)}}@keyframes scswim{0%,100%{transform:translate(-14px,5px) rotate(8deg)}50%{transform:translate(18px,-8px) rotate(-12deg)}}@keyframes scrung{from{transform:scaleY(1)}to{transform:scaleY(-1)}}@keyframes scbub{0%{transform:translateY(0);opacity:0}15%{opacity:.9}80%{opacity:.8}100%{transform:translateY(-44px);opacity:0}}@keyframes scex{from{transform:translateX(calc(var(--ax,40px)*-1))}to{transform:translateX(var(--ax,40px))}}@keyframes scey{from{transform:translateY(calc(var(--ay,14px)*-1))}to{transform:translateY(var(--ay,14px))}}@keyframes scflame{from{transform:scale(.94,.92)}to{transform:scale(1.05,1.06)}}@keyframes scsteam{0%{transform:translateY(10px);opacity:0}40%{opacity:.8}100%{transform:translateY(-12px);opacity:0}}@keyframes scglow{0%,100%{transform:scale(.92);opacity:.32}50%{transform:scale(1.08);opacity:.5}}@keyframes scelec{to{stroke-dashoffset:-27.1}}@keyframes sczap{0%,60%,100%{opacity:.35}70%,85%{opacity:1}}@keyframes sctw{0%,100%{opacity:.25}50%{opacity:1}}@keyframes scox{from{transform:translateX(-112px)}to{transform:translateX(112px)}}@keyframes scfield{to{stroke-dashoffset:-34}}@keyframes scoy{from{transform:translateY(-40px)}to{transform:translateY(40px)}}@keyframes scwave{to{transform:translateX(80px)}}@keyframes scliq{0%,100%{transform:translateX(-2px)}50%{transform:translateX(2px)}}
 .sc-tw{animation:sctw 3.4s ease-in-out infinite}.sc-beat{animation:scbeat 1.05s ease-in-out infinite}.sc-ecg{stroke-dasharray:30 70;animation:scecg 2.1s linear infinite}.sc-sway{transform-box:fill-box;transform-origin:50% 100%;animation:scsway 4s ease-in-out infinite}.sc-run{animation:scrun 2.7s linear infinite}.sc-hop{animation:schop 2.6s ease-in-out infinite}.sc-tilt{animation:sctilt 4.5s ease-in-out infinite}.sc-left{animation:scleft 3.3s linear infinite}.sc-right{animation:scright 3.3s linear infinite}.sc-path{offset-path:path("M62 88h54c34 0 34-52 62-52s32 90 70 90h56");offset-rotate:0deg;offset-distance:0%;animation:scpath 4.4s cubic-bezier(.4,0,.6,1) infinite}.sc-draw{stroke-dasharray:100;animation:scdraw 5s ease-out infinite}.sc-front{animation:scfront 6s ease-out infinite}.sc-rise{animation:scrise 6s ease-out infinite}.sc-drip{animation:scdrip 1.4s ease-in infinite}.sc-jig{animation:scjig .5s linear infinite}.sc-fly{animation:scfly 3.4s ease-in-out infinite alternate}.sc-out{animation:scout 3.6s linear infinite}.sc-road{animation:scroad .9s linear infinite}.sc-push{animation:scpush 1.4s ease-in-out infinite}.sc-comp{animation:sccomp 2.4s ease-in-out infinite}
@@ -5063,6 +5100,8 @@ body.inapp #axbtn,body:has(.wp-full) #axbtn{display:none}body:has(.wp-full){zoom
 .rpx :is(button):focus-visible{outline:3px solid #fff;outline-offset:-4px}
 @media (min-width:760px){.rpx-go{display:grid;grid-template-columns:minmax(300px,42%) 1fr}.rpx .tscn{aspect-ratio:auto;min-height:210px;height:100%;border-bottom:0;border-right:4px solid #C9A646}.rpx-t{padding:24px 28px 18px}.rpx-t h3{font-size:31px}.rpx-l{border-top:1px solid rgba(255,255,255,.22);padding:16px 20px}}
 @media print{.rpx .tscn{display:none}}
+
+@media (max-width:640px){#app .topicrow{grid-template-columns:minmax(0,1fr)!important}}
 </style>
 </head>
 <body>
@@ -7333,8 +7372,8 @@ function runQuiz(el, qs, opts) {
       $$('.opt', el).forEach((x, kk) => { x.disabled = true; if (q.o[kk].ok) x.classList.add('right'); });
       if (!ok) b.classList.add('wrong');
       $('#fbk', el).innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}"><b>${ok ? pick(['Correct.', 'Spot on.', 'Yes — well done.', 'That\'s right.']) : pick(['Not quite.', 'Not this time.', 'Close, but no.'])}</b>${q.why || ''}</div>
-        <div class="row" style="margin-top:12px"><button class="btn" id="nx">${i + 1 < qs.length ? 'Next question' : 'See my score'}</button></div>`;
-      $('#nx', el).onclick = () => { i++; show(); }; $('#nx', el).focus();
+        <div class="row nxb" style="margin-top:12px"><button class="btn" id="nx">${i + 1 < qs.length ? 'Next question' : 'See my score'}</button></div>`;
+      $('#nx', el).onclick = () => { i++; show(); if (i < qs.length) nxTop(el); }; nxShow(el);
     });
     if ($('#quit', el)) $('#quit', el).onclick = () => { qs = qs.slice(0, i); done(); };
   }
@@ -7426,8 +7465,8 @@ function calcWidget(el, eqIds, opts = {}) {
         <div class="wl"><span>Insert</span><span>${w.I}</span></div>
         <div class="wl"><span>Fine tune</span><span>${w.FT}</span></div>
         <div class="wl"><span>Answer</span><span><b>${w.A}</b></span></div></div></div>
-      <div class="row" style="margin-top:12px"><button class="btn" id="nq">Next question</button></div>`;
-    $('#nq', el).onclick = next;
+      <div class="row nxb" style="margin-top:12px"><button class="btn" id="nq">Next question</button></div>`;
+    $('#nq', el).onclick = () => { next(); nxTop(el); }; nxShow(el);
   }
   if (!eqIds.length) { el.innerHTML = '<p>No calculations for this setting.</p>'; return; }
   next();
@@ -7742,6 +7781,18 @@ const AX = (() => {
   window.addEventListener('pagehide', stop); if (synth) try { synth.getVoices(); } catch (e) { }
   return { init: (z, r) => { zoomSel = z; rootSel = r; }, apply, stop, can: !!synth, zoom: () => document.querySelector('.wp-full') ? 1 : ZN, words, textOf, blocks, reading: () => !!run };
 })();
+
+/* quizzes: after an answer, bring the explanation and the Next button on screen together, clear of the menu bar. Then go back to the top of the next question */
+const nxEdge = () => { const h = document.querySelector('header'), t = document.querySelector('#tabs'), s = h && /sticky|fixed/.test(getComputedStyle(h).position) ? Math.max(0, h.getBoundingClientRect().bottom) : 0, r = t && t.getBoundingClientRect(); let top = s, bot = window.innerHeight; if (r && r.height) { if (getComputedStyle(t).position === 'fixed') bot = r.top; else top = Math.max(top, r.height); } return [top, bot]; };
+const nxGo = d => { if (Math.abs(d) > 2) window.scrollBy({ top: d, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('calm') ? 'auto' : 'smooth' }); };
+window.nxShow = box => {
+  const row = box.querySelector('.nxb'); if (!row) return; const fb = row.previousElementSibling || row, b = row.querySelector('.btn');
+  try { row.style.paddingRight = window.parent !== window && window.parent.document.body.classList.contains('focusmode') ? '70px' : ''; } catch (e) { }
+  if (b) b.focus({ preventScroll: true });
+  const [top, bot] = nxEdge(), f = fb.getBoundingClientRect(), end = bot - row.offsetHeight * (row.getBoundingClientRect().height / (row.offsetHeight || 1)) - 10;
+  if (f.bottom > end) nxGo(Math.min(f.bottom - end, f.top - top - 10));
+};
+window.nxTop = box => { const c = box.querySelector('.card') || box, [top, bot] = nxEdge(), r = c.getBoundingClientRect(); if (r.top < top || r.bottom > bot) window.scrollBy(0, r.top - top - 10); };
 
   AX.init('body', '#app'); window.waddAX = AX;
   let LENT = H && H.settings && H.settings.lent ? H.settings : null;
@@ -9147,6 +9198,12 @@ body.inapp #axbtn,body:has(.wp-full) #axbtn{display:none}body:has(.wp-full){zoom
 :root.ax-big #simbox .stage{zoom:calc(1/var(--axz))}:root.ax-big .slreview .slrv{display:none}:root.ax-big .motiv .dots{flex-wrap:wrap}
 :root.ax-sp #simbox .stage,:root.ax-sp #simbox .stage *{letter-spacing:normal!important;word-spacing:normal!important;line-height:normal}
 :root.ax-big .d5{gap:6px;flex-wrap:wrap}:root.ax-big .d5 i{width:34px;height:34px}:root.ax-big .tdm{gap:6px}:root.ax-big .tdm button{padding:10px 2px;min-width:0}:root.ax-big .tdh{flex-wrap:wrap;gap:10px}:root.ax-big .tdh>div,:root.ax-big .lx-td{min-width:0}
+
+.nxb{position:sticky;bottom:0;z-index:15;background:var(--panel);margin:12px 0 0!important;padding:10px 0;box-shadow:0 -10px 12px -6px var(--panel)}.nxb .btn{min-height:50px;min-width:170px}:is(.lx-out,#fbk,#out):has(.nxb){display:contents}
+@media (max-width:900px){.nxb{flex-wrap:nowrap!important}.nxb .btn{flex:1;min-width:0;justify-content:center;text-align:center}#hub .nxb{bottom:calc(64px + env(safe-area-inset-bottom,0px))}}
+body:has(.nxb) #axbtn{font-size:0;gap:0;padding:0;width:48px;justify-content:center}body:has(#axbtn) .nxb{padding-left:58px}
+@media (max-width:900px){body:not(.inapp):has(#hub .nxb) #axbtn{bottom:calc(75px + env(safe-area-inset-bottom,0px))!important}body:not(.inapp):has(#hub .nxb) #fsexit{bottom:calc(150px + env(safe-area-inset-bottom,0px))!important}}
+body.inapp #toasts,body:not(.inapp):has(#hub .nxb) #toasts{top:calc(12px + env(safe-area-inset-top,0px));bottom:auto!important}
 .sc-wob{transform-origin:182px 110px;animation:scwob 7s ease-in-out infinite}.sc-drift{animation:scdrift 6s ease-in-out infinite}.sc-swim{animation:scswim 7s ease-in-out infinite}.sc-rung{animation:scrung 1.5s cubic-bezier(.37,0,.63,1) infinite alternate}.sc-bub{animation:scbub 3.6s linear infinite}.sc-spin{animation:scspin 16s linear infinite}.sc-ex{transform:translateX(var(--ax,40px));animation:scex 1.1s cubic-bezier(.37,0,.63,1) infinite alternate}.sc-ey{animation:scey 1.1s cubic-bezier(.37,0,.63,1) infinite alternate}.sc-flame{transform-origin:0 186px;animation:scflame .5s ease-in-out infinite alternate}.sc-steam{animation:scsteam 2.8s ease-out infinite}.sc-glow{opacity:.4;transform-box:fill-box;transform-origin:center;animation:scglow 2.6s ease-in-out infinite}.sc-elec{animation:scelec 1.1s linear infinite}.sc-zap{animation:sczap 2.6s ease-in-out infinite}.sc-field{animation:scfield 1.4s linear infinite}.sc-ox{transform:translateX(112px);animation:scox 3.6s cubic-bezier(.37,0,.63,1) infinite alternate}.sc-oy{animation:scoy 3.6s cubic-bezier(.37,0,.63,1) -1.8s infinite alternate}.sc-wave{animation:scwave 2.2s linear infinite}.sc-liq{animation:scliq 3s ease-in-out infinite}
 @keyframes scwob{0%,100%{transform:rotate(-3deg) scale(1,.97)}50%{transform:rotate(3deg) scale(.97,1.02)}}@keyframes scdrift{0%,100%{transform:translate(-3px,2px)}50%{transform:translate(4px,-4px)}}@keyframes scswim{0%,100%{transform:translate(-14px,5px) rotate(8deg)}50%{transform:translate(18px,-8px) rotate(-12deg)}}@keyframes scrung{from{transform:scaleY(1)}to{transform:scaleY(-1)}}@keyframes scbub{0%{transform:translateY(0);opacity:0}15%{opacity:.9}80%{opacity:.8}100%{transform:translateY(-44px);opacity:0}}@keyframes scex{from{transform:translateX(calc(var(--ax,40px)*-1))}to{transform:translateX(var(--ax,40px))}}@keyframes scey{from{transform:translateY(calc(var(--ay,14px)*-1))}to{transform:translateY(var(--ay,14px))}}@keyframes scflame{from{transform:scale(.94,.92)}to{transform:scale(1.05,1.06)}}@keyframes scsteam{0%{transform:translateY(10px);opacity:0}40%{opacity:.8}100%{transform:translateY(-12px);opacity:0}}@keyframes scglow{0%,100%{transform:scale(.92);opacity:.32}50%{transform:scale(1.08);opacity:.5}}@keyframes scelec{to{stroke-dashoffset:-27.1}}@keyframes sczap{0%,60%,100%{opacity:.35}70%,85%{opacity:1}}@keyframes sctw{0%,100%{opacity:.25}50%{opacity:1}}@keyframes scox{from{transform:translateX(-112px)}to{transform:translateX(112px)}}@keyframes scfield{to{stroke-dashoffset:-34}}@keyframes scoy{from{transform:translateY(-40px)}to{transform:translateY(40px)}}@keyframes scwave{to{transform:translateX(80px)}}@keyframes scliq{0%,100%{transform:translateX(-2px)}50%{transform:translateX(2px)}}
 .sc-tw{animation:sctw 3.4s ease-in-out infinite}.sc-beat{animation:scbeat 1.05s ease-in-out infinite}.sc-ecg{stroke-dasharray:30 70;animation:scecg 2.1s linear infinite}.sc-sway{transform-box:fill-box;transform-origin:50% 100%;animation:scsway 4s ease-in-out infinite}.sc-run{animation:scrun 2.7s linear infinite}.sc-hop{animation:schop 2.6s ease-in-out infinite}.sc-tilt{animation:sctilt 4.5s ease-in-out infinite}.sc-left{animation:scleft 3.3s linear infinite}.sc-right{animation:scright 3.3s linear infinite}.sc-path{offset-path:path("M62 88h54c34 0 34-52 62-52s32 90 70 90h56");offset-rotate:0deg;offset-distance:0%;animation:scpath 4.4s cubic-bezier(.4,0,.6,1) infinite}.sc-draw{stroke-dasharray:100;animation:scdraw 5s ease-out infinite}.sc-front{animation:scfront 6s ease-out infinite}.sc-rise{animation:scrise 6s ease-out infinite}.sc-drip{animation:scdrip 1.4s ease-in infinite}.sc-jig{animation:scjig .5s linear infinite}.sc-fly{animation:scfly 3.4s ease-in-out infinite alternate}.sc-out{animation:scout 3.6s linear infinite}.sc-road{animation:scroad .9s linear infinite}.sc-push{animation:scpush 1.4s ease-in-out infinite}.sc-comp{animation:sccomp 2.4s ease-in-out infinite}
@@ -9168,6 +9225,8 @@ body.inapp #axbtn,body:has(.wp-full) #axbtn{display:none}body:has(.wp-full){zoom
 .rpx :is(button):focus-visible{outline:3px solid #fff;outline-offset:-4px}
 @media (min-width:760px){.rpx-go{display:grid;grid-template-columns:minmax(300px,42%) 1fr}.rpx .tscn{aspect-ratio:auto;min-height:210px;height:100%;border-bottom:0;border-right:4px solid #C9A646}.rpx-t{padding:24px 28px 18px}.rpx-t h3{font-size:31px}.rpx-l{border-top:1px solid rgba(255,255,255,.22);padding:16px 20px}}
 @media print{.rpx .tscn{display:none}}
+
+@media (max-width:640px){#app .topicrow{grid-template-columns:minmax(0,1fr)!important}}
 </style>
 </head>
 <body>
@@ -11575,8 +11634,8 @@ function runQuiz(el, qs, opts) {
       $$('.opt', el).forEach((x, kk) => { x.disabled = true; if (q.o[kk].ok) x.classList.add('right'); });
       if (!ok) b.classList.add('wrong');
       $('#fbk', el).innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}"><b>${ok ? pick(['Correct.', 'Spot on.', 'Yes — well done.', 'That\'s right.']) : pick(['Not quite.', 'Not this time.', 'Close, but no.'])}</b>${q.why || ''}</div>
-        <div class="row" style="margin-top:12px"><button class="btn" id="nx">${i + 1 < qs.length ? 'Next question' : 'See my score'}</button></div>`;
-      $('#nx', el).onclick = () => { i++; show(); }; $('#nx', el).focus();
+        <div class="row nxb" style="margin-top:12px"><button class="btn" id="nx">${i + 1 < qs.length ? 'Next question' : 'See my score'}</button></div>`;
+      $('#nx', el).onclick = () => { i++; show(); if (i < qs.length) nxTop(el); }; nxShow(el);
     });
     if ($('#quit', el)) $('#quit', el).onclick = () => { qs = qs.slice(0, i); done(); };
   }
@@ -11663,8 +11722,8 @@ function calcWidget(el, eqIds, opts = {}) {
         <div class="wl"><span>Insert</span><span>${w.I}</span></div>
         <div class="wl"><span>Fine tune</span><span>${w.FT}</span></div>
         <div class="wl"><span>Answer</span><span><b>${w.A}</b></span></div></div></div>
-      <div class="row" style="margin-top:12px"><button class="btn" id="nq">Next question</button></div>`;
-    $('#nq', el).onclick = next;
+      <div class="row nxb" style="margin-top:12px"><button class="btn" id="nq">Next question</button></div>`;
+    $('#nq', el).onclick = () => { next(); nxTop(el); }; nxShow(el);
   }
   if (!eqIds.length) { el.innerHTML = '<p>No calculations for this setting.</p>'; return; }
   next();
@@ -11939,6 +11998,18 @@ const AX = (() => {
   window.addEventListener('pagehide', stop); if (synth) try { synth.getVoices(); } catch (e) { }
   return { init: (z, r) => { zoomSel = z; rootSel = r; }, apply, stop, can: !!synth, zoom: () => document.querySelector('.wp-full') ? 1 : ZN, words, textOf, blocks, reading: () => !!run };
 })();
+
+/* quizzes: after an answer, bring the explanation and the Next button on screen together, clear of the menu bar. Then go back to the top of the next question */
+const nxEdge = () => { const h = document.querySelector('header'), t = document.querySelector('#tabs'), s = h && /sticky|fixed/.test(getComputedStyle(h).position) ? Math.max(0, h.getBoundingClientRect().bottom) : 0, r = t && t.getBoundingClientRect(); let top = s, bot = window.innerHeight; if (r && r.height) { if (getComputedStyle(t).position === 'fixed') bot = r.top; else top = Math.max(top, r.height); } return [top, bot]; };
+const nxGo = d => { if (Math.abs(d) > 2) window.scrollBy({ top: d, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('calm') ? 'auto' : 'smooth' }); };
+window.nxShow = box => {
+  const row = box.querySelector('.nxb'); if (!row) return; const fb = row.previousElementSibling || row, b = row.querySelector('.btn');
+  try { row.style.paddingRight = window.parent !== window && window.parent.document.body.classList.contains('focusmode') ? '70px' : ''; } catch (e) { }
+  if (b) b.focus({ preventScroll: true });
+  const [top, bot] = nxEdge(), f = fb.getBoundingClientRect(), end = bot - row.offsetHeight * (row.getBoundingClientRect().height / (row.offsetHeight || 1)) - 10;
+  if (f.bottom > end) nxGo(Math.min(f.bottom - end, f.top - top - 10));
+};
+window.nxTop = box => { const c = box.querySelector('.card') || box, [top, bot] = nxEdge(), r = c.getBoundingClientRect(); if (r.top < top || r.bottom > bot) window.scrollBy(0, r.top - top - 10); };
 
   AX.init('body', '#app'); window.waddAX = AX;
   let LENT = H && H.settings && H.settings.lent ? H.settings : null;
@@ -13382,6 +13453,12 @@ body.inapp #axbtn,body:has(.wp-full) #axbtn{display:none}body:has(.wp-full){zoom
 :root.ax-big #simbox .stage{zoom:calc(1/var(--axz))}:root.ax-big .slreview .slrv{display:none}:root.ax-big .motiv .dots{flex-wrap:wrap}
 :root.ax-sp #simbox .stage,:root.ax-sp #simbox .stage *{letter-spacing:normal!important;word-spacing:normal!important;line-height:normal}
 :root.ax-big .d5{gap:6px;flex-wrap:wrap}:root.ax-big .d5 i{width:34px;height:34px}:root.ax-big .tdm{gap:6px}:root.ax-big .tdm button{padding:10px 2px;min-width:0}:root.ax-big .tdh{flex-wrap:wrap;gap:10px}:root.ax-big .tdh>div,:root.ax-big .lx-td{min-width:0}
+
+.nxb{position:sticky;bottom:0;z-index:15;background:var(--panel);margin:12px 0 0!important;padding:10px 0;box-shadow:0 -10px 12px -6px var(--panel)}.nxb .btn{min-height:50px;min-width:170px}:is(.lx-out,#fbk,#out):has(.nxb){display:contents}
+@media (max-width:900px){.nxb{flex-wrap:nowrap!important}.nxb .btn{flex:1;min-width:0;justify-content:center;text-align:center}#hub .nxb{bottom:calc(64px + env(safe-area-inset-bottom,0px))}}
+body:has(.nxb) #axbtn{font-size:0;gap:0;padding:0;width:48px;justify-content:center}body:has(#axbtn) .nxb{padding-left:58px}
+@media (max-width:900px){body:not(.inapp):has(#hub .nxb) #axbtn{bottom:calc(75px + env(safe-area-inset-bottom,0px))!important}body:not(.inapp):has(#hub .nxb) #fsexit{bottom:calc(150px + env(safe-area-inset-bottom,0px))!important}}
+body.inapp #toasts,body:not(.inapp):has(#hub .nxb) #toasts{top:calc(12px + env(safe-area-inset-top,0px));bottom:auto!important}
 .sc-wob{transform-origin:182px 110px;animation:scwob 7s ease-in-out infinite}.sc-drift{animation:scdrift 6s ease-in-out infinite}.sc-swim{animation:scswim 7s ease-in-out infinite}.sc-rung{animation:scrung 1.5s cubic-bezier(.37,0,.63,1) infinite alternate}.sc-bub{animation:scbub 3.6s linear infinite}.sc-spin{animation:scspin 16s linear infinite}.sc-ex{transform:translateX(var(--ax,40px));animation:scex 1.1s cubic-bezier(.37,0,.63,1) infinite alternate}.sc-ey{animation:scey 1.1s cubic-bezier(.37,0,.63,1) infinite alternate}.sc-flame{transform-origin:0 186px;animation:scflame .5s ease-in-out infinite alternate}.sc-steam{animation:scsteam 2.8s ease-out infinite}.sc-glow{opacity:.4;transform-box:fill-box;transform-origin:center;animation:scglow 2.6s ease-in-out infinite}.sc-elec{animation:scelec 1.1s linear infinite}.sc-zap{animation:sczap 2.6s ease-in-out infinite}.sc-field{animation:scfield 1.4s linear infinite}.sc-ox{transform:translateX(112px);animation:scox 3.6s cubic-bezier(.37,0,.63,1) infinite alternate}.sc-oy{animation:scoy 3.6s cubic-bezier(.37,0,.63,1) -1.8s infinite alternate}.sc-wave{animation:scwave 2.2s linear infinite}.sc-liq{animation:scliq 3s ease-in-out infinite}
 @keyframes scwob{0%,100%{transform:rotate(-3deg) scale(1,.97)}50%{transform:rotate(3deg) scale(.97,1.02)}}@keyframes scdrift{0%,100%{transform:translate(-3px,2px)}50%{transform:translate(4px,-4px)}}@keyframes scswim{0%,100%{transform:translate(-14px,5px) rotate(8deg)}50%{transform:translate(18px,-8px) rotate(-12deg)}}@keyframes scrung{from{transform:scaleY(1)}to{transform:scaleY(-1)}}@keyframes scbub{0%{transform:translateY(0);opacity:0}15%{opacity:.9}80%{opacity:.8}100%{transform:translateY(-44px);opacity:0}}@keyframes scex{from{transform:translateX(calc(var(--ax,40px)*-1))}to{transform:translateX(var(--ax,40px))}}@keyframes scey{from{transform:translateY(calc(var(--ay,14px)*-1))}to{transform:translateY(var(--ay,14px))}}@keyframes scflame{from{transform:scale(.94,.92)}to{transform:scale(1.05,1.06)}}@keyframes scsteam{0%{transform:translateY(10px);opacity:0}40%{opacity:.8}100%{transform:translateY(-12px);opacity:0}}@keyframes scglow{0%,100%{transform:scale(.92);opacity:.32}50%{transform:scale(1.08);opacity:.5}}@keyframes scelec{to{stroke-dashoffset:-27.1}}@keyframes sczap{0%,60%,100%{opacity:.35}70%,85%{opacity:1}}@keyframes sctw{0%,100%{opacity:.25}50%{opacity:1}}@keyframes scox{from{transform:translateX(-112px)}to{transform:translateX(112px)}}@keyframes scfield{to{stroke-dashoffset:-34}}@keyframes scoy{from{transform:translateY(-40px)}to{transform:translateY(40px)}}@keyframes scwave{to{transform:translateX(80px)}}@keyframes scliq{0%,100%{transform:translateX(-2px)}50%{transform:translateX(2px)}}
 .sc-tw{animation:sctw 3.4s ease-in-out infinite}.sc-beat{animation:scbeat 1.05s ease-in-out infinite}.sc-ecg{stroke-dasharray:30 70;animation:scecg 2.1s linear infinite}.sc-sway{transform-box:fill-box;transform-origin:50% 100%;animation:scsway 4s ease-in-out infinite}.sc-run{animation:scrun 2.7s linear infinite}.sc-hop{animation:schop 2.6s ease-in-out infinite}.sc-tilt{animation:sctilt 4.5s ease-in-out infinite}.sc-left{animation:scleft 3.3s linear infinite}.sc-right{animation:scright 3.3s linear infinite}.sc-path{offset-path:path("M62 88h54c34 0 34-52 62-52s32 90 70 90h56");offset-rotate:0deg;offset-distance:0%;animation:scpath 4.4s cubic-bezier(.4,0,.6,1) infinite}.sc-draw{stroke-dasharray:100;animation:scdraw 5s ease-out infinite}.sc-front{animation:scfront 6s ease-out infinite}.sc-rise{animation:scrise 6s ease-out infinite}.sc-drip{animation:scdrip 1.4s ease-in infinite}.sc-jig{animation:scjig .5s linear infinite}.sc-fly{animation:scfly 3.4s ease-in-out infinite alternate}.sc-out{animation:scout 3.6s linear infinite}.sc-road{animation:scroad .9s linear infinite}.sc-push{animation:scpush 1.4s ease-in-out infinite}.sc-comp{animation:sccomp 2.4s ease-in-out infinite}
@@ -13403,6 +13480,8 @@ body.inapp #axbtn,body:has(.wp-full) #axbtn{display:none}body:has(.wp-full){zoom
 .rpx :is(button):focus-visible{outline:3px solid #fff;outline-offset:-4px}
 @media (min-width:760px){.rpx-go{display:grid;grid-template-columns:minmax(300px,42%) 1fr}.rpx .tscn{aspect-ratio:auto;min-height:210px;height:100%;border-bottom:0;border-right:4px solid #C9A646}.rpx-t{padding:24px 28px 18px}.rpx-t h3{font-size:31px}.rpx-l{border-top:1px solid rgba(255,255,255,.22);padding:16px 20px}}
 @media print{.rpx .tscn{display:none}}
+
+@media (max-width:640px){#app .topicrow{grid-template-columns:minmax(0,1fr)!important}}
 </style>
 </head>
 <body>
@@ -15297,8 +15376,8 @@ function runQuiz(el, qs, opts) {
       $$('.opt', el).forEach((x, kk) => { x.disabled = true; if (q.o[kk].ok) x.classList.add('right'); });
       if (!ok) b.classList.add('wrong');
       $('#fbk', el).innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}"><b>${ok ? pick(['Correct.', 'Spot on.', 'Yes — well done.', 'That\'s right.']) : pick(['Not quite.', 'Not this time.', 'Close, but no.'])}</b>${q.why || ''}</div>
-        <div class="row" style="margin-top:12px"><button class="btn" id="nx">${i + 1 < qs.length ? 'Next question' : 'See my score'}</button></div>`;
-      $('#nx', el).onclick = () => { i++; show(); }; $('#nx', el).focus();
+        <div class="row nxb" style="margin-top:12px"><button class="btn" id="nx">${i + 1 < qs.length ? 'Next question' : 'See my score'}</button></div>`;
+      $('#nx', el).onclick = () => { i++; show(); if (i < qs.length) nxTop(el); }; nxShow(el);
     });
     if ($('#quit', el)) $('#quit', el).onclick = () => { qs = qs.slice(0, i); done(); };
   }
@@ -15390,8 +15469,8 @@ function calcWidget(el, eqIds, opts = {}) {
         <div class="wl"><span>Insert</span><span>${w.I}</span></div>
         <div class="wl"><span>Fine tune</span><span>${w.FT}</span></div>
         <div class="wl"><span>Answer</span><span><b>${w.A}</b></span></div></div></div>
-      <div class="row" style="margin-top:12px"><button class="btn" id="nq">Next question</button></div>`;
-    $('#nq', el).onclick = next;
+      <div class="row nxb" style="margin-top:12px"><button class="btn" id="nq">Next question</button></div>`;
+    $('#nq', el).onclick = () => { next(); nxTop(el); }; nxShow(el);
   }
   if (!eqIds.length) { el.innerHTML = '<p>No calculations for this setting.</p>'; return; }
   next();
@@ -15748,6 +15827,18 @@ const AX = (() => {
   window.addEventListener('pagehide', stop); if (synth) try { synth.getVoices(); } catch (e) { }
   return { init: (z, r) => { zoomSel = z; rootSel = r; }, apply, stop, can: !!synth, zoom: () => document.querySelector('.wp-full') ? 1 : ZN, words, textOf, blocks, reading: () => !!run };
 })();
+
+/* quizzes: after an answer, bring the explanation and the Next button on screen together, clear of the menu bar. Then go back to the top of the next question */
+const nxEdge = () => { const h = document.querySelector('header'), t = document.querySelector('#tabs'), s = h && /sticky|fixed/.test(getComputedStyle(h).position) ? Math.max(0, h.getBoundingClientRect().bottom) : 0, r = t && t.getBoundingClientRect(); let top = s, bot = window.innerHeight; if (r && r.height) { if (getComputedStyle(t).position === 'fixed') bot = r.top; else top = Math.max(top, r.height); } return [top, bot]; };
+const nxGo = d => { if (Math.abs(d) > 2) window.scrollBy({ top: d, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('calm') ? 'auto' : 'smooth' }); };
+window.nxShow = box => {
+  const row = box.querySelector('.nxb'); if (!row) return; const fb = row.previousElementSibling || row, b = row.querySelector('.btn');
+  try { row.style.paddingRight = window.parent !== window && window.parent.document.body.classList.contains('focusmode') ? '70px' : ''; } catch (e) { }
+  if (b) b.focus({ preventScroll: true });
+  const [top, bot] = nxEdge(), f = fb.getBoundingClientRect(), end = bot - row.offsetHeight * (row.getBoundingClientRect().height / (row.offsetHeight || 1)) - 10;
+  if (f.bottom > end) nxGo(Math.min(f.bottom - end, f.top - top - 10));
+};
+window.nxTop = box => { const c = box.querySelector('.card') || box, [top, bot] = nxEdge(), r = c.getBoundingClientRect(); if (r.top < top || r.bottom > bot) window.scrollBy(0, r.top - top - 10); };
 
   AX.init('body', '#app'); window.waddAX = AX;
   let LENT = H && H.settings && H.settings.lent ? H.settings : null;
@@ -17341,6 +17432,12 @@ body.inapp #axbtn,body:has(.wp-full) #axbtn{display:none}body:has(.wp-full){zoom
 :root.ax-big #simbox .stage{zoom:calc(1/var(--axz))}:root.ax-big .slreview .slrv{display:none}:root.ax-big .motiv .dots{flex-wrap:wrap}
 :root.ax-sp #simbox .stage,:root.ax-sp #simbox .stage *{letter-spacing:normal!important;word-spacing:normal!important;line-height:normal}
 :root.ax-big .d5{gap:6px;flex-wrap:wrap}:root.ax-big .d5 i{width:34px;height:34px}:root.ax-big .tdm{gap:6px}:root.ax-big .tdm button{padding:10px 2px;min-width:0}:root.ax-big .tdh{flex-wrap:wrap;gap:10px}:root.ax-big .tdh>div,:root.ax-big .lx-td{min-width:0}
+
+.nxb{position:sticky;bottom:0;z-index:15;background:var(--panel);margin:12px 0 0!important;padding:10px 0;box-shadow:0 -10px 12px -6px var(--panel)}.nxb .btn{min-height:50px;min-width:170px}:is(.lx-out,#fbk,#out):has(.nxb){display:contents}
+@media (max-width:900px){.nxb{flex-wrap:nowrap!important}.nxb .btn{flex:1;min-width:0;justify-content:center;text-align:center}#hub .nxb{bottom:calc(64px + env(safe-area-inset-bottom,0px))}}
+body:has(.nxb) #axbtn{font-size:0;gap:0;padding:0;width:48px;justify-content:center}body:has(#axbtn) .nxb{padding-left:58px}
+@media (max-width:900px){body:not(.inapp):has(#hub .nxb) #axbtn{bottom:calc(75px + env(safe-area-inset-bottom,0px))!important}body:not(.inapp):has(#hub .nxb) #fsexit{bottom:calc(150px + env(safe-area-inset-bottom,0px))!important}}
+body.inapp #toasts,body:not(.inapp):has(#hub .nxb) #toasts{top:calc(12px + env(safe-area-inset-top,0px));bottom:auto!important}
 .sc-wob{transform-origin:182px 110px;animation:scwob 7s ease-in-out infinite}.sc-drift{animation:scdrift 6s ease-in-out infinite}.sc-swim{animation:scswim 7s ease-in-out infinite}.sc-rung{animation:scrung 1.5s cubic-bezier(.37,0,.63,1) infinite alternate}.sc-bub{animation:scbub 3.6s linear infinite}.sc-spin{animation:scspin 16s linear infinite}.sc-ex{transform:translateX(var(--ax,40px));animation:scex 1.1s cubic-bezier(.37,0,.63,1) infinite alternate}.sc-ey{animation:scey 1.1s cubic-bezier(.37,0,.63,1) infinite alternate}.sc-flame{transform-origin:0 186px;animation:scflame .5s ease-in-out infinite alternate}.sc-steam{animation:scsteam 2.8s ease-out infinite}.sc-glow{opacity:.4;transform-box:fill-box;transform-origin:center;animation:scglow 2.6s ease-in-out infinite}.sc-elec{animation:scelec 1.1s linear infinite}.sc-zap{animation:sczap 2.6s ease-in-out infinite}.sc-field{animation:scfield 1.4s linear infinite}.sc-ox{transform:translateX(112px);animation:scox 3.6s cubic-bezier(.37,0,.63,1) infinite alternate}.sc-oy{animation:scoy 3.6s cubic-bezier(.37,0,.63,1) -1.8s infinite alternate}.sc-wave{animation:scwave 2.2s linear infinite}.sc-liq{animation:scliq 3s ease-in-out infinite}
 @keyframes scwob{0%,100%{transform:rotate(-3deg) scale(1,.97)}50%{transform:rotate(3deg) scale(.97,1.02)}}@keyframes scdrift{0%,100%{transform:translate(-3px,2px)}50%{transform:translate(4px,-4px)}}@keyframes scswim{0%,100%{transform:translate(-14px,5px) rotate(8deg)}50%{transform:translate(18px,-8px) rotate(-12deg)}}@keyframes scrung{from{transform:scaleY(1)}to{transform:scaleY(-1)}}@keyframes scbub{0%{transform:translateY(0);opacity:0}15%{opacity:.9}80%{opacity:.8}100%{transform:translateY(-44px);opacity:0}}@keyframes scex{from{transform:translateX(calc(var(--ax,40px)*-1))}to{transform:translateX(var(--ax,40px))}}@keyframes scey{from{transform:translateY(calc(var(--ay,14px)*-1))}to{transform:translateY(var(--ay,14px))}}@keyframes scflame{from{transform:scale(.94,.92)}to{transform:scale(1.05,1.06)}}@keyframes scsteam{0%{transform:translateY(10px);opacity:0}40%{opacity:.8}100%{transform:translateY(-12px);opacity:0}}@keyframes scglow{0%,100%{transform:scale(.92);opacity:.32}50%{transform:scale(1.08);opacity:.5}}@keyframes scelec{to{stroke-dashoffset:-27.1}}@keyframes sczap{0%,60%,100%{opacity:.35}70%,85%{opacity:1}}@keyframes sctw{0%,100%{opacity:.25}50%{opacity:1}}@keyframes scox{from{transform:translateX(-112px)}to{transform:translateX(112px)}}@keyframes scfield{to{stroke-dashoffset:-34}}@keyframes scoy{from{transform:translateY(-40px)}to{transform:translateY(40px)}}@keyframes scwave{to{transform:translateX(80px)}}@keyframes scliq{0%,100%{transform:translateX(-2px)}50%{transform:translateX(2px)}}
 .sc-tw{animation:sctw 3.4s ease-in-out infinite}.sc-beat{animation:scbeat 1.05s ease-in-out infinite}.sc-ecg{stroke-dasharray:30 70;animation:scecg 2.1s linear infinite}.sc-sway{transform-box:fill-box;transform-origin:50% 100%;animation:scsway 4s ease-in-out infinite}.sc-run{animation:scrun 2.7s linear infinite}.sc-hop{animation:schop 2.6s ease-in-out infinite}.sc-tilt{animation:sctilt 4.5s ease-in-out infinite}.sc-left{animation:scleft 3.3s linear infinite}.sc-right{animation:scright 3.3s linear infinite}.sc-path{offset-path:path("M62 88h54c34 0 34-52 62-52s32 90 70 90h56");offset-rotate:0deg;offset-distance:0%;animation:scpath 4.4s cubic-bezier(.4,0,.6,1) infinite}.sc-draw{stroke-dasharray:100;animation:scdraw 5s ease-out infinite}.sc-front{animation:scfront 6s ease-out infinite}.sc-rise{animation:scrise 6s ease-out infinite}.sc-drip{animation:scdrip 1.4s ease-in infinite}.sc-jig{animation:scjig .5s linear infinite}.sc-fly{animation:scfly 3.4s ease-in-out infinite alternate}.sc-out{animation:scout 3.6s linear infinite}.sc-road{animation:scroad .9s linear infinite}.sc-push{animation:scpush 1.4s ease-in-out infinite}.sc-comp{animation:sccomp 2.4s ease-in-out infinite}
@@ -17362,6 +17459,8 @@ body.inapp #axbtn,body:has(.wp-full) #axbtn{display:none}body:has(.wp-full){zoom
 .rpx :is(button):focus-visible{outline:3px solid #fff;outline-offset:-4px}
 @media (min-width:760px){.rpx-go{display:grid;grid-template-columns:minmax(300px,42%) 1fr}.rpx .tscn{aspect-ratio:auto;min-height:210px;height:100%;border-bottom:0;border-right:4px solid #C9A646}.rpx-t{padding:24px 28px 18px}.rpx-t h3{font-size:31px}.rpx-l{border-top:1px solid rgba(255,255,255,.22);padding:16px 20px}}
 @media print{.rpx .tscn{display:none}}
+
+@media (max-width:640px){#app .topicrow{grid-template-columns:minmax(0,1fr)!important}}
 </style>
 </head>
 <body>
@@ -19553,8 +19652,8 @@ function runQuiz(el, qs, opts) {
       $$('.opt', el).forEach((x, kk) => { x.disabled = true; if (q.o[kk].ok) x.classList.add('right'); });
       if (!ok) b.classList.add('wrong');
       $('#fbk', el).innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}"><b>${ok ? pick(['Correct.', 'Spot on.', 'Yes — well done.', 'That\'s right.']) : pick(['Not quite.', 'Not this time.', 'Close, but no.'])}</b>${q.why || ''}</div>
-        <div class="row" style="margin-top:12px"><button class="btn" id="nx">${i + 1 < qs.length ? 'Next question' : 'See my score'}</button></div>`;
-      $('#nx', el).onclick = () => { i++; show(); }; $('#nx', el).focus();
+        <div class="row nxb" style="margin-top:12px"><button class="btn" id="nx">${i + 1 < qs.length ? 'Next question' : 'See my score'}</button></div>`;
+      $('#nx', el).onclick = () => { i++; show(); if (i < qs.length) nxTop(el); }; nxShow(el);
     });
     if ($('#quit', el)) $('#quit', el).onclick = () => { qs = qs.slice(0, i); done(); };
   }
@@ -19646,8 +19745,8 @@ function calcWidget(el, eqIds, opts = {}) {
         <div class="wl"><span>Insert</span><span>${w.I}</span></div>
         <div class="wl"><span>Fine tune</span><span>${w.FT}</span></div>
         <div class="wl"><span>Answer</span><span><b>${w.A}</b></span></div></div></div>
-      <div class="row" style="margin-top:12px"><button class="btn" id="nq">Next question</button></div>`;
-    $('#nq', el).onclick = next;
+      <div class="row nxb" style="margin-top:12px"><button class="btn" id="nq">Next question</button></div>`;
+    $('#nq', el).onclick = () => { next(); nxTop(el); }; nxShow(el);
   }
   if (!eqIds.length) { el.innerHTML = '<p>No calculations for this setting.</p>'; return; }
   next();
@@ -19968,6 +20067,18 @@ const AX = (() => {
   window.addEventListener('pagehide', stop); if (synth) try { synth.getVoices(); } catch (e) { }
   return { init: (z, r) => { zoomSel = z; rootSel = r; }, apply, stop, can: !!synth, zoom: () => document.querySelector('.wp-full') ? 1 : ZN, words, textOf, blocks, reading: () => !!run };
 })();
+
+/* quizzes: after an answer, bring the explanation and the Next button on screen together, clear of the menu bar. Then go back to the top of the next question */
+const nxEdge = () => { const h = document.querySelector('header'), t = document.querySelector('#tabs'), s = h && /sticky|fixed/.test(getComputedStyle(h).position) ? Math.max(0, h.getBoundingClientRect().bottom) : 0, r = t && t.getBoundingClientRect(); let top = s, bot = window.innerHeight; if (r && r.height) { if (getComputedStyle(t).position === 'fixed') bot = r.top; else top = Math.max(top, r.height); } return [top, bot]; };
+const nxGo = d => { if (Math.abs(d) > 2) window.scrollBy({ top: d, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('calm') ? 'auto' : 'smooth' }); };
+window.nxShow = box => {
+  const row = box.querySelector('.nxb'); if (!row) return; const fb = row.previousElementSibling || row, b = row.querySelector('.btn');
+  try { row.style.paddingRight = window.parent !== window && window.parent.document.body.classList.contains('focusmode') ? '70px' : ''; } catch (e) { }
+  if (b) b.focus({ preventScroll: true });
+  const [top, bot] = nxEdge(), f = fb.getBoundingClientRect(), end = bot - row.offsetHeight * (row.getBoundingClientRect().height / (row.offsetHeight || 1)) - 10;
+  if (f.bottom > end) nxGo(Math.min(f.bottom - end, f.top - top - 10));
+};
+window.nxTop = box => { const c = box.querySelector('.card') || box, [top, bot] = nxEdge(), r = c.getBoundingClientRect(); if (r.top < top || r.bottom > bot) window.scrollBy(0, r.top - top - 10); };
 
   AX.init('body', '#app'); window.waddAX = AX;
   let LENT = H && H.settings && H.settings.lent ? H.settings : null;
@@ -21501,6 +21612,12 @@ body.inapp #axbtn,body:has(.wp-full) #axbtn{display:none}body:has(.wp-full){zoom
 :root.ax-big #simbox .stage{zoom:calc(1/var(--axz))}:root.ax-big .slreview .slrv{display:none}:root.ax-big .motiv .dots{flex-wrap:wrap}
 :root.ax-sp #simbox .stage,:root.ax-sp #simbox .stage *{letter-spacing:normal!important;word-spacing:normal!important;line-height:normal}
 :root.ax-big .d5{gap:6px;flex-wrap:wrap}:root.ax-big .d5 i{width:34px;height:34px}:root.ax-big .tdm{gap:6px}:root.ax-big .tdm button{padding:10px 2px;min-width:0}:root.ax-big .tdh{flex-wrap:wrap;gap:10px}:root.ax-big .tdh>div,:root.ax-big .lx-td{min-width:0}
+
+.nxb{position:sticky;bottom:0;z-index:15;background:var(--panel);margin:12px 0 0!important;padding:10px 0;box-shadow:0 -10px 12px -6px var(--panel)}.nxb .btn{min-height:50px;min-width:170px}:is(.lx-out,#fbk,#out):has(.nxb){display:contents}
+@media (max-width:900px){.nxb{flex-wrap:nowrap!important}.nxb .btn{flex:1;min-width:0;justify-content:center;text-align:center}#hub .nxb{bottom:calc(64px + env(safe-area-inset-bottom,0px))}}
+body:has(.nxb) #axbtn{font-size:0;gap:0;padding:0;width:48px;justify-content:center}body:has(#axbtn) .nxb{padding-left:58px}
+@media (max-width:900px){body:not(.inapp):has(#hub .nxb) #axbtn{bottom:calc(75px + env(safe-area-inset-bottom,0px))!important}body:not(.inapp):has(#hub .nxb) #fsexit{bottom:calc(150px + env(safe-area-inset-bottom,0px))!important}}
+body.inapp #toasts,body:not(.inapp):has(#hub .nxb) #toasts{top:calc(12px + env(safe-area-inset-top,0px));bottom:auto!important}
 .sc-wob{transform-origin:182px 110px;animation:scwob 7s ease-in-out infinite}.sc-drift{animation:scdrift 6s ease-in-out infinite}.sc-swim{animation:scswim 7s ease-in-out infinite}.sc-rung{animation:scrung 1.5s cubic-bezier(.37,0,.63,1) infinite alternate}.sc-bub{animation:scbub 3.6s linear infinite}.sc-spin{animation:scspin 16s linear infinite}.sc-ex{transform:translateX(var(--ax,40px));animation:scex 1.1s cubic-bezier(.37,0,.63,1) infinite alternate}.sc-ey{animation:scey 1.1s cubic-bezier(.37,0,.63,1) infinite alternate}.sc-flame{transform-origin:0 186px;animation:scflame .5s ease-in-out infinite alternate}.sc-steam{animation:scsteam 2.8s ease-out infinite}.sc-glow{opacity:.4;transform-box:fill-box;transform-origin:center;animation:scglow 2.6s ease-in-out infinite}.sc-elec{animation:scelec 1.1s linear infinite}.sc-zap{animation:sczap 2.6s ease-in-out infinite}.sc-field{animation:scfield 1.4s linear infinite}.sc-ox{transform:translateX(112px);animation:scox 3.6s cubic-bezier(.37,0,.63,1) infinite alternate}.sc-oy{animation:scoy 3.6s cubic-bezier(.37,0,.63,1) -1.8s infinite alternate}.sc-wave{animation:scwave 2.2s linear infinite}.sc-liq{animation:scliq 3s ease-in-out infinite}
 @keyframes scwob{0%,100%{transform:rotate(-3deg) scale(1,.97)}50%{transform:rotate(3deg) scale(.97,1.02)}}@keyframes scdrift{0%,100%{transform:translate(-3px,2px)}50%{transform:translate(4px,-4px)}}@keyframes scswim{0%,100%{transform:translate(-14px,5px) rotate(8deg)}50%{transform:translate(18px,-8px) rotate(-12deg)}}@keyframes scrung{from{transform:scaleY(1)}to{transform:scaleY(-1)}}@keyframes scbub{0%{transform:translateY(0);opacity:0}15%{opacity:.9}80%{opacity:.8}100%{transform:translateY(-44px);opacity:0}}@keyframes scex{from{transform:translateX(calc(var(--ax,40px)*-1))}to{transform:translateX(var(--ax,40px))}}@keyframes scey{from{transform:translateY(calc(var(--ay,14px)*-1))}to{transform:translateY(var(--ay,14px))}}@keyframes scflame{from{transform:scale(.94,.92)}to{transform:scale(1.05,1.06)}}@keyframes scsteam{0%{transform:translateY(10px);opacity:0}40%{opacity:.8}100%{transform:translateY(-12px);opacity:0}}@keyframes scglow{0%,100%{transform:scale(.92);opacity:.32}50%{transform:scale(1.08);opacity:.5}}@keyframes scelec{to{stroke-dashoffset:-27.1}}@keyframes sczap{0%,60%,100%{opacity:.35}70%,85%{opacity:1}}@keyframes sctw{0%,100%{opacity:.25}50%{opacity:1}}@keyframes scox{from{transform:translateX(-112px)}to{transform:translateX(112px)}}@keyframes scfield{to{stroke-dashoffset:-34}}@keyframes scoy{from{transform:translateY(-40px)}to{transform:translateY(40px)}}@keyframes scwave{to{transform:translateX(80px)}}@keyframes scliq{0%,100%{transform:translateX(-2px)}50%{transform:translateX(2px)}}
 .sc-tw{animation:sctw 3.4s ease-in-out infinite}.sc-beat{animation:scbeat 1.05s ease-in-out infinite}.sc-ecg{stroke-dasharray:30 70;animation:scecg 2.1s linear infinite}.sc-sway{transform-box:fill-box;transform-origin:50% 100%;animation:scsway 4s ease-in-out infinite}.sc-run{animation:scrun 2.7s linear infinite}.sc-hop{animation:schop 2.6s ease-in-out infinite}.sc-tilt{animation:sctilt 4.5s ease-in-out infinite}.sc-left{animation:scleft 3.3s linear infinite}.sc-right{animation:scright 3.3s linear infinite}.sc-path{offset-path:path("M62 88h54c34 0 34-52 62-52s32 90 70 90h56");offset-rotate:0deg;offset-distance:0%;animation:scpath 4.4s cubic-bezier(.4,0,.6,1) infinite}.sc-draw{stroke-dasharray:100;animation:scdraw 5s ease-out infinite}.sc-front{animation:scfront 6s ease-out infinite}.sc-rise{animation:scrise 6s ease-out infinite}.sc-drip{animation:scdrip 1.4s ease-in infinite}.sc-jig{animation:scjig .5s linear infinite}.sc-fly{animation:scfly 3.4s ease-in-out infinite alternate}.sc-out{animation:scout 3.6s linear infinite}.sc-road{animation:scroad .9s linear infinite}.sc-push{animation:scpush 1.4s ease-in-out infinite}.sc-comp{animation:sccomp 2.4s ease-in-out infinite}
@@ -21522,6 +21639,8 @@ body.inapp #axbtn,body:has(.wp-full) #axbtn{display:none}body:has(.wp-full){zoom
 .rpx :is(button):focus-visible{outline:3px solid #fff;outline-offset:-4px}
 @media (min-width:760px){.rpx-go{display:grid;grid-template-columns:minmax(300px,42%) 1fr}.rpx .tscn{aspect-ratio:auto;min-height:210px;height:100%;border-bottom:0;border-right:4px solid #C9A646}.rpx-t{padding:24px 28px 18px}.rpx-t h3{font-size:31px}.rpx-l{border-top:1px solid rgba(255,255,255,.22);padding:16px 20px}}
 @media print{.rpx .tscn{display:none}}
+
+@media (max-width:640px){#app .topicrow{grid-template-columns:minmax(0,1fr)!important}}
 </style>
 </head>
 <body>
@@ -24258,8 +24377,8 @@ function runQuiz(el, qs, opts) {
       $$('.opt', el).forEach((x, kk) => { x.disabled = true; if (q.o[kk].ok) x.classList.add('right'); });
       if (!ok) b.classList.add('wrong');
       $('#fbk', el).innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}"><b>${ok ? pick(['Correct.', 'Spot on.', 'Yes — well done.', 'That\'s right.']) : pick(['Not quite.', 'Not this time.', 'Close, but no.'])}</b>${q.why || ''}</div>
-        <div class="row" style="margin-top:12px"><button class="btn" id="nx">${i + 1 < qs.length ? 'Next question' : 'See my score'}</button></div>`;
-      $('#nx', el).onclick = () => { i++; show(); }; $('#nx', el).focus();
+        <div class="row nxb" style="margin-top:12px"><button class="btn" id="nx">${i + 1 < qs.length ? 'Next question' : 'See my score'}</button></div>`;
+      $('#nx', el).onclick = () => { i++; show(); if (i < qs.length) nxTop(el); }; nxShow(el);
     });
     if ($('#quit', el)) $('#quit', el).onclick = () => { qs = qs.slice(0, i); done(); };
   }
@@ -24346,8 +24465,8 @@ function calcWidget(el, eqIds, opts = {}) {
         <div class="wl"><span>Insert</span><span>${w.I}</span></div>
         <div class="wl"><span>Fine tune</span><span>${w.FT}</span></div>
         <div class="wl"><span>Answer</span><span><b>${w.A}</b></span></div></div></div>
-      <div class="row" style="margin-top:12px"><button class="btn" id="nq">Next question</button></div>`;
-    $('#nq', el).onclick = next;
+      <div class="row nxb" style="margin-top:12px"><button class="btn" id="nq">Next question</button></div>`;
+    $('#nq', el).onclick = () => { next(); nxTop(el); }; nxShow(el);
   }
   if (!eqIds.length) { el.innerHTML = '<p>No calculations for this setting.</p>'; return; }
   next();
@@ -24623,6 +24742,18 @@ const AX = (() => {
   window.addEventListener('pagehide', stop); if (synth) try { synth.getVoices(); } catch (e) { }
   return { init: (z, r) => { zoomSel = z; rootSel = r; }, apply, stop, can: !!synth, zoom: () => document.querySelector('.wp-full') ? 1 : ZN, words, textOf, blocks, reading: () => !!run };
 })();
+
+/* quizzes: after an answer, bring the explanation and the Next button on screen together, clear of the menu bar. Then go back to the top of the next question */
+const nxEdge = () => { const h = document.querySelector('header'), t = document.querySelector('#tabs'), s = h && /sticky|fixed/.test(getComputedStyle(h).position) ? Math.max(0, h.getBoundingClientRect().bottom) : 0, r = t && t.getBoundingClientRect(); let top = s, bot = window.innerHeight; if (r && r.height) { if (getComputedStyle(t).position === 'fixed') bot = r.top; else top = Math.max(top, r.height); } return [top, bot]; };
+const nxGo = d => { if (Math.abs(d) > 2) window.scrollBy({ top: d, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('calm') ? 'auto' : 'smooth' }); };
+window.nxShow = box => {
+  const row = box.querySelector('.nxb'); if (!row) return; const fb = row.previousElementSibling || row, b = row.querySelector('.btn');
+  try { row.style.paddingRight = window.parent !== window && window.parent.document.body.classList.contains('focusmode') ? '70px' : ''; } catch (e) { }
+  if (b) b.focus({ preventScroll: true });
+  const [top, bot] = nxEdge(), f = fb.getBoundingClientRect(), end = bot - row.offsetHeight * (row.getBoundingClientRect().height / (row.offsetHeight || 1)) - 10;
+  if (f.bottom > end) nxGo(Math.min(f.bottom - end, f.top - top - 10));
+};
+window.nxTop = box => { const c = box.querySelector('.card') || box, [top, bot] = nxEdge(), r = c.getBoundingClientRect(); if (r.top < top || r.bottom > bot) window.scrollBy(0, r.top - top - 10); };
 
   AX.init('body', '#app'); window.waddAX = AX;
   let LENT = H && H.settings && H.settings.lent ? H.settings : null;
@@ -25640,6 +25771,18 @@ const AX = (() => {
   return { init: (z, r) => { zoomSel = z; rootSel = r; }, apply, stop, can: !!synth, zoom: () => document.querySelector('.wp-full') ? 1 : ZN, words, textOf, blocks, reading: () => !!run };
 })();
 
+/* quizzes: after an answer, bring the explanation and the Next button on screen together, clear of the menu bar. Then go back to the top of the next question */
+const nxEdge = () => { const h = document.querySelector('header'), t = document.querySelector('#tabs'), s = h && /sticky|fixed/.test(getComputedStyle(h).position) ? Math.max(0, h.getBoundingClientRect().bottom) : 0, r = t && t.getBoundingClientRect(); let top = s, bot = window.innerHeight; if (r && r.height) { if (getComputedStyle(t).position === 'fixed') bot = r.top; else top = Math.max(top, r.height); } return [top, bot]; };
+const nxGo = d => { if (Math.abs(d) > 2) window.scrollBy({ top: d, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('calm') ? 'auto' : 'smooth' }); };
+window.nxShow = box => {
+  const row = box.querySelector('.nxb'); if (!row) return; const fb = row.previousElementSibling || row, b = row.querySelector('.btn');
+  try { row.style.paddingRight = window.parent !== window && window.parent.document.body.classList.contains('focusmode') ? '70px' : ''; } catch (e) { }
+  if (b) b.focus({ preventScroll: true });
+  const [top, bot] = nxEdge(), f = fb.getBoundingClientRect(), end = bot - row.offsetHeight * (row.getBoundingClientRect().height / (row.offsetHeight || 1)) - 10;
+  if (f.bottom > end) nxGo(Math.min(f.bottom - end, f.top - top - 10));
+};
+window.nxTop = box => { const c = box.querySelector('.card') || box, [top, bot] = nxEdge(), r = c.getBoundingClientRect(); if (r.top < top || r.bottom > bot) window.scrollBy(0, r.top - top - 10); };
+
 AX.init('#hub', '#main');
 
 /* ---------- dates & streak ---------- */
@@ -25995,7 +26138,7 @@ window.addEventListener('popstate', e => {
 /* dialogs that fill the screen get their own Back step */
 function dlgPush(d) { const cur = history.state || {}; pushV(Object.assign({}, cur, { dlg: 1 })); if (!d.__hb) { d.__hb = 1; d.addEventListener('close', () => { if (d.__pop) { d.__pop = 0; return; } if (history.state && history.state.dlg) history.back(); }); } d.__pop = 0; }
 function render() {
-  AX.stop(); syncSegs(); applyTheme();
+  AX.stop(); syncSegs(); applyTheme(); if (view.v !== 'mist') mUndo = null;
   const m = $('#main');
   if (LX[view.v]) m.innerHTML = LX[view.v][0]();
   else if (view.v === 'conf') m.innerHTML = pageConf();
@@ -26670,12 +26813,12 @@ function fixBadges() { if (L.fixed >= 10) award('fix10'); if (L.fixed >= 50) awa
 function play(el, keys, opt) {
   opt = opt || {}; const it = keys.map(k => REF[k]).filter(Boolean); let i = 0; const res = [];
   const top = () => `<div class="lx-prog" role="img" aria-label="Question ${i + 1} of ${it.length}">${it.map((_, k) => `<i class="${k < i ? (res[k] === 1 ? 'r' : res[k] ? 'h' : 'w') : k === i ? 'c' : ''}"></i>`).join('')}</div><p class="lx-hint" style="margin:0 0 12px">${i + 1} of ${it.length}</p>`;
-  const nextB = `<div class="lx-row"><button class="btn lx-next" type="button"></button></div>`;
-  const wire = () => { const b = el.querySelector('.lx-next'); b.textContent = i + 1 < it.length ? 'Next' : 'Finish'; b.onclick = () => { i++; show(); }; b.focus({ preventScroll: true }); try { b.scrollIntoView({ block: 'nearest' }); } catch (e) { } };
+  const nextB = `<div class="lx-row nxb"><button class="btn lx-next" type="button"></button></div>`;
+  const wire = () => { const b = el.querySelector('.lx-next'); b.textContent = i + 1 < it.length ? 'Next' : 'Finish'; b.onclick = () => { i++; show(); }; nxShow(el); };
   function show() {
     holdToasts(i < it.length);
     if (i >= it.length) { const got = res.reduce((a, b) => a + b, 0); if (opt.done) opt.done(el, res, it, got); return; }
-    const r = it[i], y = el.getBoundingClientRect().top; if (i && y < 0) window.scrollTo(0, Math.max(0, window.scrollY + y - 90));
+    const r = it[i]; if (i) requestAnimationFrame(() => nxTop(el));
     if (r.t === 'q') {
       const o = r.o.map((t, k) => ({ t, ok: k === 0 })), O = r.keep ? o : mix(o);
       el.innerHTML = `<div class="card lx-q" style="--lxc:${accent(r)}">${top()}<div class="lx-meta">${esc(placeOf(r))}</div><p class="lx-stem">${r.q}</p><div class="lx-opts">${O.map((x, k) => `<button class="lx-opt" type="button" data-k="${k}">${x.t}</button>`).join('')}</div><div class="lx-out" aria-live="polite"></div></div>`;
@@ -26686,15 +26829,15 @@ function play(el, keys, opt) {
       });
     } else if (r.t === 'c') {
       el.innerHTML = `<div class="card lx-q" style="--lxc:${accent(r)}">${top()}<div class="lx-meta">${esc(placeOf(r))}</div><p class="lx-hint">Say or write the answer from memory.</p><p class="lx-stem">${r.q}</p><button class="btn lx-flip" type="button">Show the answer</button><div class="lx-out" aria-live="polite"></div></div>`;
-      el.querySelector('.lx-flip').onclick = e => { e.target.remove(); el.querySelector('.lx-out').innerHTML = `<div class="lx-fb"><b>Answer</b>${r.b}</div><div class="lx-row"><button class="btn lx-y" type="button">I knew it</button><button class="btn ghost lx-n" type="button">Not yet</button></div>`;
-        const go = ok => { res[i] = ok ? 1 : 0; track(r.k, ok); i++; show(); }; el.querySelector('.lx-y').onclick = () => go(true); el.querySelector('.lx-n').onclick = () => go(false); el.querySelector('.lx-y').focus({ preventScroll: true }); };
+      el.querySelector('.lx-flip').onclick = e => { e.target.remove(); el.querySelector('.lx-out').innerHTML = `<div class="lx-fb"><b>Answer</b>${r.b}</div><div class="lx-row nxb"><button class="btn lx-y" type="button">I knew it</button><button class="btn ghost lx-n" type="button">Not yet</button></div>`;
+        const go = ok => { res[i] = ok ? 1 : 0; track(r.k, ok); i++; show(); }; el.querySelector('.lx-y').onclick = () => go(true); el.querySelector('.lx-n').onclick = () => go(false); nxShow(el); };
     } else if (r.t === 'w') {
       el.innerHTML = `<div class="card lx-q" style="--lxc:${accent(r)}">${top()}${wHtml(r, { place: 1, saveLabel: i + 1 < it.length ? 'Save and carry on' : 'Save and finish' })}</div>`;
       wBind(el, r, n => { res[i] = n / r.w.m; saveW(r, n); i++; show(); });
     } else {
       const pts = (r.ex.match(/\[\[(.+?)\]\]/g) || []).map(s => s.slice(2, -2)), full = r.ex.replace(/\[\[(.+?)\]\]/g, '$1');
       el.innerHTML = `<div class="card lx-q" style="--lxc:${accent(r)}">${top()}<div class="lx-meta"><span class="lx-tag mk">6 marks</span><span>${esc(placeOf(r))}</span></div><p class="lx-stem">${r.q} <span class="mks">[6 marks]</span></p><p class="lx-hint">Plan first, then write in linked sentences in your exercise book. Allow about 8 minutes.</p><button class="btn lx-show" type="button">Show a model answer</button>
-        <div class="lx-ms" hidden><h4>Model answer</h4><p>${full}</p><h4>Tick each point you made</h4><ul>${pts.map(p => `<li><label><input type="checkbox"><span>${p}</span></label></li>`).join('')}</ul><p class="lx-score" aria-live="polite"></p><p class="lx-hint">Examiners mark 6-mark answers by level, so this is only a guide.</p>${nextB}</div></div>`;
+        <div class="lx-ms" hidden><h4>Model answer</h4><p>${full}</p><h4>Tick each point you made</h4><ul>${pts.map(p => `<li><label><input type="checkbox"><span>${p}</span></label></li>`).join('')}</ul><p class="lx-score" aria-live="polite"></p><p class="lx-hint">Examiners mark 6-mark answers by level, so this is only a guide.</p>${nextB.replace(' nxb', '')}</div></div>`;
       el.querySelector('.lx-show').onclick = e => { e.target.remove(); el.querySelector('.lx-ms').hidden = false; };
       const upd = () => { const n = [...el.querySelectorAll('.lx-ms input')].filter(x => x.checked).length, f = n / pts.length; res[i] = f >= .7 ? 1 : f; el.querySelector('.lx-score').textContent = `${n} of ${pts.length} points${f >= .7 ? ': likely Level 3' : f >= .4 ? ': likely Level 2' : n ? ': likely Level 1' : ''}`; };
       el.querySelectorAll('.lx-ms input').forEach(x => x.onchange = upd); upd(); const b = el.querySelector('.lx-next'); b.textContent = i + 1 < it.length ? 'Next' : 'Finish'; b.onclick = () => { act2(r.a, 'sixm'); i++; show(); };
@@ -26809,9 +26952,17 @@ function pageMist() {
     <div class="stats"><div class="card"><b>${D.length}</b><span>due today</span></div><div class="card"><b>${all.length - D.length}</b><span>coming back later</span></div><div class="card"><b>${L.fixed}</b><span>mistakes put right, both papers</span></div><div class="card"><b>${L.done}</b><span>finished and off the list</span></div></div>
     ${all.length ? `<div class="lx-row" style="margin:0 0 22px">${D.length ? `<button class="btn gold" id="mdue" type="button">Practise ${Math.min(15, D.length)} due today</button>` : ''}<button class="btn ghost" id="mall" type="button">Practise ${Math.min(15, all.length)} now</button></div>${D.length ? '' : '<p class="lx-hint">Nothing is due today for this paper. You can still practise early, but a question moves on only when it is due.</p>'}
     <h2>Where your mistakes are</h2><div class="card">${Object.entries(G).sort((a, b) => b[1].length - a[1].length).map(([g, ks]) => { const r = REF[ks[0]]; return `<div class="srow"><span class="dot" style="background:${accent(r)}" aria-hidden="true"></span>${r.sid ? `<button class="sopen" data-open="${r.a}" data-view='${JSON.stringify(r.sid.startsWith('rp:') ? { name: 'rp', id: r.sid.slice(3) } : { name: 'sub', id: r.sid })}'><span class="tt">${esc(g)}</span></button>` : `<span class="tt" style="flex:1">${esc(g)}</span>`}<b>${ks.length}</b></div>`; }).join('')}</div>`
-    : `<div class="card lx-q"><p style="margin:0 0 12px"><b>No mistakes saved for Paper ${p}.</b> When you get a quiz question wrong, mark a flashcard “Not yet” or miss a mark on a written question, it will appear here.</p><button class="btn" data-hv="now">What should I do now?</button></div>`}`);
+    : `<div class="card lx-q"><p style="margin:0 0 12px"><b>No mistakes saved for Paper ${p}.</b> When you get a quiz question wrong, mark a flashcard “Not yet” or miss a mark on a written question, it will appear here.</p><button class="btn" data-hv="now">What should I do now?</button></div>`}
+    <div id="mrs">${mUndo ? '<div class="card lx-q" role="status"><p style="margin:0 0 12px"><b>Your mistakes have been reset.</b></p><button class="btn ghost" id="mundo" type="button">Undo</button></div>' : Object.keys(L.m).length || L.fixed || L.done ? '<button class="btn ghost" id="mreset" type="button">↺ Reset my mistakes</button>' : ''}</div>`);
 }
+let mUndo = null;
 function bindMist() {
+  /* reset: ask first, and keep a copy until the page is left so that it can be undone */
+  const box = $('#mrs'), P = mPaper || H.paper || 1, clear = all => { mUndo = JSON.stringify({ m: L.m, fixed: L.fixed, done: L.done }); if (all) { L.m = {}; L.fixed = 0; L.done = 0; } else { mist(P).forEach(k => delete L.m[k]); } saveL(); render(); const u = $('#mundo'); if (u) { u.focus({ preventScroll: true }); u.scrollIntoView({ block: 'center' }); } };
+  if ($('#mreset')) $('#mreset').onclick = () => { const n = mist(P).length;
+    box.innerHTML = `<div class="card lx-q" role="group" aria-labelledby="mrh" style="--lxc:var(--bad)"><h3 class="lx-h" id="mrh">Reset my mistakes?</h3><p style="margin:0 0 14px">The questions you clear won’t come back here unless you get them wrong again. Your streak, badges and confidence ratings stay the same.</p><div class="lx-row">${n ? `<button class="btn" type="button" id="mr1">Clear Paper ${P} (${n} question${n > 1 ? 's' : ''})</button>` : ''}<button class="btn" type="button" id="mr2">Clear both papers and the counts</button><button class="btn ghost" type="button" id="mrx">Cancel</button></div></div>`;
+    if ($('#mr1')) $('#mr1').onclick = () => clear(false); $('#mr2').onclick = () => clear(true); $('#mrx').onclick = () => { render(); const b = $('#mreset'); b.focus({ preventScroll: true }); b.scrollIntoView({ block: 'center' }); }; box.scrollIntoView({ block: 'center' }); $('#mrx').focus({ preventScroll: true }); };
+  if ($('#mundo')) $('#mundo').onclick = () => { Object.assign(L, JSON.parse(mUndo)); mUndo = null; saveL(); render(); };
   $$('[data-mp]').forEach(b => b.onclick = () => { mPaper = +b.dataset.mp; render(); }); const p = mPaper || H.paper || 1;
   const go = ks => { SESS = { keys: ks, why: [], title: 'My mistakes' }; nav({ v: 'play' }); };
   if ($('#mdue')) $('#mdue').onclick = () => go(mix(due(p).slice(0, 15))); if ($('#mall')) $('#mall').onclick = () => go(mix(mist(p)).slice(0, 15));
@@ -26934,7 +27085,7 @@ function drill(el, make, total) {
     if (i >= n) { el.innerHTML = doneCard(`${ok} out of ${n}`, [ok === n ? 'Full marks. Well done.' : 'Try again to beat your score.'], '<button class="btn lx-re" type="button">Go again</button>'); el.querySelector('.lx-re').onclick = () => drill(el, make, total); act2(null, 'skill'); return; }
     const q = list ? list[i] : make(), O = mix(q.o.map((t, k) => [t, k === 0]));
     el.innerHTML = `<div class="card lx-q"><p class="lx-hint" style="margin:0 0 8px">Quick practice: ${i + 1} of ${n}</p><div class="lx-stem">${q.q}</div><div class="lx-opts">${O.map((o, k) => `<button class="lx-opt" type="button" data-k="${k}">${o[0]}</button>`).join('')}</div><div class="lx-out" aria-live="polite"></div></div>`;
-    el.querySelectorAll('.lx-opt').forEach(b => b.onclick = () => { const g = O[+b.dataset.k][1]; if (g) ok++; el.querySelectorAll('.lx-opt').forEach((x, k) => { x.disabled = true; if (O[k][1]) x.classList.add('ok'); }); if (!g) b.classList.add('no'); el.querySelector('.lx-out').innerHTML = `<div class="lx-fb ${g ? '' : 'no'}"><b>${g ? 'Correct.' : 'Not quite.'}</b>${q.why}</div><div class="lx-row"><button class="btn lx-next" type="button">${i + 1 < n ? 'Next' : 'Finish'}</button></div>`; const nx = el.querySelector('.lx-next'); nx.onclick = () => { i++; show(); }; nx.focus({ preventScroll: true }); });
+    el.querySelectorAll('.lx-opt').forEach(b => b.onclick = () => { const g = O[+b.dataset.k][1]; if (g) ok++; el.querySelectorAll('.lx-opt').forEach((x, k) => { x.disabled = true; if (O[k][1]) x.classList.add('ok'); }); if (!g) b.classList.add('no'); el.querySelector('.lx-out').innerHTML = `<div class="lx-fb ${g ? '' : 'no'}"><b>${g ? 'Correct.' : 'Not quite.'}</b>${q.why}</div><div class="lx-row nxb"><button class="btn lx-next" type="button">${i + 1 < n ? 'Next' : 'Finish'}</button></div>`; const nx = el.querySelector('.lx-next'); nx.onclick = () => { i++; show(); if (i < n) nxTop(el); }; nxShow(el); });
   }; show();
 }
 const PRACSK = `<p class="lead">Exam questions often use an experiment you have never seen. You don’t need to know it already. Use these six tips.</p><div class="lx-tab"><div class="card"><h3><span class="pkn">1</span>Work out the experiment</h3><p>Ask three things. What did they change? What did they measure? What should have stayed the same?</p></div><div class="card"><h3><span class="pkn">2</span>Check the results</h3><p>Cross out any anomaly, then find the mean of the rest.</p><p>Uncertainty = range ÷ 2.</p></div><div class="card"><h3><span class="pkn">3</span>Improve the method</h3><p><b>Times vary:</b> use light gates, or a longer distance.<br><b>Very small volume:</b> use a narrower measuring cylinder.<br><b>Exact peak not found:</b> use smaller intervals near it.</p></div><div class="card"><h3><span class="pkn">4</span>Judge the conclusion</h3><p>Does the data support it? Say so with numbers.</p><p>It only holds for the range that was tested, and only if nothing else changed.</p></div><div class="card"><h3><span class="pkn">5</span>Plan your own</h3><p>Give at least five values to change, what you will measure and what with, what stays the same, repeats and a mean, and one safety step.</p></div><div class="card"><h3><span class="pkn">6</span>Be exact</h3><p><b>Not</b> “amount of water”. Write <b>volume of water</b>.<br><b>Not</b> “human error”. Write <b>reaction time</b>, or what went wrong.<br><b>Not</b> “be careful”. Write what you would do.</p></div></div>`;
@@ -27234,7 +27385,7 @@ checkLevels(); levReady = true;
   clearDot();
   /* offline saving + update notice */
   let reloading = false, REG = null;
-  const NEWS = [{"id": 1, "notes": ["Heart, circuit and electrolysis animations now fit your phone", "New full screen button for those animations", "Updates now list what’s changed"]}, {"id": 2, "notes": ["Every animation now fits your phone, with no swiping", "Full screen button on every animation", "On a computer, controls now sit beside the picture", "Mains animation corrected: 50 Hz means 50 full cycles a second"]}, {"id": 3, "notes": ["New animations: DNA, weight and vectors, waste water and metals", "Practical animations added: density, wire resistance and ripple tank", "New lung close-up, and radioactive tracers you can watch", "All animations now on one page, linked from Home"]}, {"id": 4, "notes": ["New for separate sciences: ultrasound, seismic waves and hearing", "New: alkenes, alcohols, carboxylic acids and esters", "New: condensation polymers and natural polymers", "Glycine polymer formula corrected in the key facts"]}, {"id": 5, "notes": ["Ten animations redrawn, including the reflex arc, skydiver and blood glucose", "Labels no longer overlap on ten more", "Skin animation corrected: blood vessels widen or narrow, they do not move", "Lamp and diode graphs corrected: they no longer level off"]}, {"id": 6, "notes": ["All 28 required practical drawings redrawn, on screen and on the printed sheets", "Drawings now fit phone screens", "Refraction, flame test and other practical diagrams corrected", "Electrolysis method corrected: how to collect the gases", "The Animations button on Home now moves"]}, {"id": 7, "notes": ["Graphs: how to tell linear, directly proportional, inversely proportional and non-linear apart", "Six common graph mistakes and how to avoid them", "Separate sciences: Boyle’s law, using readings from a graph", "More graph practice questions"]}, {"id": 8, "notes": ["Chemistry is now yellow and Physics red, matching the flashcard apps", "Biology stays green"]}, {"id": 9, "notes": ["Electrolysis animation corrected: ions now stop at the electrode surface and never pass behind it", "Bromine now shows clearly as an orange solution", "Search results show symbols such as H⁺ properly"]}, {"id": 10, "notes": ["New prefix table, tera to pico, in Exam skills: Maths skills", "Prefix questions added to the maths quick practice", "Practical skills now also in Required practicals"]}, {"id": 11, "notes": ["The app’s icon can now show a dot when a new version is ready. Turn it off in Settings: Update alerts"]}, {"id": 12, "notes": ["Reflex arc redrawn: a realistic arm and hand, and a biceps that bulges as it contracts"]}, {"id": 13, "notes": ["Search now shows the app’s own pages first, with Sparx codes below"]}, {"id": 14, "notes": ["New page: What to revise first, with every subtopic in order of past-paper marks", "What should I do now? favours subtopics worth more marks", "Practice exams now follow the topic balance of real papers", "Four Combined Biology spec numbers corrected"]}, {"id": 15, "notes": ["New on Key facts pages: Where students lose marks, based on what AQA examiners said about past papers"]}, {"id": 16, "notes": ["Five of the Where students lose marks cards now have clearer advice: a.c. and d.c., half-life graphs, motors, transects and growing bacteria"]}, {"id": 17, "notes": ["New Copy link button on every topic and subtopic, to share that exact page"]}, {"id": 18, "notes": ["Copy link button on every required practical too"]}, {"id": 19, "notes": ["Eleven animations corrected or tidied, including cracking, lenses, lamps, the greenhouse effect, solenoids and generators"]}, {"id": 20, "notes": ["Ten biology animations redrawn: cells, microscopes, specialised cells, plant diseases, bacteria, mitosis, antibiotic resistance, the kidney, the eye and plant responses"]}, {"id": 21, "notes": ["Eight more animations redrawn: separating mixtures, Groups 1 and 7, the reactivity series, purity, drinking water, medical tracers, the National Grid and fusion", "Halogen mixtures that do not react now show the right colour"]}, {"id": 22, "notes": ["Nuclear fission animation redrawn: see how control rods keep a chain reaction steady", "The Animations button on Home is easier to spot"]}, {"id": 23, "notes": ["Livelier Your revision panels on Home, showing your own progress", "Your revision now comes before Exam practice"]}, {"id": 24, "notes": ["Livelier Exam practice panels on Home, showing your own progress and what is due"]}, {"id": 25, "notes": ["New in Settings: Move my progress to another phone or computer", "New in Settings: read aloud, larger text, wider spacing and background colours", "Paper 1 and Paper 2 panels now have moving pictures and show your progress in each topic"]}, {"id": 26, "notes": ["New pictures on the Biology Paper 1 and Physics Paper 2 panels"]}, {"id": 27, "notes": ["Do as many daily fives as you like", "A moving picture for every topic", "Brighter Daily five and What should I do now panels on Home"]}, {"id": 28, "notes": ["A tidier app: Today, Topics, Practise and Me, on a menu at the bottom of the screen", "Everything is still here, and your progress is safe"]}, {"id": 29, "notes": ["Daily five: choose the paper and the science, or a mix of all three", "Exam dates are now near the top of Today"]}, {"id": 30, "notes": ["Required practicals now stand out on every paper, straight after the topics", "Copy a link to the practicals for any paper"]}, {"id": 31, "notes": ["Whole papers: real AQA past papers and mark schemes, on the Practise page"]}, {"id": 32, "notes": ["Practical keywords and Practical skills no longer repeat each other: learn the words, then use them", "New quiz and exam questions on experiments you’ve never seen"]}, {"id": 33, "notes": ["Graphs added to the practical keywords page, now called Keywords and graphs"]}], NEWSID = Math.max(...NEWS.map(x => x.id));
+  const NEWS = [{"id": 1, "notes": ["Heart, circuit and electrolysis animations now fit your phone", "New full screen button for those animations", "Updates now list what’s changed"]}, {"id": 2, "notes": ["Every animation now fits your phone, with no swiping", "Full screen button on every animation", "On a computer, controls now sit beside the picture", "Mains animation corrected: 50 Hz means 50 full cycles a second"]}, {"id": 3, "notes": ["New animations: DNA, weight and vectors, waste water and metals", "Practical animations added: density, wire resistance and ripple tank", "New lung close-up, and radioactive tracers you can watch", "All animations now on one page, linked from Home"]}, {"id": 4, "notes": ["New for separate sciences: ultrasound, seismic waves and hearing", "New: alkenes, alcohols, carboxylic acids and esters", "New: condensation polymers and natural polymers", "Glycine polymer formula corrected in the key facts"]}, {"id": 5, "notes": ["Ten animations redrawn, including the reflex arc, skydiver and blood glucose", "Labels no longer overlap on ten more", "Skin animation corrected: blood vessels widen or narrow, they do not move", "Lamp and diode graphs corrected: they no longer level off"]}, {"id": 6, "notes": ["All 28 required practical drawings redrawn, on screen and on the printed sheets", "Drawings now fit phone screens", "Refraction, flame test and other practical diagrams corrected", "Electrolysis method corrected: how to collect the gases", "The Animations button on Home now moves"]}, {"id": 7, "notes": ["Graphs: how to tell linear, directly proportional, inversely proportional and non-linear apart", "Six common graph mistakes and how to avoid them", "Separate sciences: Boyle’s law, using readings from a graph", "More graph practice questions"]}, {"id": 8, "notes": ["Chemistry is now yellow and Physics red, matching the flashcard apps", "Biology stays green"]}, {"id": 9, "notes": ["Electrolysis animation corrected: ions now stop at the electrode surface and never pass behind it", "Bromine now shows clearly as an orange solution", "Search results show symbols such as H⁺ properly"]}, {"id": 10, "notes": ["New prefix table, tera to pico, in Exam skills: Maths skills", "Prefix questions added to the maths quick practice", "Practical skills now also in Required practicals"]}, {"id": 11, "notes": ["The app’s icon can now show a dot when a new version is ready. Turn it off in Settings: Update alerts"]}, {"id": 12, "notes": ["Reflex arc redrawn: a realistic arm and hand, and a biceps that bulges as it contracts"]}, {"id": 13, "notes": ["Search now shows the app’s own pages first, with Sparx codes below"]}, {"id": 14, "notes": ["New page: What to revise first, with every subtopic in order of past-paper marks", "What should I do now? favours subtopics worth more marks", "Practice exams now follow the topic balance of real papers", "Four Combined Biology spec numbers corrected"]}, {"id": 15, "notes": ["New on Key facts pages: Where students lose marks, based on what AQA examiners said about past papers"]}, {"id": 16, "notes": ["Five of the Where students lose marks cards now have clearer advice: a.c. and d.c., half-life graphs, motors, transects and growing bacteria"]}, {"id": 17, "notes": ["New Copy link button on every topic and subtopic, to share that exact page"]}, {"id": 18, "notes": ["Copy link button on every required practical too"]}, {"id": 19, "notes": ["Eleven animations corrected or tidied, including cracking, lenses, lamps, the greenhouse effect, solenoids and generators"]}, {"id": 20, "notes": ["Ten biology animations redrawn: cells, microscopes, specialised cells, plant diseases, bacteria, mitosis, antibiotic resistance, the kidney, the eye and plant responses"]}, {"id": 21, "notes": ["Eight more animations redrawn: separating mixtures, Groups 1 and 7, the reactivity series, purity, drinking water, medical tracers, the National Grid and fusion", "Halogen mixtures that do not react now show the right colour"]}, {"id": 22, "notes": ["Nuclear fission animation redrawn: see how control rods keep a chain reaction steady", "The Animations button on Home is easier to spot"]}, {"id": 23, "notes": ["Livelier Your revision panels on Home, showing your own progress", "Your revision now comes before Exam practice"]}, {"id": 24, "notes": ["Livelier Exam practice panels on Home, showing your own progress and what is due"]}, {"id": 25, "notes": ["New in Settings: Move my progress to another phone or computer", "New in Settings: read aloud, larger text, wider spacing and background colours", "Paper 1 and Paper 2 panels now have moving pictures and show your progress in each topic"]}, {"id": 26, "notes": ["New pictures on the Biology Paper 1 and Physics Paper 2 panels"]}, {"id": 27, "notes": ["Do as many daily fives as you like", "A moving picture for every topic", "Brighter Daily five and What should I do now panels on Home"]}, {"id": 28, "notes": ["A tidier app: Today, Topics, Practise and Me, on a menu at the bottom of the screen", "Everything is still here, and your progress is safe"]}, {"id": 29, "notes": ["Daily five: choose the paper and the science, or a mix of all three", "Exam dates are now near the top of Today"]}, {"id": 30, "notes": ["Required practicals now stand out on every paper, straight after the topics", "Copy a link to the practicals for any paper"]}, {"id": 31, "notes": ["Whole papers: real AQA past papers and mark schemes, on the Practise page"]}, {"id": 32, "notes": ["Practical keywords and Practical skills no longer repeat each other: learn the words, then use them", "New quiz and exam questions on experiments you’ve never seen"]}, {"id": 33, "notes": ["Graphs added to the practical keywords page, now called Keywords and graphs"]}, {"id": 34, "notes": ["Quizzes: the Next button now stays on screen, so you don’t have to scroll to it", "Fixed: topics no longer show side by side on some phones", "My mistakes now has a reset button"]}], NEWSID = Math.max(...NEWS.map(x => x.id));
   /* updated without seeing the list (for example by closing and reopening the app): show it once */
   if (!Object.keys(H.days || {}).length && !H.news) { H.news = NEWSID; saveH(); }
   else if ((H.news || 0) < NEWSID) setTimeout(() => {
